@@ -9,7 +9,7 @@
 /*   below it.  The original C engine runs unmodified as a subprocess
 /*   (Contents/Resources/ezscore2) working in ~/.EZScore2 (2.4-r19;
 /*   formerly ~/Documents/EZScore2).
-/*   Up and down arrows in the command field recall the last 25 commands.
+/*   Up and down arrows in the command field recall the last 25 commands, kept between launches.
 /*   2.4-r13: standard menu bar.  File Open/Save drive the engine's
 /*   '<' and '>' commands; the Help menu is built from ezscore2.hlp and
 /*   choosing a topic prints that command's instructions in the window.
@@ -32,6 +32,12 @@
 @end
 
 @implementation EZController
+
+- (NSString *)historyPath
+{
+  return [[NSHomeDirectory() stringByAppendingPathComponent:@".EZScore2"]
+          stringByAppendingPathComponent:@".history"];
+}
 
 - (NSFont *)mono
   {
@@ -220,7 +226,16 @@
 - (void)applicationDidFinishLaunching:(NSNotification *)note
   {
   self.history = [NSMutableArray array];
-  self.historyPos = 0;
+  { /* the last 25 commands persist between launches (~/.EZScore2/.history) */
+  NSString *saved = [NSString stringWithContentsOfFile:[self historyPath]
+                                              encoding:NSUTF8StringEncoding error:nil];
+  for (NSString *l in [saved componentsSeparatedByString:@"\n"])
+    if (l.length)
+      [self.history addObject:l];
+  while (self.history.count > 25)
+    [self.history removeObjectAtIndex:0];
+  }
+  self.historyPos = (NSInteger) self.history.count;
   self.quitting = NO;
   self.workDir = [NSHomeDirectory() stringByAppendingPathComponent:@".EZScore2"];
   [[NSFileManager defaultManager] createDirectoryAtPath:self.workDir
@@ -361,6 +376,8 @@
     [self.history addObject:line];
     if (self.history.count > 25)
       [self.history removeObjectAtIndex:0];
+    [[self.history componentsJoinedByString:@"\n"] writeToFile:[self historyPath]
+        atomically:YES encoding:NSUTF8StringEncoding error:nil];
     }
   self.historyPos = (NSInteger) self.history.count;
   [self submitCommand:line];
