@@ -358,9 +358,10 @@ int process_keyword(char *line)
       } /* method */
     else if (++r_val && (!strncmp(lower, "coach", MAX(strlen(lower), 4))))
       {
+      team_by_division = 1;             /* 2.0: the coach report is listed by division */
       all = k = 0;
       (void)strcpy(utoken, "\0");
-      /* (void)compute_team_scores(0); */
+      (void)compute_team_scores(0);     /* 2.0: the team score in the header must not be 0.000 */
       if (gettoken(line, token, &j, 0))
         {
         (void)lowercase(token);

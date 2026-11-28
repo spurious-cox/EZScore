@@ -75,7 +75,8 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  ABout c|t|d <#>    display everything about competitor #, team #,
  or division #[.sub]: identity, members, scores and visibility.
 'COACh'
- COACh [team# [event#|-all]]   coach report for a team or all teams.
+ COACh [team# [event#|-all]]   coach report for a team or all teams, listed
+ by division and, within a division, by the score for the event.
  COACh -all   every team, every event.
 'DIVision'
  DIVision [div#[.sub] [event#|-all] [-statistics]]   list division(s).

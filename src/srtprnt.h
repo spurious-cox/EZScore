@@ -46,3 +46,4 @@ int  cups_resolve (char *name, char *queue, int say);
 void cups_list (void);
 void save_printer_name (void);
 void load_printer_name (void);
+extern int team_by_division;

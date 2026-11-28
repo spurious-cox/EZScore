@@ -312,6 +312,7 @@ int display_teams(char *info)
       else
         atok = atoi(token);
       }
+    team_by_division = 0;               /* the TEAM listing keeps the plain score order */
     if (xteam)
       if (all)
         for ( j = 1; j <= (eventcount + 1); j++)
@@ -1706,6 +1707,22 @@ int sort_division(int div, int subdiv, int event, int all, int stat)
 /*****************************************************************************
 /*            S O R T _ T E A M 
 /*****************************************************************************/
+/* 2.0: the coach report lists a team by division, and by score within a  */
+/* division; other team listings keep the plain score order               */
+int team_by_division = 0;
+
+static int compare_div_scores(const void *j, const void *i)
+  {
+  comp_ptr  a = *(comp_ptr *) j;
+  comp_ptr  b = *(comp_ptr *) i;
+
+  if (a->div_info->td_number != b->div_info->td_number)
+    return ((a->div_info->td_number > b->div_info->td_number) ? 1 : -1);
+  if (a->div_info->td_subnumber != b->div_info->td_subnumber)
+    return ((a->div_info->td_subnumber > b->div_info->td_subnumber) ? 1 : -1);
+  return (compare_scores(j, i));
+  } /* compare_div_scores */
+
 int sort_team(int team, int subteam, int event, int all, int stat)
   {
   int j, k;
@@ -1744,12 +1761,14 @@ int sort_team(int team, int subteam, int event, int all, int stat)
       }
     sort_ptr_len = j;    
     SETuevent(event);
-    qsort(sort_ptr, sort_ptr_len, (int) sizeof(comp_ptr), compare_scores);
+    qsort(sort_ptr, sort_ptr_len, (int) sizeof(comp_ptr),
+          team_by_division ? compare_div_scores : compare_scores);
 
-    if (!tprintf("\nTeam [%d] %s \t(count = %2d) [SORTED BY %s] \t{%-7.3lf}\n", 
+    if (!tprintf("\nTeam [%d] %s \t(count = %2d) [%s%s] \t{%-7.3lf}\n", 
                  uteam->td_number, 
                  uteam->td_name, 
                  uteam->td_members, 
+                 team_by_division ? "BY DIVISION, THEN " : "SORTED BY ",
                  e_names[uevent - 1], 
                  uteam->td_score))
       return(0);
@@ -1759,6 +1778,10 @@ int sort_team(int team, int subteam, int event, int all, int stat)
 
     for (j = 0; j < sort_ptr_len; j++)
       {
+      if (team_by_division && j > 0 &&
+          (sort_ptr[j]->div_info != sort_ptr[j - 1]->div_info) && !all)
+        if (!tprintf("\n"))              /* a blank line between divisions */
+          return(0);
       if (!all)
         {
         if (!tprintf("  %03d %s %s in %s %s [%6.3lf] %s\n",
