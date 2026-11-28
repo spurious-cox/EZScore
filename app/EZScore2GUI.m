@@ -81,6 +81,11 @@
   mi = [fileMenu addItemWithTitle:@"Save Meet Data As…" action:@selector(saveMeetAs:) keyEquivalent:@"S"];
   mi.target = self;
   [fileMenu addItem:[NSMenuItem separatorItem]];
+  mi = [fileMenu addItemWithTitle:@"Save as Template…" action:@selector(saveTemplate:) keyEquivalent:@""];
+  mi.target = self;
+  mi = [fileMenu addItemWithTitle:@"Update Template in Use" action:@selector(updateTemplate:) keyEquivalent:@""];
+  mi.target = self;
+  [fileMenu addItem:[NSMenuItem separatorItem]];
   [fileMenu addItemWithTitle:@"Close" action:@selector(performClose:) keyEquivalent:@"w"];
   fileItem.submenu = fileMenu;
 
@@ -206,12 +211,41 @@
   {
   NSSavePanel *panel = [NSSavePanel savePanel];
   panel.directoryURL = [NSURL fileURLWithPath:self.workDir];
-  panel.nameFieldStringValue = @"meet.ez";
+  panel.nameFieldStringValue = @"meet.ez2";
   [panel beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse r)
     {
     if (r == NSModalResponseOK && panel.URL)
       [self submitCommand:[NSString stringWithFormat:@"> \"%@\"", panel.URL.path]];
     }];
+  }
+
+/* File > Save as Template: asks for a name, then TEMplate -save <name>      */
+/* (the setup only: no competitors or scores; the engine confirms before    */
+/* it replaces an existing template)                                         */
+- (void)saveTemplate:(id)sender
+  {
+  NSAlert *alert = [[NSAlert alloc] init];
+  alert.messageText = @"Save as Template";
+  alert.informativeText = @"Saves this meet's setup (events, divisions, teams, title, scoring, high score, competitor format and aliases, but no competitors or scores) as a template you can start new meets from.";
+  [alert addButtonWithTitle:@"Save"];
+  [alert addButtonWithTitle:@"Cancel"];
+  NSTextField *name = [[NSTextField alloc] initWithFrame:NSMakeRect(0, 0, 260, 24)];
+  name.placeholderString = @"template name";
+  alert.accessoryView = name;
+  alert.window.initialFirstResponder = name;
+  [alert beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse r)
+    {
+    NSString *t = [name.stringValue stringByTrimmingCharactersInSet:
+                   [NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    t = [t stringByReplacingOccurrencesOfString:@"\"" withString:@""];
+    if (r == NSAlertFirstButtonReturn && t.length)
+      [self submitCommand:[NSString stringWithFormat:@"TEMplate -save \"%@\"", t]];
+    }];
+  }
+
+- (void)updateTemplate:(id)sender
+  {
+  [self submitCommand:@"TEMplate -save"];
   }
 
 /*****************************************************************************
@@ -250,14 +284,22 @@
                                             styleMask:style
                                               backing:NSBackingStoreBuffered
                                                 defer:NO];
-  self.window.title = @"EZScore2 \u2014 Copyright \u00a9 1993, 2026 Tim McCoy";
+  self.window.title = @"EZScore2";
+  self.window.titleVisibility = NSWindowTitleHidden;   /* the title bar shows the target and the copyright instead */
   self.window.delegate = self;
   [self.window center];
 
   NSView *content = self.window.contentView;
 
   /* command field along the top */
-  self.input = [[NSTextField alloc] initWithFrame:NSMakeRect(8, frame.size.height - 34, frame.size.width - 16, 26)];
+  /* the prompt: a target in front of the command field */
+  NSTextField *prompt = [NSTextField labelWithString:@"\U0001F3AF"];
+  prompt.font = [NSFont systemFontOfSize:18];
+  prompt.frame = NSMakeRect(8, frame.size.height - 34, 28, 26);
+  prompt.autoresizingMask = NSViewMinYMargin;
+  [content addSubview:prompt];
+
+  self.input = [[NSTextField alloc] initWithFrame:NSMakeRect(38, frame.size.height - 34, frame.size.width - 46, 26)];
   self.input.font = [self mono];
   self.input.delegate = self;
   self.input.target = self;
@@ -282,10 +324,37 @@
   [content addSubview:scroll];
 
   [self.window makeKeyAndOrderFront:nil];
+  [self addTitleBarMarks];
   [self.window makeFirstResponder:self.input];
   [NSApp activateIgnoringOtherApps:YES];
 
   [self launchEngine];
+  }
+
+/* the target in the centre of the title bar, the copyright at its far right */
+- (void)addTitleBarMarks
+  {
+  NSView *tb = [self.window standardWindowButton:NSWindowCloseButton].superview;
+  if (!tb)
+    return;
+  NSTextField *mark = [NSTextField labelWithString:@"\U0001F3AF"];
+  mark.font = [NSFont systemFontOfSize:20];
+  [mark sizeToFit];
+  mark.frame = NSMakeRect((tb.bounds.size.width - mark.frame.size.width) / 2,
+                          (tb.bounds.size.height - mark.frame.size.height) / 2,
+                          mark.frame.size.width, mark.frame.size.height);
+  mark.autoresizingMask = NSViewMinXMargin | NSViewMaxXMargin | NSViewMinYMargin | NSViewMaxYMargin;
+  [tb addSubview:mark];
+
+  NSTextField *cr = [NSTextField labelWithString:@"Copyright \u00a9 1993, 2026 Tim McCoy"];
+  cr.font = [NSFont systemFontOfSize:11];
+  cr.textColor = [NSColor secondaryLabelColor];
+  [cr sizeToFit];
+  cr.frame = NSMakeRect(tb.bounds.size.width - cr.frame.size.width - 14,
+                        (tb.bounds.size.height - cr.frame.size.height) / 2,
+                        cr.frame.size.width, cr.frame.size.height);
+  cr.autoresizingMask = NSViewMinXMargin | NSViewMinYMargin | NSViewMaxYMargin;
+  [tb addSubview:cr];
   }
 
 - (void)launchEngine
