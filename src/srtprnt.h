@@ -1,0 +1,43 @@
+/*
+      COPYRIGHT © 1993 Tim McCoy,  All rights reserved.
+
+EZScore (Gymnastics scoring for Personal Computers) Version 2.3.x
+  Program concept and original AMIGA Code by
+    Tim McCoy, 65-B N. San Marcos Road, Santa Barbara, CA 93111 
+  Macintosh/PC compatibility, cleanup, coding and debugging by
+    Charlie Kahle, Escondido, Ca.
+*/
+
+#ifndef SRTPRNTED 
+#define SRTPRNTED 
+  void  credits              (void);
+  int   delete_comp_member   (comp_ptr comp);
+  int   delete_div_member    (comp_ptr comp);
+  int   delete_team_member   (comp_ptr comp);
+  int   display_events       (comp_ptr comp);
+  int   eprintf              (char *fmt, ...);
+  char *fget_data            (FILE *file, char *data);
+  comp_ptr get_comp          (int compnumber);
+  int   insert_comp_member   (comp_ptr comp);
+  int   insert_div_member    (comp_ptr comp);
+  int   insert_team_member   (comp_ptr comp);
+  int   open_printer         (char *new_printer, int font, int size, int ncols, int nrows);
+  int   presort_div_scores   (int div, int subdiv, int event);
+  int   presort_team_numbers (team_ptr team);
+  int   presort_team_scores  (int team, int subteam, int event);
+  int   print_final          (char *print_file, int two_line);
+  int   print_award          (int div, int subdiv, int places, int event, int header);
+  int   print_awards         (int div, int subdiv, int places);
+  int   print_label          (int div, int subdiv, int places, int event);
+  int   print_labels         (int div, int subdiv, int places);
+  int   print_roster         (char *roster_file);
+  int   process_file         (char *fname);
+  int   sort_comp            (void);
+  int   sort_division        (int div, int subdiv, int event, int all, int stat);
+  int   sort_team            (int team, int subteam, int event, int all, int stat);
+  char *repeat               (int num, char it);
+  char *sp1                  (int num);
+  char *sp2                  (int num);
+  int   tprintf              (char *fmt, ...);
+  int   wprintf              (char *fmt, ...);
+#endif         

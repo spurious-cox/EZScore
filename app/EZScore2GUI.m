@@ -1,0 +1,434 @@
+/*****************************************************************************
+/*
+/*                    E Z S C O R E   G U I   ( m a c O S )
+/*
+/*       COPYRIGHT (c) 1993 Tim McCoy,  All rights reserved.
+/*
+/*   2.4-r12: native Cocoa window for EZScore2.  The window shows the
+/*   program output in a scrolling monospaced view with a command field
+/*   below it.  The original C engine runs unmodified as a subprocess
+/*   (Contents/Resources/ezscore2) working in ~/.EZScore2 (2.4-r19;
+/*   formerly ~/Documents/EZScore2).
+/*   Up and down arrows in the command field recall command history.
+/*   2.4-r13: standard menu bar.  File Open/Save drive the engine's
+/*   '<' and '>' commands; the Help menu is built from ezscore2.hlp and
+/*   choosing a topic prints that command's instructions in the window.
+/*
+/*****************************************************************************/
+
+#import <Cocoa/Cocoa.h>
+
+@interface EZController : NSObject <NSApplicationDelegate, NSWindowDelegate,
+                                    NSTextFieldDelegate>
+@property (strong) NSWindow      *window;
+@property (strong) NSTextView    *output;
+@property (strong) NSTextField   *input;
+@property (strong) NSTask        *task;
+@property (strong) NSPipe        *inPipe;
+@property (strong) NSMutableArray<NSString *> *history;
+@property (assign) NSInteger      historyPos;
+@property (assign) BOOL           quitting;
+@property (strong) NSString      *workDir;
+@end
+
+@implementation EZController
+
+- (NSFont *)mono
+  {
+  return [NSFont monospacedSystemFontOfSize:13.0 weight:NSFontWeightRegular];
+  }
+
+/*****************************************************************************
+/*  menu construction
+/*****************************************************************************/
+
+- (void)buildMenus
+  {
+  NSMenu *mainMenu = [[NSMenu alloc] init];
+
+  /* application menu */
+  NSMenuItem *appItem = [mainMenu addItemWithTitle:@"EZScore2" action:nil keyEquivalent:@""];
+  NSMenu *appMenu = [[NSMenu alloc] initWithTitle:@"EZScore2"];
+  [appMenu addItemWithTitle:@"About EZScore2"
+                     action:@selector(orderFrontStandardAboutPanel:)
+              keyEquivalent:@""];
+  [appMenu addItem:[NSMenuItem separatorItem]];
+  [appMenu addItemWithTitle:@"Hide EZScore2" action:@selector(hide:) keyEquivalent:@"h"];
+  NSMenuItem *hideOthers = [appMenu addItemWithTitle:@"Hide Others"
+                                              action:@selector(hideOtherApplications:)
+                                       keyEquivalent:@"h"];
+  hideOthers.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagOption;
+  [appMenu addItemWithTitle:@"Show All" action:@selector(unhideAllApplications:) keyEquivalent:@""];
+  [appMenu addItem:[NSMenuItem separatorItem]];
+  [appMenu addItemWithTitle:@"Quit EZScore2" action:@selector(terminate:) keyEquivalent:@"q"];
+  appItem.submenu = appMenu;
+
+  /* file menu */
+  NSMenuItem *fileItem = [mainMenu addItemWithTitle:@"File" action:nil keyEquivalent:@""];
+  NSMenu *fileMenu = [[NSMenu alloc] initWithTitle:@"File"];
+  NSMenuItem *mi;
+  mi = [fileMenu addItemWithTitle:@"Open Meet File…" action:@selector(openMeet:) keyEquivalent:@"o"];
+  mi.target = self;
+  [fileMenu addItem:[NSMenuItem separatorItem]];
+  mi = [fileMenu addItemWithTitle:@"Save Meet Data" action:@selector(saveMeet:) keyEquivalent:@"s"];
+  mi.target = self;
+  mi = [fileMenu addItemWithTitle:@"Save Meet Data As…" action:@selector(saveMeetAs:) keyEquivalent:@"S"];
+  mi.target = self;
+  [fileMenu addItem:[NSMenuItem separatorItem]];
+  [fileMenu addItemWithTitle:@"Close" action:@selector(performClose:) keyEquivalent:@"w"];
+  fileItem.submenu = fileMenu;
+
+  /* edit menu (standard responder chain actions) */
+  NSMenuItem *editItem = [mainMenu addItemWithTitle:@"Edit" action:nil keyEquivalent:@""];
+  NSMenu *editMenu = [[NSMenu alloc] initWithTitle:@"Edit"];
+  [editMenu addItemWithTitle:@"Undo" action:@selector(undo:) keyEquivalent:@"z"];
+  [editMenu addItemWithTitle:@"Redo" action:@selector(redo:) keyEquivalent:@"Z"];
+  [editMenu addItem:[NSMenuItem separatorItem]];
+  [editMenu addItemWithTitle:@"Cut" action:@selector(cut:) keyEquivalent:@"x"];
+  [editMenu addItemWithTitle:@"Copy" action:@selector(copy:) keyEquivalent:@"c"];
+  [editMenu addItemWithTitle:@"Paste" action:@selector(paste:) keyEquivalent:@"v"];
+  [editMenu addItemWithTitle:@"Select All" action:@selector(selectAll:) keyEquivalent:@"a"];
+  editItem.submenu = editMenu;
+
+  /* window menu */
+  NSMenuItem *winItem = [mainMenu addItemWithTitle:@"Window" action:nil keyEquivalent:@""];
+  NSMenu *winMenu = [[NSMenu alloc] initWithTitle:@"Window"];
+  [winMenu addItemWithTitle:@"Minimize" action:@selector(performMiniaturize:) keyEquivalent:@"m"];
+  [winMenu addItemWithTitle:@"Zoom" action:@selector(performZoom:) keyEquivalent:@""];
+  [winMenu addItem:[NSMenuItem separatorItem]];
+  [winMenu addItemWithTitle:@"Bring All to Front" action:@selector(arrangeInFront:) keyEquivalent:@""];
+  winItem.submenu = winMenu;
+  NSApp.windowsMenu = winMenu;
+
+  /* help menu, built from the help file that ships in the bundle */
+  NSMenuItem *helpItem = [mainMenu addItemWithTitle:@"Help" action:nil keyEquivalent:@""];
+  NSMenu *helpMenu = [[NSMenu alloc] initWithTitle:@"Help"];
+  mi = [helpMenu addItemWithTitle:@"EZScore2 Help (all topics)"
+                           action:@selector(helpTopics:) keyEquivalent:@"?"];
+  mi.target = self;
+  mi = [helpMenu addItemWithTitle:@"Every Command, In Detail"
+                           action:@selector(helpAll:) keyEquivalent:@""];
+  mi.target = self;
+  [helpMenu addItem:[NSMenuItem separatorItem]];
+  [self addHelpTopicsToMenu:helpMenu];
+  helpItem.submenu = helpMenu;
+  NSApp.helpMenu = helpMenu;
+
+  [NSApp setMainMenu:mainMenu];
+  }
+
+/* parse ezscore2.hlp: 'TOPIC' lines are topics, '= name =' lines start  */
+/* a section, which becomes a submenu of the Help menu                  */
+- (void)addHelpTopicsToMenu:(NSMenu *)helpMenu
+  {
+  NSString *path = [[[NSBundle mainBundle] resourcePath]
+                       stringByAppendingPathComponent:@"ezscore2.hlp"];
+  NSString *text = [NSString stringWithContentsOfFile:path
+                                             encoding:NSUTF8StringEncoding
+                                                error:nil];
+  if (!text)
+    return;
+
+  NSMenu *section = [[NSMenu alloc] initWithTitle:@"single character commands"];
+  NSMenuItem *sectionItem = [helpMenu addItemWithTitle:@"single character commands"
+                                                action:nil keyEquivalent:@""];
+  sectionItem.submenu = section;
+
+  for (NSString *line in [text componentsSeparatedByString:@"\n"])
+    {
+    if (![line hasPrefix:@"'"])
+      continue;
+    NSRange close = [line rangeOfString:@"'" options:0
+                                  range:NSMakeRange(1, line.length - 1)];
+    if (close.location == NSNotFound)
+      continue;
+    NSString *topic = [line substringWithRange:NSMakeRange(1, close.location - 1)];
+    if ([topic hasPrefix:@"="])
+      { /* a section header: start a new submenu */
+      NSString *name = [[topic stringByReplacingOccurrencesOfString:@"=" withString:@""]
+          stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
+      section = [[NSMenu alloc] initWithTitle:name];
+      sectionItem = [helpMenu addItemWithTitle:name action:nil keyEquivalent:@""];
+      sectionItem.submenu = section;
+      }
+    else
+      {
+      NSMenuItem *item = [section addItemWithTitle:topic
+                                            action:@selector(helpTopic:)
+                                     keyEquivalent:@""];
+      item.target = self;
+      item.representedObject = topic.lowercaseString;
+      }
+    }
+  }
+
+/*****************************************************************************
+/*  menu actions
+/*****************************************************************************/
+
+- (void)helpTopics:(id)sender   { [self submitCommand:@"help"]; }
+- (void)helpAll:(id)sender      { [self submitCommand:@"help -all"]; }
+
+- (void)helpTopic:(NSMenuItem *)item
+  {
+  /* 2.4-r14: credits is its own display; run it rather than describe it */
+  if ([item.representedObject isEqualToString:@"credits"])
+    [self submitCommand:@"credits"];
+  else
+    [self submitCommand:[NSString stringWithFormat:@"help %@", item.representedObject]];
+  }
+
+- (void)openMeet:(id)sender
+  {
+  NSOpenPanel *panel = [NSOpenPanel openPanel];
+  panel.directoryURL = [NSURL fileURLWithPath:self.workDir];
+  panel.canChooseDirectories = NO;
+  panel.allowsMultipleSelection = NO;
+  [panel beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse r)
+    {
+    if (r == NSModalResponseOK && panel.URL)
+      [self submitCommand:[NSString stringWithFormat:@"< \"%@\"", panel.URL.path]];
+    }];
+  }
+
+- (void)saveMeet:(id)sender
+  {
+  [self submitCommand:@">"];
+  }
+
+- (void)saveMeetAs:(id)sender
+  {
+  NSSavePanel *panel = [NSSavePanel savePanel];
+  panel.directoryURL = [NSURL fileURLWithPath:self.workDir];
+  panel.nameFieldStringValue = @"meet.ez";
+  [panel beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse r)
+    {
+    if (r == NSModalResponseOK && panel.URL)
+      [self submitCommand:[NSString stringWithFormat:@"> \"%@\"", panel.URL.path]];
+    }];
+  }
+
+/*****************************************************************************
+/*  application lifecycle and window
+/*****************************************************************************/
+
+- (void)applicationWillFinishLaunching:(NSNotification *)note
+  {
+  [self buildMenus];
+  }
+
+- (void)applicationDidFinishLaunching:(NSNotification *)note
+  {
+  self.history = [NSMutableArray array];
+  self.historyPos = 0;
+  self.quitting = NO;
+  self.workDir = [NSHomeDirectory() stringByAppendingPathComponent:@".EZScore2"];
+  [[NSFileManager defaultManager] createDirectoryAtPath:self.workDir
+                            withIntermediateDirectories:YES
+                                             attributes:nil
+                                                  error:nil];
+
+  NSRect frame = NSMakeRect(0, 0, 900, 620);
+  NSUInteger style = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable |
+                     NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable;
+  self.window = [[NSWindow alloc] initWithContentRect:frame
+                                            styleMask:style
+                                              backing:NSBackingStoreBuffered
+                                                defer:NO];
+  self.window.title = @"EZScore2 \u2014 Copyright \u00a9 1993, 2026 Tim McCoy";
+  self.window.delegate = self;
+  [self.window center];
+
+  NSView *content = self.window.contentView;
+
+  /* command field along the top */
+  self.input = [[NSTextField alloc] initWithFrame:NSMakeRect(8, frame.size.height - 34, frame.size.width - 16, 26)];
+  self.input.font = [self mono];
+  self.input.delegate = self;
+  self.input.target = self;
+  self.input.action = @selector(commandEntered:);
+  self.input.placeholderString = @"type a command - 'help' lists them all";
+  self.input.autoresizingMask = NSViewWidthSizable | NSViewMinYMargin;
+  [content addSubview:self.input];
+
+  /* scrolling output view below it */
+  NSScrollView *scroll = [[NSScrollView alloc]
+      initWithFrame:NSMakeRect(0, 0, frame.size.width, frame.size.height - 42)];
+  scroll.hasVerticalScroller = YES;
+  scroll.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+
+  self.output = [[NSTextView alloc] initWithFrame:scroll.bounds];
+  self.output.editable = NO;
+  self.output.richText = NO;
+  self.output.font = [self mono];
+  self.output.autoresizingMask = NSViewWidthSizable;
+  self.output.textContainer.widthTracksTextView = YES;
+  scroll.documentView = self.output;
+  [content addSubview:scroll];
+
+  [self.window makeKeyAndOrderFront:nil];
+  [self.window makeFirstResponder:self.input];
+  [NSApp activateIgnoringOtherApps:YES];
+
+  [self launchEngine];
+  }
+
+- (void)launchEngine
+  {
+  NSString *resources = [[NSBundle mainBundle] resourcePath];
+  NSString *engine = [resources stringByAppendingPathComponent:@"ezscore2"];
+
+  self.task = [[NSTask alloc] init];
+  self.task.executableURL = [NSURL fileURLWithPath:engine];
+  self.task.currentDirectoryURL = [NSURL fileURLWithPath:self.workDir];
+
+  self.inPipe = [NSPipe pipe];
+  NSPipe *outPipe = [NSPipe pipe];
+  self.task.standardInput  = self.inPipe;
+  self.task.standardOutput = outPipe;
+  self.task.standardError  = outPipe;
+
+  __weak EZController *weakSelf = self;
+  outPipe.fileHandleForReading.readabilityHandler = ^(NSFileHandle *h)
+    {
+    NSData *d = h.availableData;
+    if (d.length)
+      {
+      NSString *s = [[NSString alloc] initWithData:d encoding:NSUTF8StringEncoding];
+      if (s)
+        dispatch_async(dispatch_get_main_queue(), ^{ [weakSelf appendOutput:s]; });
+      }
+    };
+
+  self.task.terminationHandler = ^(NSTask *t)
+    {
+    dispatch_async(dispatch_get_main_queue(), ^
+      {
+      EZController *me = weakSelf;
+      if (!me) return;
+      if (me.quitting)
+        [NSApp terminate:nil];
+      else
+        {
+        [me appendOutput:@"\n[EZScore2 engine exited - close the window to quit]\n"];
+        me.input.enabled = NO;
+        }
+      });
+    };
+
+  NSError *err = nil;
+  if (![self.task launchAndReturnError:&err])
+    [self appendOutput:[NSString stringWithFormat:@"Could not start the EZScore2 engine: %@\n",
+                        err.localizedDescription]];
+  else
+    [self appendOutput:[NSString stringWithFormat:@"[meet files live in %@]\n", self.workDir]];
+  }
+
+- (void)appendOutput:(NSString *)s
+  {
+  NSAttributedString *a = [[NSAttributedString alloc]
+      initWithString:s attributes:@{ NSFontAttributeName : [self mono] }];
+  [self.output.textStorage appendAttributedString:a];
+  [self.output scrollRangeToVisible:NSMakeRange(self.output.string.length, 0)];
+  }
+
+- (void)sendLine:(NSString *)line
+  {
+  if (self.task.running)
+    {
+    NSString *full = [line stringByAppendingString:@"\n"];
+    [self.inPipe.fileHandleForWriting writeData:
+        [full dataUsingEncoding:NSUTF8StringEncoding]];
+    }
+  }
+
+/* echo a command into the output pane and hand it to the engine */
+- (void)submitCommand:(NSString *)line
+  {
+  [self appendOutput:[line stringByAppendingString:@"\n"]];
+  if ([[line stringByTrimmingCharactersInSet:
+        [NSCharacterSet whitespaceCharacterSet]].lowercaseString hasPrefix:@"quit"])
+    self.quitting = YES;
+  [self sendLine:line];
+  }
+
+- (void)commandEntered:(id)sender
+  {
+  NSString *line = self.input.stringValue;
+  self.input.stringValue = @"";
+  if (line.length)
+    [self.history addObject:line];
+  self.historyPos = (NSInteger) self.history.count;
+  [self submitCommand:line];
+  }
+
+/* up/down arrow history in the command field */
+- (BOOL)control:(NSControl *)control
+       textView:(NSTextView *)tv
+    doCommandBySelector:(SEL)sel
+  {
+  if (sel == @selector(moveUp:))
+    {
+    if (self.historyPos > 0)
+      {
+      self.historyPos--;
+      self.input.stringValue = self.history[(NSUInteger) self.historyPos];
+      }
+    return YES;
+    }
+  if (sel == @selector(moveDown:))
+    {
+    if (self.historyPos < (NSInteger) self.history.count - 1)
+      {
+      self.historyPos++;
+      self.input.stringValue = self.history[(NSUInteger) self.historyPos];
+      }
+    else
+      {
+      self.historyPos = (NSInteger) self.history.count;
+      self.input.stringValue = @"";
+      }
+    return YES;
+    }
+  return NO;
+  }
+
+/* closing the window or Cmd-Q sends 'quit' to the engine first so the */
+/* save-your-changes question can be answered in the window            */
+- (NSApplicationTerminateReply)applicationShouldTerminate:(NSApplication *)app
+  {
+  if (self.task.running && !self.quitting)
+    {
+    self.quitting = YES;
+    [self submitCommand:@"quit"];
+    return NSTerminateCancel;   /* engine exit completes the quit */
+    }
+  return NSTerminateNow;
+  }
+
+- (BOOL)windowShouldClose:(NSWindow *)w
+  {
+  [NSApp terminate:nil];
+  return NO;
+  }
+
+- (void)applicationWillTerminate:(NSNotification *)note
+  {
+  if (self.task.running)
+    [self.task terminate];
+  }
+
+@end
+
+int main(int argc, const char *argv[])
+  {
+  @autoreleasepool
+    {
+    NSApplication *app = [NSApplication sharedApplication];
+    [app setActivationPolicy:NSApplicationActivationPolicyRegular];
+    EZController *c = [[EZController alloc] init];
+    app.delegate = c;
+    [app run];
+    }
+  return 0;
+  }

@@ -1,0 +1,162 @@
+EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
+'?'
+ ?                  list the single character edit commands.
+'#'
+ # <text>           a comment line; it is echoed and otherwise ignored.
+'<'
+ < <filename>       read a meet file (same rules as REAd).
+'>'
+ > [filename]       save meet data (same rules as SAVe; the default
+ file is used when no name is given).
+'/'
+ / <text>           find competitors whose name contains the text.
+'c'
+ c <custom#> <div#> <team#> <"name"> [comp#] [scores]   add a competitor.
+'d'
+ d [<div#>[.sub] <"title"> [limit [base]]]   define or list divisions.
+'e'
+ e [<event#> <"title">]   define or list events.  Define events first.
+ EVent and EVents are accepted in place of 'e'.
+'t'
+ t [<team#> <"title"> ["info"]]   define or list teams.
+'x'
+ x <comp#>          scratch (remove) a competitor.
+'= meet setup ='
+'ALIAS'
+ ALIAS [name [text]]   define an alias or list those defined.
+'DEFAULTfile'
+ DEFAULTfile [filename]   set the default data file for updates.
+'FORMat'
+ FORMat [0|1|2]     save order: 0 original, 1 by team, 2 by division.
+'HELPFile'
+ HELPFile [filename]   set the help file name.
+'HIGHscore'
+ HIGHscore [value]  set the maximum valid score.
+'HOST'
+ HOST ["location"]  set the host/location line for reports.
+'MEET'
+ MEET ["title"]     set the meet title line for reports.
+'METHod'
+ METHod [0|1|2 [count]]   team scoring: 0 all around, 1 event,
+ 2 modified; count = how many scores contribute.
+'PASSword'
+ PASSword [text]    define the program password.
+'UNALIAS'
+ UNALIAS <name ...>   remove alias definitions.
+'UPDAte'
+ UPDAte [n]         auto-save after n score changes.
+'= organizing the meet ='
+'INFOrmation'
+ INFOrmation [div ...|-all]   competitor counts by team and division.
+'MANual'
+ MANual [div ...]   print blank score sheets for manual scoring.
+'RANGe'
+ RANGe              display the competitor number range per division.
+'ROTATE'
+ ROTATE [n]         set the number of rotations (events).
+'ROTAtion'
+ ROTAtion [div ...|-all] [-name]   build balanced event rotations.
+'SEED'
+ SEED [n]           set the random seed for rotation shuffles.
+'CUSTOMno'
+ CUSTOMno [comp# [custom#]]   set or audit custom numbers.
+'= scores and standings ='
+'ABout'
+ ABout c|t|d <#>    display everything about competitor #, team #,
+ or division #[.sub]: identity, members, scores and visibility.
+'COACh'
+ COACh [team# [event#|-all]]   coach report for a team or all teams.
+'DIVision'
+ DIVision [div#[.sub] [event#|-all] [-statistics]]   list division(s).
+'MOVe'
+ MOVe <comp#> <div#>[.sub]   move a competitor to another division.
+'NONZeros'
+ NONZeros <n>       list competitors without exactly n non-zero scores.
+'SCORE'
+ <comp#> <score> [score ...]   enter scores for a competitor.  Each
+ score goes to the competitor's next event.  This is a data line, not
+ a keyword: type the competitor number followed by the score(s).
+'STATistics'
+ STATistics d <div#>[.sub] [event#]   division statistics.
+ STATistics t <team#> [event#]        team statistics.
+ Shows zero/value counts, sum, min, max, average, mode, median and
+ standard deviation.  Without an event the all around is used.
+'TEAM'
+ TEAM [team# [event#|-all] [-statistics]]   list team(s).
+'VERify'
+ VERify [-initialize]   show scores by last event entered.
+'VISible'
+ VISible ?|-all|-visible|-invisible|d ...|t ...|comp# ...   toggle
+ competitor, team, or division visibility.
+'= files and printing ='
+'ALABEL'
+ ALABEL <comp#> [event#]   print award label(s) for one competitor.
+'AWARD'
+ AWARD <div#>[.sub] <places> [event#]   print award standings.
+'CATfile'
+ CATfile <file>     show a stored file's contents (names as shown
+ by LISt; ~/.EZScore2 is searched, .ez assumed without an extension).
+'CLOse'
+ CLOse [printer]    close the print file; a print job started with
+ 'open printer' prints its pages now.
+'DELfile'
+ DELfile <file>     delete a file from ~/.EZScore2.  You are asked to
+ confirm before anything is removed.
+'EXPort'
+ EXPort <filename>  write a tab separated export of all data.
+'FINAL'
+ FINAL [-0|-1|-2] [filename]   write the final meet report: -0 one
+ combined list, -1 one line per competitor (default), -2 two lines.
+'LABEL'
+ LABEL <div#>[.sub] <places> [event#]   print award labels.
+'LABELSTYLE'
+ LABELSTYLE [columns [width [indent]]]   set label layout.
+'LISt'
+ LISt               list the meet files stored in ~/.EZScore2.
+'OPEn'
+ OPEn [filename]    open a print file; output is echoed to it.
+ OPEn printer       start a print job; output is captured and the
+ pages (8.5 x 11 portrait) print when the job is closed.
+'PRInt'
+ PRInt [on|off [filename]]   turn print echoing on or off.
+'PRINTERNAME'
+ PRINTERNAME [name]   set the printer or print file name.  'printer'
+ sends print output to the system printer (awards, labels, final,
+ coach) formatted for 8.5 x 11 portrait pages.
+'REAd'
+ REAd <file>        load a meet file.  Without a path the file is
+ found in ~/.EZScore2; without an extension .ez is assumed.
+'ROSter'
+ ROSter [filename]  print a team by team roster.
+'SAVe'
+ SAVe [file]        save meet data.  With no name you are asked for
+ one.  Without a path the file is written to ~/.EZScore2; without an
+ extension .ez is appended; another extension is kept as typed.
+'SETup'
+ SETup [type margin lines page cols cond std]   printer page setup.
+'SKIp'
+ SKIp [n]           labels to skip on the first label page.
+'WRITe'
+ WRITe <filename>   save all meet data to the named file.
+'= program ='
+'AUTOhelp'
+ AUTOhelp [on|off]   show help automatically after a command error.
+'BREak'
+ BREak [on|off]   on: ties advance places (1,2,2,4).  off: (1,2,2,3).
+'CREDits'
+ CREDits            display the program credits:
+ EZScore2 (Event scoring for Personal Computers) Version 2.0
+ Tim McCoy, Mission Viejo, CA
+'CURRent'
+ CURRent            display the current program states.
+'HELP'
+ HELP [topic|-all]  display help topics.
+'MAXimum'
+ MAXimum            display name and report length information.
+'PURGE'
+ PURGE              release all meet data (offers to save first).
+'QUIT'
+ QUIT               leave EZScore2 (offers to save first).
+'SCREen'
+ SCREen [rows]      rows shown before pausing.  Default 999 (no pause);
+ 'screen 24' restores the 1993 screenful-at-a-time behavior.

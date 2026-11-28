@@ -1,0 +1,1993 @@
+/*****************************************************************************
+/*
+/*                             E Z S C O R E
+/*
+/*       COPYRIGHT (c) 1993 Tim McCoy,  All rights reserved.
+/*
+/*   EZScore (Gymnastics scoring for Personal Computers) Version 2.4
+/*    Program concept, original and continued AMIGA/PC Code by
+/*     Tim McCoy, 65-B N. San Marcos Road, Santa Barbara, CA 93111
+/*
+/*   RECONSTRUCTION (Version 2.4-r28, June 2026):
+/*   r9: fixed a 1993 crash on single word competitor names (strrchr
+/*       NULL dereference in editcmd.c and keyword.c).
+/*   r10: screen paging is off by default (screensize 999); terminals
+/*        scroll now.  'screen 24' restores the 1993 pause behavior.
+/*   r11: EZScore2.app bundle (make install): Terminal launcher, help
+/*        file found beside the executable, data in ~/Documents/EZScore2.
+/*   r12: native GUI app (app/EZScore2GUI.m) replaces the Terminal
+/*        launcher; stdout is line buffered when piped so the window
+/*        sees output immediately.
+/*   r13: standard menu bar in the GUI; the Help menu is built from
+/*        ezscore2.hlp and topics print their instruction details.
+/*   r14: help loads quietly (no file banner); 'help credits' details
+/*        the credits, and the menu CREDits item runs the command.
+/*   r15: score entry help topic moved from the single character
+/*        group to scores and standings, listed as SCORE.
+/*   r16: credits modernized: copyright now 1993, 2026; shareware
+/*        registration text and mailing address removed.
+/*   r17: no 'EZScore2> ' prompt when input is piped; the GUI window
+/*        provides its own command field.
+/*   r20: SAVe and REAd commands; they and > and < resolve names in
+/*        ~/.EZScore2 with a default .ez extension (SAVe with no name
+/*        prompts).  The print spooler name is now 'printer' and jobs
+/*        are formatted for 8.5 x 11 portrait pages.
+/*   r21: report columns are sized by the event name (plus two spaces)
+/*        rather than fixed widths (colw in srtprnt.c); any event
+/*        based competition gets natural column spacing.
+/*   r22: short event names (V, AA) floor at the data width: 6 for a
+/*        score cell (xx.xxx), 12 when the place shares the cell.
+/*   r23: the score column floor follows the highscore setting (and
+/*        the all around column allows for the sum over every event),
+/*        so high scoring competitions keep aligned columns.
+/*   r24: optional scoring retired (gymnastics no longer separates
+/*        compulsory and optional): the optional and elitefactor
+/*        commands are gone, files save one score per event (legacy
+/*        pair files load with each pair summed), and -3/-4 final
+/*        reports collapse to the two line style.  New LISt command
+/*        shows the files stored in ~/.EZScore2.
+/*   r25: CATfile <file> shows a stored file's contents and DELfile
+/*        <file> removes one (after asking); both use the LISt names
+/*        (minimum syntax CAT and DEL; renamed in r26).
+/*   r27: ABout c|t|d <#> displays everything about one competitor,
+/*        team, or division: identity, members, scores, visibility.
+/*   r28: a second EZScore2 started in the same directory is warned
+/*        that the data file is in use (flock on .ezscore2.lock).
+/*
+/*   r2: fixed stcompare() in ezstat.c (compared pointers, not values).
+/*   r3: restored the STATistics command (stat_help in ezscore2.h showed
+/*       the lost ezscore2.c had one; it was missed in r1).
+/*   r4: interactive prompt now uses libedit so backspace, arrow keys
+/*       and command history work at the terminal.
+/*   r5: printer name 'lpr' pipes print output to the system printer
+/*       (open_printer in srtprnt.c), restoring 1993 paper printing.
+/*   r6: gettoken expands a leading ~/ in tokens to $HOME so shell
+/*       style file names work in every file taking command.
+/*   r7: help topics grouped by function ('=' section headers in the
+/*       help file; print_help_topics in sendhelp.c renders them).
+/*   r8: the word forms EVent/EVents are accepted for the 'e' command
+/*       ('event 1 ...' previously failed parsing 'vent' as number 0).
+/*
+/*   The original ezscore2.c was lost with the Trinity volume.  This file
+/*   was reconstructed from the surviving modules (editcmd.c, keyword.c,
+/*   sendhelp.c, ezstat.c, srtprnt.c), the master header ezscore2.h (which
+/*   preserved every function signature), and ezscore2.ext (which preserved
+/*   the exact type of every global variable).  Behavior was inferred from
+/*   the call sites in the surviving code; where the original behavior was
+/*   not recoverable it is documented at the function involved.
+/*
+/*****************************************************************************/
+
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+#include <unistd.h>
+#include <sys/stat.h>            /* mkdir for the ~/.EZScore2 data dir  */
+#include <sys/file.h>            /* flock for the instance check       */
+#include <fcntl.h>
+#include <dirent.h>              /* scandir for the LISt command       */
+#include <time.h>                /* file dates for the LISt command    */
+#include <editline/readline.h>   /* line editing and history (libedit) */
+#ifdef __APPLE__
+#include <mach-o/dyld.h>         /* _NSGetExecutablePath, for the help */
+#endif                           /* file fallback when run as an app   */
+
+#include "ezscore2.h"
+#include "countries.h"
+#include "editcmd.h"
+#include "sendhelp.h"
+#include "keyword.h"
+#include "ezstat.h"
+#include "srtprnt.h"
+#include "missing_decls.h"
+
+/*****************************************************************************
+/*
+/*            G L O B A L    D E F I N I T I O N S
+/*
+/*  These are the definitions for every global declared in ezscore2.ext,
+/*  except those owned by other modules: data, printer (srtprnt.c),
+/*  tm, evnt (keyword.c) and long_keyword_len (sendhelp.c).
+/*
+/*****************************************************************************/
+
+char                aformat[256];
+char                buffer[TLEN];
+char                cmdln_info[TLEN];
+char                e_names[MAXEVENTS] [MAX_EVENT_LEN + 1];
+char                final_print[TLEN];
+char                outmsg[TLEN];
+char                p_fname[TLEN];
+char                printer_name[TLEN];
+char                password[SLEN];
+char                s1[TLEN];
+char                s2[TLEN];
+char                token[TLEN];
+char                utoken[TLEN];
+char               *update_file    = (char *) NULL;
+char               *help_filename  = (char *) NULL;
+char               *host_location  = (char *) NULL;
+char               *lineptr        = (char *) NULL;
+char               *linestart      = (char *) NULL;
+char               *meet_title     = (char *) NULL;
+alias_ptr           alias_head     = ANIL;
+comp_ptr            first_comp     = CNIL;
+comp_ptr            ucomp          = CNIL;
+comp_ptr           *sort_ptr       = (comp_ptr *) NULL;
+div_ptr             dname          = DNIL;
+div_ptr             first_div      = DNIL;
+div_ptr             udiv           = DNIL;
+double              c_factor       = 1.0;   /* fixed: optional scoring  */
+double              o_factor       = 1.0;
+double              ad;
+double              av;
+double              highscore      = 10.0;
+double              low[MAXEVENTS];
+double              sd;
+double              stmax;
+double              stmean;
+double              stmin;
+double              stmode;
+double              sum;
+double             *array          = (double *) NULL;
+double             *stat_ptr       = (double *) NULL;
+help_ptr            first_help     = HELPNIL;
+help_ptr            current_help   = HELPNIL;
+int                 autohelp       = 1;
+int                 blanks         = 0;
+int                 breakit        = 0;
+int                 cnd_print      = 15;   /* Epson SI: condensed print */
+int                 cols           = 80;
+int                 label_width    = 40;
+int                 label_columns  = 1;
+int                 label_indent   = 3;
+#ifdef DEBUG
+int                 debug          = 0;
+#endif
+int                 div_len        = 0;
+int                 divcount       = 0;
+int                 dprint         = 0;
+int                 e_names_len[MAXEVENTS];
+int                 eventcount     = 0;
+int                 extra_lines    = 1;
+int                 first_base     = 0;
+int                 full_name_len  = 0;
+int                 labels_printed = 0;
+int                 last_name_len  = 0;
+int                 mac_font_l     = 4;    /* Monaco */
+int                 mac_font_r     = 4;
+int                 mac_font_s     = 4;
+int                 mac_fsize_l    = 9;
+int                 mac_fsize_r    = 9;
+int                 mac_fsize_s    = 9;
+int                 mac_ncols_l    = 80;
+int                 mac_ncols_r    = 80;
+int                 mac_ncols_s    = 80;
+int                 mac_nrows_l    = 24;
+int                 mac_nrows_r    = 24;
+int                 method         = AMETHOD;
+int                 needs_to_update = 0;
+int                 nonblanks      = 0;
+int                 nrows          = 24;
+int                 num_errors     = 0;
+int                 num_warnings   = 0;
+int                 optional       = 0;     /* fixed: optional scoring  */
+                                             /* was retired in 2.4-r24;  */
+                                             /* kept for ezscore2.ext     */
+int                 outputformat   = ORIG;
+int                 page           = 10;
+int                 paged_count    = 0;
+int                 pause_on_error = 0;
+int                 rotate_count   = 0;
+int                 screensize     = 999;  /* 2.4-r10: paging off by      */
+                                           /* default; 'screen 24' brings */
+                                           /* back the 1993 behavior      */
+int                 seed_value     = 0;
+int                 sheet_feed     = 0;
+int                 skip           = 0;
+int                 sort_ptr_len   = 0;
+int                 stat_ptr_len   = 0;
+int                 std_print      = 18;   /* Epson DC2: cancel condensed */
+int                 team_len       = 0;
+int                 team_scores_count = 3;
+int                 teamcount      = 0;
+int                 top_margin     = 0;
+int                 uevent         = 0;
+int                 update_count   = 0;
+int                 update_limit   = 20;
+team_ptr            first_team     = TNIL;
+team_ptr            tname          = TNIL;
+team_ptr            uteam          = TNIL;
+text_ptr            utext          = TEXTNIL;
+
+/*****************************************************************************
+/*            G E T T O K E N
+/*
+/*  Pull the next whitespace delimited (or double quoted) token from
+/*  input starting at offset *loc.  *loc is advanced past the token
+/*  unless retain is set.  Returns nonzero when a token was found.
+/*****************************************************************************/
+int gettoken(char *input, char *tok, int *loc, int retain)
+  {
+  int  i;
+  int  k = 0;
+  int  quoted = 0;
+
+  tok[0] = '\0';
+  if (!ISchar(input))
+    return (0);
+  i = *loc;
+  while (input[i] && isspace((unsigned char) input[i]))
+    i++;
+  if (!input[i])
+    {
+    if (!retain)
+      *loc = i;
+    return (0);
+    }
+  if ((input[i] == '"') || (input[i] == '\''))
+    { /* single quotes also group, as the help file topic lines show */
+    char  q = input[i];
+    quoted = 1;
+    i++;
+    while (input[i] && (input[i] != q))
+      tok[k++] = input[i++];
+    if (input[i] == q)
+      i++;
+    }
+  else
+    {
+    while (input[i] && (!isspace((unsigned char) input[i])))
+      tok[k++] = input[i++];
+    }
+  tok[k] = '\0';
+  /* 2.4-r6: expand a leading ~/ to the home directory so file names   */
+  /* like ~/Desktop/info.ez work as they do at the shell               */
+  if ((tok[0] == '~') && (tok[1] == '/'))
+    {
+    char  *home = getenv("HOME");
+    static char hbuf[TLEN];
+    if (ISchar(home) && ((strlen(home) + k) < TLEN))
+      {
+      (void)sprintf(hbuf, "%s%s", home, tok + 1);
+      (void)strcpy(tok, hbuf);
+      k = strlen(tok);
+      }
+    }
+  /* advance past trailing whitespace so the saved offset rests on the */
+  /* next token; the rotation keyword's switch blanking depends on it  */
+  while (input[i] && isspace((unsigned char) input[i]))
+    i++;
+  if (!retain)
+    *loc = i;
+  return (k + quoted);
+  } /* gettoken */
+
+/*****************************************************************************
+/*            C A P T U R E _ S U B
+/*
+/*  Interpret a token of the form "n" or "n.m" as item n, sub item m.
+/*  Non numeric tokens yield item = 0 (callers test item for validity).
+/*****************************************************************************/
+int capture_sub(char *tok, int *item, int *sub)
+  {
+  char  *dot;
+
+  *item = atoi(tok);
+  *sub  = 0;
+  if (*item < 0)
+    *item = 0;
+  dot = strchr(tok, (int) '.');
+  if (ISchar(dot))
+    *sub = atoi(dot + 1);
+  if (*sub < 0)
+    *sub = 0;
+  return (*item);
+  } /* capture_sub */
+
+/*****************************************************************************
+/*            L O W E R C A S E  /  U P P E R C A S E
+/*****************************************************************************/
+char *lowercase(char *tok)
+  {
+  char  *t;
+  for (t = tok; *t; t++)
+    *t = tolower((unsigned char) *t);
+  return (tok);
+  } /* lowercase */
+
+char *uppercase(char *tok)
+  {
+  char  *t;
+  for (t = tok; *t; t++)
+    *t = toupper((unsigned char) *t);
+  return (tok);
+  } /* uppercase */
+
+/*****************************************************************************
+/*            M Y _ S T R S T R
+/*
+/*  Case insensitive substring search.
+/*****************************************************************************/
+char *my_strstr(char *source, char *part)
+  {
+  char  *s;
+  char  *a;
+  char  *b;
+
+  if ((!ISchar(source)) || (!ISchar(part)) || (!*part))
+    return (source);
+  for (s = source; *s; s++)
+    {
+    for (a = s, b = part;
+         *a && *b && (tolower((unsigned char) *a) == tolower((unsigned char) *b));
+         a++, b++)
+      {
+      }
+    if (!*b)
+      return (s);
+    }
+  return ((char *) 0);
+  } /* my_strstr */
+
+/*****************************************************************************
+/*            S E A R C H _ F O R
+/*
+/*  List every competitor whose name contains str (case insensitive).
+/*****************************************************************************/
+int search_for(char *str)
+  {
+  int   found = 0;
+
+  while (*str && isspace((unsigned char) *str))
+    str++;
+  if (!*str)
+    {
+    (void)eprintf("Search string required.\n");
+    return (0);
+    }
+  ucomp = first_comp;
+  while (IScomp(ucomp))
+    {
+    if (ISchar(my_strstr(ucomp->name, str)))
+      {
+      found++;
+      if (!tprintf(" %4d %s of '%s' in division [%d.%d] '%s'\n",
+                   ucomp->comp_number,
+                   ucomp->name,
+                   ucomp->team_info->td_name,
+                   ucomp->div_info->td_number,
+                   ucomp->div_info->td_subnumber,
+                   ucomp->div_info->td_name))
+        return (found);
+      }
+    ucomp = ucomp->next_comp;
+    }
+  if (!found)
+    (void)printf("No competitor name contains '%s'.\n", str);
+  return (found);
+  } /* search_for */
+
+/*****************************************************************************
+/*            A L I A S   S U P P O R T
+/*****************************************************************************/
+char *alias_get(char *input)
+  {
+  alias_ptr  alias = alias_head;
+
+  while (alias)
+    {
+    if (!strcmp(alias->name, input))
+      return (alias->text);
+    alias = alias->next;
+    }
+  return ((char *) 0);
+  } /* alias_get */
+
+int alias_set(char *alias_text)
+  {
+  int        j = 0;
+  char      *rest;
+  char      *text;
+  alias_ptr  alias;
+  static char aname[ILEN];
+
+  if (!gettoken(alias_text, aname, &j, 0))
+    return (0);                  /* no name: caller lists all aliases */
+  rest = alias_text + j;
+  while (*rest && isspace((unsigned char) *rest))
+    rest++;
+  if (!*rest)
+    { /* name only: display that alias if it exists */
+    text = alias_get(aname);
+    if (ISchar(text))
+      (void)tprintf("        alias %s '%s'\n", aname, text);
+    else
+      (void)eprintf("%s is not an alias.\n", aname);
+    return (1);
+    }
+  /* strip optional surrounding quotes from the alias text */
+  if ((*rest == '"') && (rest[strlen(rest) - 1] == '"') && (strlen(rest) > 1))
+    {
+    rest[strlen(rest) - 1] = '\0';
+    rest++;
+    }
+  alias = alias_head;
+  while (alias && strcmp(alias->name, aname))
+    alias = alias->next;
+  if (!alias)
+    {
+    alias = (alias_ptr) calloc((size_t) 1, (size_t) sizeof(*alias));
+    if (!alias)
+      {
+      (void)eprintf("Unable to allocate space for alias '%s'.\n", aname);
+      return (1);
+      }
+    alias->name = (char *) malloc(strlen(aname) + 1);
+    if (!alias->name)
+      {
+      free(alias);
+      (void)eprintf("Unable to allocate space for alias '%s'.\n", aname);
+      return (1);
+      }
+    (void)strcpy(alias->name, aname);
+    alias->next = alias_head;
+    alias_head = alias;
+    }
+  else
+    free(alias->text);
+  alias->text = (char *) malloc(strlen(rest) + 1);
+  if (alias->text)
+    (void)strcpy(alias->text, rest);
+  else
+    (void)eprintf("Unable to allocate space for alias text.\n");
+  return (1);
+  } /* alias_set */
+
+char *alias_expand(char *original)
+  {
+  int          j = 0;
+  char        *text;
+  static char  atoken[ILEN];
+  static char  expanded[TLEN * 2];
+
+  if (!gettoken(original, atoken, &j, 0))
+    return (original);
+  text = alias_get(atoken);
+  if (!ISchar(text))
+    return (original);
+  (void)sprintf(expanded, "%s%s", text, original + j);
+  expanded[TLEN - 1] = '\0';   /* result must still fit the line buffers */
+  return (expanded);
+  } /* alias_expand */
+
+int unalias(char *name)
+  {
+  alias_ptr  alias = alias_head;
+  alias_ptr  prev  = ANIL;
+
+  while (alias && strcmp(alias->name, name))
+    {
+    prev = alias;
+    alias = alias->next;
+    }
+  if (!alias)
+    return (0);
+  if (prev)
+    prev->next = alias->next;
+  else
+    alias_head = alias->next;
+  free(alias->name);
+  free(alias->text);
+  free(alias);
+  return (1);
+  } /* unalias */
+
+/*****************************************************************************
+/*            A D D _ D I V
+/*
+/*  Define (or redefine) a division.  The competitor number base comes
+/*  from the global first_base (set by the optional fourth token of the
+/*  'd' command in editcmd.c); after each new division first_base is
+/*  advanced past the division's range so consecutive divisions receive
+/*  non overlapping competitor numbers by default.
+/*****************************************************************************/
+int add_div(int divno, int subdivno, char *divname, int range)
+  {
+  div_ptr  nd;
+
+  SETudiv(divno, subdivno);
+  if (ISdiv(udiv))
+    { /* redefine title (and range when given) */
+    free(udiv->td_name);
+    udiv->td_name = (char *) malloc(strlen(divname) + 1);
+    if (!udiv->td_name)
+      {
+      (void)eprintf("Unable to allocate space for division title.\n");
+      return (0);
+      }
+    (void)strcpy(udiv->td_name, divname);
+    if (range > 0)
+      udiv->td_range[TD_LIMIT] = range;
+    (void)printf("NOTE: redefined division [%d.%d] to '%s'\n",
+                 divno, subdivno, divname);
+    }
+  else
+    {
+    nd = (div_ptr) calloc((size_t) 1, (size_t) sizeof(div_rec));
+    if (!nd)
+      {
+      (void)eprintf("Unable to allocate space for division '%s'.\n", divname);
+      return (0);
+      }
+    nd->td_name = (char *) malloc(strlen(divname) + 1);
+    if (!nd->td_name)
+      {
+      free(nd);
+      (void)eprintf("Unable to allocate space for division title.\n");
+      return (0);
+      }
+    (void)strcpy(nd->td_name, divname);
+    nd->td_info             = (char *) NULL;
+    nd->td_number           = divno;
+    nd->td_subnumber        = subdivno;
+    nd->td_range[TD_LIMIT]  = (range > 0) ? range : 100;
+    nd->td_range[TD_BASE]   = first_base;
+    nd->td_range[TD_HIGH]   = first_base;
+    nd->td_members          = 0;
+    nd->td_mark             = 1;
+    nd->first_member        = CNIL;
+    nd->last_member         = CNIL;
+    nd->td_next             = DNIL;
+    if (ISNOTdiv(first_div))
+      first_div = nd;
+    else
+      {
+      udiv = first_div;
+      while (ISdiv(udiv->td_next))
+        udiv = udiv->td_next;
+      udiv->td_next = nd;
+      }
+    divcount++;
+    first_base = nd->td_range[TD_BASE] + nd->td_range[TD_LIMIT];
+    (void)printf("NOTE: division [%d.%d] '%s' added. [numbers %d - %d]\n",
+                 divno, subdivno, divname,
+                 nd->td_range[TD_BASE] + 1,
+                 nd->td_range[TD_BASE] + nd->td_range[TD_LIMIT]);
+    }
+  if ((int) strlen(divname) > div_len)
+    div_len = strlen(divname);
+  return (1);
+  } /* add_div */
+
+/*****************************************************************************
+/*            A D D _ T E A M
+/*****************************************************************************/
+int add_team(int teamno, int subteamno, char *teamname, char *info)
+  {
+  team_ptr  nt;
+
+  SETuteam(teamno, subteamno);
+  if (ISteam(uteam))
+    { /* redefine title and info */
+    free(uteam->td_name);
+    uteam->td_name = (char *) malloc(strlen(teamname) + 1);
+    if (!uteam->td_name)
+      {
+      (void)eprintf("Unable to allocate space for team title.\n");
+      return (0);
+      }
+    (void)strcpy(uteam->td_name, teamname);
+    if (ISchar(info) && strlen(info))
+      {
+      free(uteam->td_info);
+      uteam->td_info = (char *) malloc(strlen(info) + 1);
+      if (uteam->td_info)
+        (void)strcpy(uteam->td_info, info);
+      }
+    (void)printf("NOTE: redefined team [%d] to '%s'\n", teamno, teamname);
+    }
+  else
+    {
+    nt = (team_ptr) calloc((size_t) 1, (size_t) sizeof(team_rec));
+    if (!nt)
+      {
+      (void)eprintf("Unable to allocate space for team '%s'.\n", teamname);
+      return (0);
+      }
+    nt->td_name = (char *) malloc(strlen(teamname) + 1);
+    if (!nt->td_name)
+      {
+      free(nt);
+      (void)eprintf("Unable to allocate space for team title.\n");
+      return (0);
+      }
+    (void)strcpy(nt->td_name, teamname);
+    nt->td_info = (char *) NULL;
+    if (ISchar(info) && strlen(info))
+      {
+      nt->td_info = (char *) malloc(strlen(info) + 1);
+      if (nt->td_info)
+        (void)strcpy(nt->td_info, info);
+      }
+    nt->td_number    = teamno;
+    nt->td_subnumber = subteamno;
+    nt->td_members   = 0;
+    nt->td_mark      = 1;
+    nt->td_score     = 0.0;
+    nt->first_member = CNIL;
+    nt->last_member  = CNIL;
+    nt->td_next      = TNIL;
+    if (ISNOTteam(first_team))
+      first_team = nt;
+    else
+      {
+      uteam = first_team;
+      while (ISteam(uteam->td_next))
+        uteam = uteam->td_next;
+      uteam->td_next = nt;
+      }
+    teamcount++;
+    (void)printf("NOTE: team [%d] '%s' added.\n", teamno, teamname);
+    }
+  if ((int) strlen(teamname) > team_len)
+    team_len = strlen(teamname);
+  return (1);
+  } /* add_team */
+
+/*****************************************************************************
+/*            C H E C K _ F O R _ D U P L I C A T E S
+/*
+/*  Warn when another competitor already carries this custom number.
+/*****************************************************************************/
+int check_for_duplicates(comp_ptr cmp)
+  {
+  int       count = 0;
+  comp_ptr  c     = first_comp;
+
+  while (IScomp(c))
+    {
+    if ((c != cmp) && ISchar(c->customno) && ISchar(cmp->customno) &&
+        atoi(cmp->customno) && (!strcmp(c->customno, cmp->customno)))
+      {
+      count++;
+      (void)wprintf("custom number %s is also assigned to %4d '%s'.\n",
+                    cmp->customno, c->comp_number, c->name);
+      }
+    c = c->next_comp;
+    }
+  return (count);
+  } /* check_for_duplicates */
+
+/*****************************************************************************
+/*            A C C E P T _ S C O R E S
+/*
+/*  Parse the score values that may trail a competitor entry.  Data
+/*  files supply one score per event followed by the all around total,
+/*  which is ignored here and recalculated.  Files saved before 2.4-r24
+/*  carried compulsory/optional pairs; those are detected by their
+/*  length and each pair is summed (optional scoring was retired from
+/*  gymnastics and from EZScore2).
+/*****************************************************************************/
+int accept_scores(comp_ptr comp, char *etc)
+  {
+  int     j = 0;
+  int     count = 0;
+  int     k;
+  double  vals[(MAXEVENTS + 1) * 2];
+  static char stoken[ILEN];
+
+  if (!ISchar(etc))
+    return (0);
+  while ((count < ((eventcount + 1) * 2)) && gettoken(etc, stoken, &j, 0))
+    {
+    if ((!isdigit((unsigned char) stoken[0])) && (stoken[0] != '.') &&
+        (stoken[0] != '-'))
+      break;
+    vals[count++] = atof(stoken);
+    }
+  if (!count)
+    return (0);
+  if (count > (eventcount + 1))
+    { /* legacy pair format (files saved before 2.4-r24): sum each    */
+      /* compulsory/optional pair into the single event score         */
+    for (k = 0; k < eventcount; k++)
+      if (((k * 2) + 1) < count)
+        DSCORE(comp, k) = vals[k * 2] + vals[(k * 2) + 1];
+    }
+  else
+    { /* one score per event; a trailing all around value is ignored  */
+    for (k = 0; (k < count) && (k < eventcount); k++)
+      DSCORE(comp, k) = vals[k];
+    }
+  /* track the last event that holds a score for the verify command */
+  comp->last_event = 0;
+  for (k = 0; k < eventcount; k++)
+    if (CSCORE(comp, k) != 0.0)
+      comp->last_event = k + 1;
+  return (count);
+  } /* accept_scores */
+
+/*****************************************************************************
+/*            A D D _ C O M P
+/*
+/*  Add a competitor to a division and team.  When a competitor of the
+/*  same name already exists this is a move: the existing record (and
+/*  its scores) is relinked under the new division and team, which is
+/*  how the 'move' keyword operates.  Returns the competitor number,
+/*  or 0 on failure.
+/*****************************************************************************/
+int add_comp(int div, int subdiv, int team, int subteam,
+             char *compname, char *custom, char *etc)
+  {
+  int       j;
+  comp_ptr  nc;
+  div_ptr   newdiv;
+  team_ptr  newteam;
+  static char stoken[ILEN];
+
+  SETudiv(div, subdiv);
+  if (ISNOTdiv(udiv))
+    {
+    (void)eprintf("Division # %d.%d is NOT defined for competitor.\n",
+                  div, subdiv);
+    return (0);
+    }
+  newdiv = udiv;
+  SETuteam(team, subteam);
+  if (ISNOTteam(uteam))
+    {
+    (void)eprintf("Team # %d is NOT defined for competitor.\n", team);
+    return (0);
+    }
+  newteam = uteam;
+
+  /* an existing competitor of the same name is moved, not duplicated */
+  nc = first_comp;
+  while (IScomp(nc) && strcmp(nc->name, compname))
+    nc = nc->next_comp;
+  if (IScomp(nc))
+    {
+    (void)delete_div_member(nc);
+    (void)delete_team_member(nc);
+    nc->div_info  = newdiv;
+    nc->team_info = newteam;
+    udiv = newdiv;
+    if (!insert_div_member(nc))
+      return (0);
+    (void)insert_team_member(nc);
+    (void)printf("NOTE: competitor %4d '%s' moved to division [%d.%d] team [%d].\n",
+                 nc->comp_number, nc->name, div, subdiv, team);
+    needs_to_update = 1;
+    return (nc->comp_number);
+    }
+
+  nc = (comp_ptr) calloc((size_t) 1, (size_t) sizeof(comp_rec));
+  if (!IScomp(nc))
+    {
+    (void)eprintf("Unable to allocate space for competitor '%s'.\n", compname);
+    return (0);
+    }
+  nc->name   = (char *) malloc(strlen(compname) + 1);
+  nc->customno = (char *) malloc(strlen(custom) + 1);
+  nc->scores = (double *) calloc((size_t) ((eventcount + 1) * 2),
+                                 (size_t) sizeof(double));
+  nc->epos   = (pos *) calloc((size_t) (eventcount + 1), (size_t) sizeof(pos));
+  if ((!ISchar(nc->name)) || (!ISchar(nc->customno)) ||
+      (!nc->scores) || (!nc->epos))
+    {
+    free(nc->name);
+    free(nc->customno);
+    free(nc->scores);
+    free(nc->epos);
+    free(nc);
+    (void)eprintf("Unable to allocate space for competitor '%s'.\n", compname);
+    return (0);
+    }
+  (void)strcpy(nc->name, compname);
+  (void)strcpy(nc->customno, custom);
+  nc->div_info    = newdiv;
+  nc->team_info   = newteam;
+  nc->mark        = 1;
+  nc->last_event  = 0;
+  nc->comp_number = 0;
+
+  /* a leading integer token (no decimal point) in etc is the requested */
+  /* competitor number; everything after it is score data               */
+  j = 0;
+  if (ISchar(etc) && gettoken(etc, stoken, &j, 1))
+    {
+    if (isdigit((unsigned char) stoken[0]) &&
+        (!ISchar(strchr(stoken, (int) '.'))))
+      {
+      nc->comp_number = atoi(stoken);
+      (void)gettoken(etc, stoken, &j, 0);   /* consume it */
+      }
+    }
+
+  udiv = newdiv;
+  if (!insert_div_member(nc))
+    {
+    free(nc->name);
+    free(nc->customno);
+    free(nc->scores);
+    free(nc->epos);
+    free(nc);
+    return (0);
+    }
+  /* an accepted explicit number must advance the division high water  */
+  /* mark or later automatic numbering would reissue it                */
+  if (nc->comp_number > newdiv->td_range[TD_HIGH])
+    newdiv->td_range[TD_HIGH] = nc->comp_number;
+  (void)insert_team_member(nc);
+  (void)insert_comp_member(nc);
+  (void)check_for_duplicates(nc);
+  if (ISchar(etc))
+    (void)accept_scores(nc, etc + j);
+  (void)recalc_aa(nc);
+  needs_to_update = 1;
+  return (nc->comp_number);
+  } /* add_comp */
+
+/*****************************************************************************
+/*            R E C A L C _ A A
+/*
+/*  Recompute the all around entry (the score pair at index eventcount)
+/*  as the elite factor weighted sums of the event scores.
+/*****************************************************************************/
+int recalc_aa(comp_ptr comp)
+  {
+  int     k;
+  double  dtotal = 0.0;
+
+  for (k = 0; k < eventcount; k++)
+    dtotal += CSCORE(comp, k);
+  DSCORE(comp, eventcount) = dtotal;
+  OSCORE(comp, eventcount) = 0.0;
+  return (1);
+  } /* recalc_aa */
+
+/*****************************************************************************
+/*            S E T _ S C O R E
+/*
+/*  Process a hand entered score line: '<comp#> <score> [score ...]'.
+/*  The competitor was already located by the caller.  Each score is
+/*  applied to the competitor's next event (last_event + 1).  After
+/*  update_limit changes the data is written to the default file.
+/*****************************************************************************/
+int set_score(comp_ptr comp, char *line)
+  {
+  int     j = 0;
+  int     entered = 0;
+  int     ev;
+  double  cval;
+  static char stoken[ILEN];
+
+  while (gettoken(line, stoken, &j, 0))
+    {
+    if ((!isdigit((unsigned char) stoken[0])) && (stoken[0] != '.'))
+      {
+      (void)eprintf("Invalid score '%s' for competitor %d.\n",
+                    stoken, comp->comp_number);
+      break;
+      }
+    if (comp->last_event >= eventcount)
+      {
+      (void)eprintf("All %d events are scored for %4d '%s'. ('verify -init' resets)\n",
+                    eventcount, comp->comp_number, comp->name);
+      break;
+      }
+    cval = atof(stoken);
+    if ((cval < 0.0) || (cval > highscore))
+      {
+      (void)wprintf("Score exceeds the high score limit of %6.3f. (not entered)\n",
+                    highscore);
+      continue;
+      }
+    ev = comp->last_event;            /* zero based index of next event */
+    DSCORE(comp, ev) = cval;
+    comp->last_event++;
+    entered++;
+    needs_to_update = 1;
+    update_count++;
+    (void)printf("%4d %s  %s = %6.3f%s\n",
+                 comp->comp_number, comp->name, e_names[ev],
+                 CSCORE(comp, ev),
+                 (comp->last_event >= eventcount) ? "  [all events scored]" : "");
+    }
+  (void)recalc_aa(comp);
+  if ((update_limit > 0) && (update_count >= update_limit))
+    {
+    if (update_output(update_file))
+      update_count = 0;
+    }
+  return (entered);
+  } /* set_score */
+
+/*****************************************************************************
+/*            C O M P A R E   F U N C T I O N S   ( q s o r t )
+/*
+/*  compare_scores orders comp_ptr entries by the combined score of the
+/*  current event (global uevent, 1 based; eventcount+1 = all around)
+/*  highest first; ties fall back to competitor number.  compare_numbers
+/*  orders by competitor number, lowest first.
+/*****************************************************************************/
+int compare_scores(const void *j, const void *i)
+  {
+  comp_ptr  a = *(comp_ptr *) j;
+  comp_ptr  b = *(comp_ptr *) i;
+  double    diff = CSCORE(b, (uevent - 1)) - CSCORE(a, (uevent - 1));
+
+  if (diff != 0.0)
+    return (COMPARE(diff));
+  return ((a->comp_number > b->comp_number) ? 1 :
+          (a->comp_number < b->comp_number) ? -1 : 0);
+  } /* compare_scores */
+
+int compare_numbers(const void *j, const void *i)
+  {
+  comp_ptr  a = *(comp_ptr *) j;
+  comp_ptr  b = *(comp_ptr *) i;
+
+  return ((a->comp_number > b->comp_number) ? 1 :
+          (a->comp_number < b->comp_number) ? -1 : 0);
+  } /* compare_numbers */
+
+/*****************************************************************************
+/*            S E T _ P O S I T I O N
+/*
+/*  Record the place string ("1st", "2ndT", ...) for every entry of the
+/*  presorted sort_ptr array for the given event (1 based).  Ties share
+/*  a place and carry a 'T' suffix.  With 'break on' the place after a
+/*  tie skips by the size of the tie (1,2,2,4); with 'break off' places
+/*  are dense (1,2,2,3).  Zero scores receive a blank place.
+/*****************************************************************************/
+int set_position(int div, int subdiv, int event)
+  {
+  int     k, l, n;
+  int     e = event - 1;
+  int     tie;
+  double  temp, last, next;
+  char   *sfx;
+
+  l = 0;
+  n = 1;
+  last = -1.0;
+  for (k = 0; k < sort_ptr_len; k++)
+    {
+    temp = SCSCORE(k, e);
+    next = ((k + 1) < sort_ptr_len) ? SCSCORE(k + 1, e) : -1.0;
+    if (breakit)
+      {
+      if (temp == last)
+        n++;
+      else
+        {
+        l += n;
+        n = 1;
+        }
+      }
+    else
+      if (temp != last)
+        l++;
+    tie = ((temp == last) || (temp == next));
+    if (temp == 0.0)
+      SETNILSTR(SPOS(k, e));
+    else
+      {
+      sfx = ((l % 10 == 1) && (l % 100 != 11)) ? "st" :
+            ((l % 10 == 2) && (l % 100 != 12)) ? "nd" :
+            ((l % 10 == 3) && (l % 100 != 13)) ? "rd" : "th";
+      (void)sprintf(SPOS(k, e), "%d%s%s", l, sfx, (tie) ? "T" : "");
+      }
+    last = temp;
+    }
+  return (1);
+  } /* set_position */
+
+/*****************************************************************************
+/*            S E T _ D I V _ P O S I T I O N S
+/*
+/*  Sort a division by every event in turn (the all around last) and
+/*  record the place strings.  On return sort_ptr is ordered by the all
+/*  around standings, which print_final depends upon.
+/*****************************************************************************/
+int set_div_positions(int div, int subdiv)
+  {
+  int  ev;
+
+  for (ev = 1; ev <= (eventcount + 1); ev++)
+    {
+    if (presort_div_scores(div, subdiv, ev))
+      (void)set_position(div, subdiv, ev);
+    }
+  return (sort_ptr_len);
+  } /* set_div_positions */
+
+/*****************************************************************************
+/*            C O M P U T E _ T E A M _ S C O R E
+/*
+/*  Calculate a team's score by the current method:
+/*    all around : the top team_scores_count all around scores added.
+/*    event      : the top team_scores_count scores on each event added.
+/*    modified   : the top team_scores_count scores on each event among
+/*                 the team's top team_scores_count+1 all around scorers.
+/*  Only visible competitors contribute.
+/*****************************************************************************/
+
+static int ts_dbl_desc(const void *a, const void *b)
+  {
+  double diff = (*(const double *) b) - (*(const double *) a);
+  return (COMPARE(diff));
+  }
+
+int compute_team_score(team_ptr team, int display)
+  {
+  int        j, k, e, used;
+  int        members = 0;
+  int        n = (team_scores_count > 0) ? team_scores_count : 3;
+  double     total = 0.0;
+  double     etotal;
+  double    *aa;
+  double    *evs;
+  comp_ptr  *mlist;
+  comp_ptr   c;
+
+  team->td_score = 0.0;
+  c = team->first_member;
+  while (IScomp(c))
+    {
+    if (C_VISIBLE(c))
+      members++;
+    c = c->next_team;
+    }
+  if (!members)
+    return (0);
+  mlist = (comp_ptr *) malloc((size_t) (members * sizeof(comp_ptr)));
+  aa    = (double *) malloc((size_t) (members * sizeof(double)));
+  evs   = (double *) malloc((size_t) (members * sizeof(double)));
+  if ((!mlist) || (!aa) || (!evs))
+    {
+    free(mlist);
+    free(aa);
+    free(evs);
+    (void)eprintf("Unable to allocate space for team score calculation.\n");
+    return (0);
+    }
+  for (j = 0, c = team->first_member; IScomp(c); c = c->next_team)
+    if (C_VISIBLE(c))
+      mlist[j++] = c;
+
+  if (method == MMETHOD)
+    { /* keep only the top n+1 all around scorers */
+    int  keep = ((n + 1) < members) ? (n + 1) : members;
+    /* simple selection by all around score */
+    for (j = 0; j < keep; j++)
+      {
+      int  best = j;
+      for (k = j + 1; k < members; k++)
+        if (CSCORE(mlist[k], eventcount) > CSCORE(mlist[best], eventcount))
+          best = k;
+      c = mlist[j];
+      mlist[j] = mlist[best];
+      mlist[best] = c;
+      }
+    members = keep;
+    }
+
+  if (method == AMETHOD)
+    {
+    for (j = 0; j < members; j++)
+      aa[j] = CSCORE(mlist[j], eventcount);
+    qsort(aa, members, sizeof(double), ts_dbl_desc);
+    used = (n < members) ? n : members;
+    for (j = 0; j < used; j++)
+      total += aa[j];
+    if (display)
+      (void)tprintf("Team [%d] %s: top %d all around scores total %7.3f\n",
+                    team->td_number, team->td_name, used, total);
+    }
+  else
+    { /* EMETHOD and MMETHOD add the top n scores per event */
+    for (e = 0; e < eventcount; e++)
+      {
+      for (j = 0; j < members; j++)
+        evs[j] = CSCORE(mlist[j], e);
+      qsort(evs, members, sizeof(double), ts_dbl_desc);
+      used = (n < members) ? n : members;
+      etotal = 0.0;
+      for (j = 0; j < used; j++)
+        etotal += evs[j];
+      total += etotal;
+      if (display)
+        (void)tprintf("Team [%d] %s: %-16s top %d total %7.3f\n",
+                      team->td_number, team->td_name, e_names[e], used, etotal);
+      }
+    if (display)
+      (void)tprintf("Team [%d] %s: team score %7.3f\n",
+                    team->td_number, team->td_name, total);
+    }
+  team->td_score = total;
+  free(mlist);
+  free(aa);
+  free(evs);
+  return (1);
+  } /* compute_team_score */
+
+int compute_team_scores(int display)
+  {
+  team_ptr  t = first_team;
+
+  while (ISteam(t))
+    {
+    (void)compute_team_score(t, display);
+    t = t->td_next;
+    }
+  return (1);
+  } /* compute_team_scores */
+
+/*****************************************************************************
+/*            S C A N _ F O R _ N O N _ Z E R O S
+/*
+/*  Data entry audit: list every visible competitor whose count of
+/*  non zero event scores differs from the expected count.
+/*****************************************************************************/
+int scan_for_non_zeros(int non_zeros)
+  {
+  int       k;
+  int       count;
+  int       reported = 0;
+  comp_ptr  c = first_comp;
+
+  while (IScomp(c))
+    {
+    if (C_VISIBLE(c))
+      {
+      count = 0;
+      for (k = 0; k < eventcount; k++)
+        if (CSCORE(c, k) != 0.0)
+          count++;
+      if (count != non_zeros)
+        {
+        reported++;
+        if (!tprintf(" %4d %s %s has %d non-zero score%s (expected %d).\n",
+                     c->comp_number,
+                     c->name,
+                     sp1(full_name_len - strlen(c->name) + 1),
+                     count,
+                     (count == 1) ? "" : "s",
+                     non_zeros))
+          return (reported);
+        }
+      }
+    c = c->next_comp;
+    }
+  if (!reported)
+    (void)printf("All visible competitors have %d non-zero scores.\n",
+                 non_zeros);
+  return (reported);
+  } /* scan_for_non_zeros */
+
+/*****************************************************************************
+/*            S T A T I S T I C S
+/*
+/*  The STATistics keyword lived in the lost ezscore2.c (stat_help is
+/*  declared in ezscore2.h but no surviving module defines or calls it).
+/*  Reconstructed syntax:
+/*      STATistics d <div#>[.sub] [event#]     division statistics
+/*      STATistics t <team#>      [event#]     team statistics
+/*  Without an event the all around is used.  Statistics may also be
+/*  requested with the -statistics switch of the division and team
+/*  commands.
+/*****************************************************************************/
+void stat_help(void)
+  {
+  (void)tprintf("statistics usage:\n");
+  (void)tprintf("  STATistics d <div#>[.sub] [event#]   division statistics\n");
+  (void)tprintf("  STATistics t <team#>      [event#]   team statistics\n");
+  (void)tprintf("  (without an event number the all around is used)\n");
+  } /* stat_help */
+
+static int statistics_cmd(char *line, int j)
+  {
+  int   item, sub;
+  int   tevent = 0;
+  char  which;
+  static char stoken[ILEN];
+
+  if (!gettoken(line, stoken, &j, 0))
+    {
+    stat_help();
+    return (1);
+    }
+  (void)lowercase(stoken);
+  which = stoken[0];
+  if (((which != 'd') && (which != 't')) || (strlen(stoken) != 1))
+    {
+    stat_help();
+    return (1);
+    }
+  if (!gettoken(line, stoken, &j, 0))
+    {
+    stat_help();
+    return (1);
+    }
+  (void)capture_sub(stoken, &item, &sub);
+  if (!item)
+    {
+    (void)eprintf("Unable to interpret '%s' as a %s.\n", stoken,
+                  (which == 'd') ? "division" : "team");
+    return (1);
+    }
+  if (gettoken(line, stoken, &j, 0))
+    {
+    tevent = atoi(stoken);
+    if (!((tevent > 0) && (tevent <= eventcount + 1)))
+      {
+      (void)eprintf("Invalid event: %s\n", stoken);
+      if (autohelp)
+        stat_help();
+      return (1);
+      }
+    }
+  paged_count = 0;
+  if (which == 'd')
+    {
+    if (!stat_division(item, sub, tevent, 0))
+      (void)eprintf("Division [%d.%d] has no competitors.\n", item, sub);
+    }
+  else
+    {
+    if (!stat_team(item, 0, tevent, 0))
+      (void)eprintf("Team [%d] has no competitors.\n", item);
+    }
+  return (1);
+  } /* statistics_cmd */
+
+/*****************************************************************************
+/*            C H E C K _ O V E R W R I T E
+/*
+/*  Returns 1 when it is safe to write filename (no existing file, or
+/*  the user approved overwriting it).
+/*****************************************************************************/
+int check_overwrite(char *filename)
+  {
+  FILE  *f;
+
+  f = fopen(filename, "r");
+  if (!ISfile(f))
+    return (1);
+  (void)fclose(f);
+  (void)printf("File '%s' already exists.  Overwrite it?\n", filename);
+  return (continue_y_n());
+  } /* check_overwrite */
+
+/*****************************************************************************
+/*            C O N T I N U E _ Y _ N
+/*
+/*  Prompt for confirmation.  Anything except a leading n/N/q/Q (or end
+/*  of input) continues, so a bare return also continues, which is what
+/*  the screen paging in tprintf expects.
+/*****************************************************************************/
+int continue_y_n(void)
+  {
+  static char  resp[ILEN];
+  char        *t;
+
+  (void)printf("Continue? (y/n) : ");
+  (void)fflush(stdout);
+  if (!ISchar(fgets(resp, ILEN, stdin)))
+    return (0);
+  for (t = resp; *t && isspace((unsigned char) *t); t++)
+    {
+    }
+  return (!((*t == 'n') || (*t == 'N') || (*t == 'q') || (*t == 'Q')));
+  } /* continue_y_n */
+
+/*****************************************************************************
+/*            C L O S E _ D O W N
+/*
+/*  The purge operation: release every competitor, team and division
+/*  and reset the meet to an empty state.  Program settings, events,
+/*  aliases and the help text survive a purge.
+/*****************************************************************************/
+int close_down(void)
+  {
+  comp_ptr  c, nextc;
+  team_ptr  t, nextt;
+  div_ptr   d, nextd;
+
+  c = first_comp;
+  while (IScomp(c))
+    {
+    nextc = c->next_comp;
+    free(c->customno);
+    free(c->name);
+    free(c->scores);
+    free(c->epos);
+    free(c);
+    c = nextc;
+    }
+  first_comp = ucomp = CNIL;
+
+  t = first_team;
+  while (ISteam(t))
+    {
+    nextt = t->td_next;
+    free(t->td_name);
+    free(t->td_info);
+    free(t);
+    t = nextt;
+    }
+  first_team = uteam = tname = TNIL;
+
+  d = first_div;
+  while (ISdiv(d))
+    {
+    nextd = d->td_next;
+    free(d->td_name);
+    free(d->td_info);
+    free(d);
+    d = nextd;
+    }
+  first_div = udiv = dname = DNIL;
+
+  if (sort_ptr)
+    free(sort_ptr);
+  sort_ptr = (comp_ptr *) NULL;
+  sort_ptr_len = 0;
+
+  divcount = teamcount = 0;
+  full_name_len = last_name_len = team_len = div_len = 0;
+  first_base = 0;
+  needs_to_update = 0;
+  update_count = 0;
+  (void)printf("All meet data purged.\n");
+  return (1);
+  } /* close_down */
+
+/*****************************************************************************
+/*            I N I T I A L I Z E
+/*****************************************************************************/
+static int initialize(int argc, char *argv[])
+  {
+  int  j;
+
+  /* string settings are malloc'd because the keyword handlers free()  */
+  /* them when the user changes them                                   */
+  update_file = (char *) malloc(strlen("ezscore2.dat") + 1);
+  (void)strcpy(update_file, "ezscore2.dat");
+  help_filename = (char *) malloc(strlen("ezscore2.hlp") + 1);
+  (void)strcpy(help_filename, "ezscore2.hlp");
+  host_location = (char *) malloc(1);
+  host_location[0] = '\0';
+  meet_title = (char *) malloc(1);
+  meet_title[0] = '\0';
+
+  (void)strcpy(printer_name, DEFAULT_PRINTER_NAME);
+  p_fname[0]  = '\0';
+  password[0] = '\0';
+  buffer[0]   = '\0';
+  lineptr = linestart = buffer;
+
+  (void)strcpy(e_names[0], "AA");
+  e_names_len[0] = strlen(e_names[0]);
+  for (j = 0; j < MAXEVENTS; j++)
+    low[j] = 0.0;
+
+  cmdln_info[0] = '\0';
+  for (j = 0; j < argc; j++)
+    {
+    if ((strlen(cmdln_info) + strlen(argv[j]) + 2) < TLEN)
+      {
+      (void)strcat(cmdln_info, argv[j]);
+      (void)strcat(cmdln_info, " ");
+      }
+    }
+
+#ifdef __APPLE__
+  /* 2.4-r11: when there is no ezscore2.hlp in the working directory    */
+  /* fall back to the copy that lives beside the executable, so the    */
+  /* /Applications bundle finds its help no matter where it is run     */
+  {
+  FILE      *hf = fopen(help_filename, "r");
+  char       exe[TLEN * 4];
+  uint32_t   exesize = (uint32_t) sizeof(exe);
+  char      *slash;
+  if (hf)
+    (void)fclose(hf);
+  else if (_NSGetExecutablePath(exe, &exesize) == 0)
+    {
+    slash = strrchr(exe, (int) '/');
+    if (ISchar(slash))
+      {
+      *slash = '\0';
+      (void)strcat(exe, "/ezscore2.hlp");
+      hf = fopen(exe, "r");
+      if (ISfile(hf))
+        {
+        (void)fclose(hf);
+        free(help_filename);
+        help_filename = (char *) malloc(strlen(exe) + 1);
+        if (ISchar(help_filename))
+          (void)strcpy(help_filename, exe);
+        }
+      }
+    }
+  }
+#endif
+  return (1);
+  } /* initialize */
+
+/*****************************************************************************
+/*            M E E T   F I L E   P A T H S   ( 2 . 4 - r 2 0 )
+/*
+/*  SAVe / > and REAd / < resolve their file names the same way:
+/*    - a name containing '/' is used exactly as given;
+/*    - otherwise the file lives in ~/.EZScore2 (created when saving);
+/*    - saving: no extension means .ez is appended; .ez stays .ez;
+/*      any other extension is kept as typed;
+/*    - reading: the name is tried as given, then with .ez appended.
+/*****************************************************************************/
+static char *resolve_meet_path(char *name, int forsave)
+  {
+  static char  rbuf[TLEN * 2];
+  char         dbuf[TLEN];
+  char        *home;
+  char        *slash;
+  char        *dot;
+  FILE        *f;
+
+  if (ISchar(strchr(name, '/')))
+    (void)strcpy(rbuf, name);
+  else
+    {
+    home = getenv("HOME");
+    (void)sprintf(dbuf, "%s/.EZScore2", (ISchar(home)) ? home : ".");
+    if (forsave)
+      (void)mkdir(dbuf, 0755);
+    (void)sprintf(rbuf, "%s/%s", dbuf, name);
+    }
+  slash = strrchr(rbuf, (int) '/');
+  dot   = strrchr(rbuf, (int) '.');
+  if ((!ISchar(dot)) || (ISchar(slash) && (dot < slash)))
+    { /* the name has no extension */
+    if (forsave)
+      (void)strcat(rbuf, ".ez2");
+    else
+      { /* 2.0: a SQLite meet (.ez2) is preferred; an old text meet (.ez) is imported */
+      char  trial[TLEN * 2];
+      (void)sprintf(trial, "%s.ez2", rbuf);
+      f = fopen(trial, "r");
+      if (ISfile(f))
+        {
+        (void)fclose(f);
+        (void)strcpy(rbuf, trial);
+        }
+      else
+        (void)strcat(rbuf, ".ez");
+      }
+    }
+  return (rbuf);
+  } /* resolve_meet_path */
+
+static int save_meet_file(char *name)
+  {
+  char  *path = resolve_meet_path(name, 1);
+  if (update_output(path))
+    {
+    (void)printf("file '%s' update successful.\n", path);
+    return (1);
+    }
+  return (0);
+  } /* save_meet_file */
+
+/* 2.4-r24: LISt shows what is stored in the meet file directory */
+static int list_meet_files(void)
+  {
+  int             n, j, shown = 0;
+  char            dbuf[TLEN];
+  static char     fbuf[TLEN * 2];
+  char           *home = getenv("HOME");
+  struct dirent **names;
+  struct stat     st;
+  struct tm      *tmv;
+  char            when[24];
+
+  (void)sprintf(dbuf, "%s/.EZScore2", (ISchar(home)) ? home : ".");
+  n = scandir(dbuf, &names, NULL, alphasort);
+  if (n < 0)
+    {
+    (void)eprintf("Could not read '%s'.\n", dbuf);
+    return (0);
+    }
+  (void)tprintf("Meet files in %s:\n", dbuf);
+  for (j = 0; j < n; j++)
+    {
+    if (names[j]->d_name[0] != '.')
+      {
+      (void)sprintf(fbuf, "%s/%s", dbuf, names[j]->d_name);
+      when[0] = '\0';
+      if (!stat(fbuf, &st))
+        {
+        tmv = localtime(&st.st_mtime);
+        (void)strftime(when, sizeof(when), "%Y-%m-%d %H:%M", tmv);
+        (void)tprintf("  %-28s %8ld  %s\n",
+                      names[j]->d_name, (long) st.st_size, when);
+        shown++;
+        }
+      }
+    free(names[j]);
+    }
+  free(names);
+  if (!shown)
+    (void)tprintf("  (no files yet - SAVe creates them)\n");
+  return (shown);
+  } /* list_meet_files */
+
+static int read_meet_file(char *name)
+  {
+  static char  qbuf[(TLEN * 2) + 4];
+  (void)sprintf(qbuf, "\"%s\"", resolve_meet_path(name, 0));
+  return (process_file(qbuf));
+  } /* read_meet_file */
+
+/* 2.4-r27: ABout c|t|d <#> displays everything known about one      */
+/* competitor, team, or division                                      */
+static int about_cmd(char *line, int j)
+  {
+  int          item, sub;
+  char         which;
+  comp_ptr     c;
+  div_ptr      dv;
+  team_ptr     tv;
+  static char  atoken[ILEN];
+
+  if (!gettoken(line, atoken, &j, 0))
+    {
+    (void)printf("usage: ABout c|t|d <number>\n");
+    if (autohelp)
+      (void)send_help("about");
+    return (1);
+    }
+  (void)lowercase(atoken);
+  if ((strlen(atoken) != 1) ||
+      ((atoken[0] != 'c') && (atoken[0] != 't') && (atoken[0] != 'd')))
+    {
+    (void)eprintf("Expected c, t or d in '%s'.\n", atoken);
+    if (autohelp)
+      (void)send_help("about");
+    return (1);
+    }
+  which = atoken[0];
+  if (!gettoken(line, atoken, &j, 0))
+    {
+    (void)eprintf("%s number required.\n",
+                  (which == 'c') ? "Competitor" :
+                  (which == 't') ? "Team" : "Division");
+    if (autohelp)
+      (void)send_help("about");
+    return (1);
+    }
+  (void)capture_sub(atoken, &item, &sub);
+  paged_count = 0;
+  switch (which)
+    {
+  case 'c' :
+    SETucomp(item);
+    if (!IScomp(ucomp))
+      {
+      (void)eprintf("Competitor %d is not found.\n", item);
+      return (1);
+      }
+    c = ucomp;   /* set_div_positions walks the global ucomp to NULL  */
+    (void)set_div_positions(c->div_info->td_number,
+                            c->div_info->td_subnumber);
+    (void)display_events(c);
+    (void)tprintf("     last event entered: %d   [%sVISIBLE]\n",
+                  c->last_event, (C_VISIBLE(c)) ? "" : "IN");
+    break;
+  case 't' :
+    SETuteam(item, 0);
+    if (!ISteam(uteam))
+      {
+      (void)eprintf("Team %d is not found.\n", item);
+      return (1);
+      }
+    tv = uteam;
+    (void)compute_team_score(tv, 0);
+    (void)tprintf("Team [%d] '%s'%s%s%s  (count = %2d)  [%sVISIBLE]  {%7.3lf}\n",
+                  tv->td_number, tv->td_name,
+                  country_code(tv->td_name) ? " (" : "",
+                  country_code(tv->td_name) ? country_code(tv->td_name) : "",
+                  country_code(tv->td_name) ? ")" : "", tv->td_members,
+                  (tv->td_mark) ? "" : "IN", tv->td_score);
+    if (ISchar(tv->td_info) && strlen(tv->td_info))
+      (void)tprintf("  %s\n", tv->td_info);
+    for (c = tv->first_member; IScomp(c); c = c->next_team)
+      (void)tprintf("  %4d %s %s in [%d.%d] %s  AA %7.3lf\n",
+                    c->comp_number, c->name,
+                    sp1(full_name_len - strlen(c->name)),
+                    c->div_info->td_number, c->div_info->td_subnumber,
+                    c->div_info->td_name, CSCORE(c, eventcount));
+    break;
+  case 'd' :
+    SETudiv(item, sub);
+    if (!ISdiv(udiv))
+      {
+      (void)eprintf("Division [%d.%d] is not found.\n", item, sub);
+      return (1);
+      }
+    dv = udiv;
+    (void)set_div_positions(item, sub);
+    (void)tprintf("Division [%d.%d] '%s'  (count = %2d)  [%sVISIBLE]  [numbers %d - %d]\n",
+                  dv->td_number, dv->td_subnumber, dv->td_name,
+                  dv->td_members, (dv->td_mark) ? "" : "IN",
+                  dv->td_range[TD_BASE] + 1,
+                  dv->td_range[TD_BASE] + dv->td_range[TD_LIMIT]);
+    for (c = dv->first_member; IScomp(c); c = c->next_div)
+      (void)tprintf("  %4d %s %s of %s %s AA %7.3lf  %s\n",
+                    c->comp_number, c->name,
+                    sp1(full_name_len - strlen(c->name)),
+                    c->team_info->td_name,
+                    sp2(team_len - strlen(c->team_info->td_name)),
+                    CSCORE(c, eventcount), CPOS(c, eventcount));
+    break;
+    }
+  return (1);
+  } /* about_cmd */
+
+/* 2.0: 't <number|name|country code>' shows the team and its members */
+int show_team_members(int teamno)
+  {
+  static char  tline[ILEN];
+  (void)sprintf(tline, "t %d", teamno);
+  return (about_cmd(tline, 0));
+  } /* show_team_members */
+
+/* 2.0: 'd <number|name>' shows the division and its members */
+int show_division_members(int div, int sub)
+  {
+  static char  dline[ILEN];
+  (void)sprintf(dline, "d %d.%d", div, sub);
+  return (about_cmd(dline, 0));
+  } /* show_division_members */
+
+/* 2.4-r25: CAT shows a stored file just as unix cat would */
+static int cat_meet_file(char *name)
+  {
+  char        *path = resolve_meet_path(name, 0);
+  FILE        *f = fopen(path, "r");
+  static char  cbuf[TLEN];
+
+  if (!ISfile(f))
+    {
+    (void)eprintf("File '%s' not found.\n", path);
+    return (0);
+    }
+  paged_count = 0;
+  while (ISchar(fget_data(f, cbuf)))
+    if (!tprintf("%s\n", cbuf))
+      break;
+  (void)fclose(f);
+  return (1);
+  } /* cat_meet_file */
+
+/* 2.4-r25: DELete removes a stored file, after asking */
+static int del_meet_file(char *name)
+  {
+  char  *path = resolve_meet_path(name, 0);
+  FILE  *f = fopen(path, "r");
+
+  if (!ISfile(f))
+    {
+    (void)eprintf("File '%s' not found.\n", path);
+    return (0);
+    }
+  (void)fclose(f);
+  (void)printf("Delete '%s'?\n", path);
+  if (!continue_y_n())
+    {
+    (void)printf("Not deleted.\n");
+    return (0);
+    }
+  if (remove(path))
+    {
+    (void)eprintf("Could not delete '%s'.\n", path);
+    return (0);
+    }
+  (void)printf("'%s' deleted.\n", path);
+  return (1);
+  } /* del_meet_file */
+
+/*  SAVe and REAd keywords, handled ahead of process_keyword because   */
+/*  keyword.c has an older 'read' that bypasses path resolution.       */
+static int meet_file_cmd(char *line)
+  {
+  int          j = 0;
+  int          k;
+  static char  mtoken[ILEN];
+  static char  resp[TLEN];
+
+  if (!gettoken(line, mtoken, &j, 0))
+    return (0);
+  (void)lowercase(mtoken);
+  if (!strncmp(mtoken, "save", MAX(strlen(mtoken), 3)))
+    {
+    if (!gettoken(line, mtoken, &j, 0))
+      { /* no name given: ask for one */
+      (void)printf("Save to file: ");
+      (void)fflush(stdout);
+      if (!ISchar(fget_data(stdin, resp)))
+        return (1);
+      k = 0;
+      if (!gettoken(resp, mtoken, &k, 0))
+        {
+        (void)printf("No file name given. (not done)\n");
+        return (1);
+        }
+      }
+    (void)save_meet_file(mtoken);
+    return (1);
+    }
+  if (!strncmp(mtoken, "read", MAX(strlen(mtoken), 3)))
+    {
+    if (gettoken(line, mtoken, &j, 0))
+      (void)read_meet_file(mtoken);
+    else
+      (void)eprintf("File name required.\n");
+    return (1);
+    }
+  return (0);
+  } /* meet_file_cmd */
+
+/*****************************************************************************
+/*            I N S T A N C E   L O C K   ( 2 . 4 - r 2 8 )
+/*
+/*  Two copies of EZScore2 working in the same directory would both
+/*  auto save to the same data file and silently overwrite each other.
+/*  A kernel lock on .ezscore2.lock detects this; the lock is released
+/*  automatically when the process ends, however it ends.
+/*****************************************************************************/
+static int lock_fd = -1;
+
+static void acquire_instance_lock(void)
+  {
+  char  pbuf[32];
+
+  lock_fd = open(".ezscore2.lock", O_CREAT | O_RDWR, 0644);
+  if (lock_fd < 0)
+    return;                    /* unwritable directory: skip the check */
+  if (flock(lock_fd, LOCK_EX | LOCK_NB))
+    {
+    (void)printf("Another EZScore2 is already running in this directory;\n");
+    (void)printf("both would save to the same data file.  Run anyway?\n");
+    if (!continue_y_n())
+      {
+      (void)printf("%s done.\n", PGM);
+      exit(0);
+      }
+    return;                    /* continuing without the lock */
+    }
+  (void)sprintf(pbuf, "%d\n", (int) getpid());
+  (void)ftruncate(lock_fd, 0);
+  (void)write(lock_fd, pbuf, strlen(pbuf));
+  } /* acquire_instance_lock */
+
+/*****************************************************************************
+/*            Q U I T _ S E Q U E N C E
+/*****************************************************************************/
+static int quit_sequence(void)
+  {
+  if (needs_to_update)
+    {
+    (void)wprintf("Scores have been altered do you want to update first?\n");
+    if (continue_y_n())
+      {
+      if (!update_output(update_file))
+        {
+        (void)tprintf("Could NOT update output file.  Quit cancelled.\n");
+        return (0);
+        }
+      }
+    }
+  (void)printf("%s done.\n", PGM);
+  return (1);
+  } /* quit_sequence */
+
+/*****************************************************************************
+/*            D I S P A T C H
+/*
+/*  Process one interactive line that was not a long form keyword:
+/*    <file        read commands from a file        >[file]  save data
+/*    /string      find a competitor by name        ?        help
+/*    #            comment                          c d e t x  editcmd
+/*    <comp#> <score> [score ...]                   score entry
+/*****************************************************************************/
+static int dispatch(char *line)
+  {
+  int    j;
+  char  *b;
+
+  for (b = line; *b && isspace((unsigned char) *b); b++)
+    {
+    }
+  if (!*b)
+    return (1);
+  switch (*b)
+    {
+  case '<' :
+    j = 0;
+    if (gettoken(b + 1, utoken, &j, 0))
+      (void)read_meet_file(utoken);     /* same path rules as REAd */
+    else
+      (void)eprintf("File name required.\n");
+    break;
+  case '>' :
+    j = 0;
+    if (gettoken(b + 1, utoken, &j, 0))
+      (void)save_meet_file(utoken);     /* same path rules as SAVe */
+    else
+      if (update_output(update_file))
+        (void)printf("file '%s' update successful.\n", update_file);
+    break;
+  case '/' :
+    (void)search_for(b + 1);
+    break;
+  default  :
+    if (isdigit((unsigned char) *b))
+      { /* score entry for a competitor */
+      j = 0;
+      (void)gettoken(b, utoken, &j, 0);
+      SETucomp(atoi(utoken));
+      if (IScomp(ucomp))
+        (void)set_score(ucomp, b + j);
+      else
+        (void)eprintf("Competitor %s is not found.\n", utoken);
+      }
+    else
+      {
+      j = 0;
+      (void)gettoken(b, utoken, &j, 0);
+      (void)lowercase(utoken);
+      if (!strncmp(utoken, "statistics", MAX(strlen(utoken), 4)))
+        (void)statistics_cmd(b, j);
+      else if (!strncmp(utoken, "list", MAX(strlen(utoken), 3)))
+        (void)list_meet_files();
+      else if (!strncmp(utoken, "catfile", MAX(strlen(utoken), 3)))
+        { /* checked before editcmd or the leading 'c' would be taken */
+          /* as a competitor entry                                    */
+        if (gettoken(b, utoken, &j, 0))
+          (void)cat_meet_file(utoken);
+        else
+          (void)eprintf("File name required.\n");
+        }
+      else if (!strncmp(utoken, "delfile", MAX(strlen(utoken), 3)))
+        {
+        if (gettoken(b, utoken, &j, 0))
+          (void)del_meet_file(utoken);
+        else
+          (void)eprintf("File name required.\n");
+        }
+      else if (!strncmp(utoken, "about", MAX(strlen(utoken), 2)))
+        (void)about_cmd(b, j);
+      else if (!strncmp(utoken, "events", MAX(strlen(utoken), 2)))
+        { /* 2.4-r8: EVent(s) is accepted as the word form of 'e';     */
+          /* editcmd alone would read the 'vent' as event number 0     */
+        static char ebuf[TLEN];
+        (void)sprintf(ebuf, "e %s", b + j);
+        (void)editcmd(ebuf);
+        }
+      else
+        (void)editcmd(b); /* handles ? # c d e t x and reports the rest */
+      }
+    break;
+    }
+  return (1);
+  } /* dispatch */
+
+/*****************************************************************************
+/*            M A I N
+/*****************************************************************************/
+int main(int argc, char *argv[])
+  {
+  int    j;
+  int    k;
+  char  *expanded;
+
+  /* 2.4-r12: when stdout is a pipe (the GUI app), line buffer it so  */
+  /* output and prompts reach the window as they are produced         */
+  if (!isatty(fileno(stdout)))
+    (void)setvbuf(stdout, (char *) NULL, _IOLBF, 0);
+
+  (void)initialize(argc, argv);
+  /* 2.0: 'ezscore2 -import old.ez [name]' converts a text meet to a SQLite  */
+  /* meet in ~/.EZScore2 (default name: the file's base name) and exits     */
+  if (argc >= 3 && !strcmp(argv[1], "-import"))
+    {
+    char  base[TLEN], *sl, *dt;
+    (void)sprintf(buffer, "\"%s\"", argv[2]);
+    if (!process_file(buffer))
+      return (1);
+    (void)strcpy(base, (argc > 3) ? argv[3] : ((sl = strrchr(argv[2], '/')) ? sl + 1 : argv[2]));
+    if (argc <= 3 && (dt = strrchr(base, '.')))
+      *dt = '\0';
+    return (save_meet_file(base) ? 0 : 1);
+    }
+  acquire_instance_lock();
+  credits();
+  (void)printf("Enter '?' for the single character commands, 'help' for all topics.\n\n");
+
+  /* any file named on the command line is read as meet data */
+  for (j = 1; j < argc; j++)
+    {
+    (void)sprintf(buffer, "%s", argv[j]);
+    (void)process_file(buffer);
+    }
+
+  for (;;)
+    {
+    if (isatty(fileno(stdin)))
+      { /* interactive: libedit supplies backspace, arrows and history */
+      char  *eline = readline(PGM "> ");
+      if (!ISchar(eline))
+        { /* end of input behaves like quit */
+        (void)quit_sequence();
+        break;
+        }
+      (void)strncpy(buffer, eline, TLEN - 1);
+      buffer[TLEN - 1] = '\0';
+      if (buffer[0])
+        add_history(buffer);
+      free(eline);
+      }
+    else
+      { /* piped or redirected input reads plainly; no prompt is       */
+        /* printed (2.4-r17) - the GUI window has its own input field  */
+      if (!ISchar(fget_data(stdin, buffer)))
+        {
+        (void)quit_sequence();
+        break;
+        }
+      }
+    lineptr = linestart = buffer;
+    paged_count = 0;
+    if (!buffer[0])
+      continue;
+    expanded = alias_expand(buffer);
+    if (expanded != buffer)
+      (void)strcpy(buffer, expanded);
+    if (meet_file_cmd(buffer))      /* SAVe and REAd come first */
+      continue;
+    k = process_keyword(buffer);
+    if (k > 100)
+      { /* the quit keyword */
+      if (quit_sequence())
+        break;
+      }
+    else if (!k)
+      (void)dispatch(buffer);
+    }
+  return (0);
+  } /* main */

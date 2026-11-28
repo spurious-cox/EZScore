@@ -1,0 +1,78 @@
+# EZScore2 2.0
+
+At the prompt, backspace, arrow keys and command history (up/down)
+work as in any modern shell; they are provided by macOS libedit.
+
+EZScore2 — gymnastics scoring for personal computers. Copyright (c) 1993
+Tim McCoy. Originally written for Amiga, MS-DOS, Macintosh, HP-UX and
+SunOS; this directory is the June 2026 restoration for modern macOS.
+
+## What was restored
+
+The original `ezscore2.c` (the main module: `main()`, the command loop,
+all global variable definitions and about 20 support functions) was lost
+with the Trinity volume. Five of the six original modules survived and
+compile unchanged:
+
+| File | Role |
+|------|------|
+| `src/editcmd.c` | per-line edit command dispatcher (`c d e t x # ?`) |
+| `src/keyword.c` | all long-form keyword commands |
+| `src/sendhelp.c` | help file loader and display |
+| `src/ezstat.c` | statistics (mean, mode, median, deviation) |
+| `src/srtprnt.c` | sorting, reports, awards, labels, file save/load |
+
+`src/ezscore2.c` is a reconstruction. Every function signature came from
+the surviving `ezscore2.h`; every global variable type came from
+`ezscore2.ext`; behavior was inferred from call sites in the surviving
+modules. The data file format was recovered exactly from
+`update_output()` in `srtprnt.c`. `ezscore2.hlp` (also lost) was rebuilt
+in the format `process_help()` expects.
+
+## Build and run
+
+    make
+    ./ezscore2 [datafile]
+
+## Install as a Mac app
+
+    make install
+
+builds `EZScore2.app` and copies it to `/Applications`. Double-clicking
+it opens a native window: program output in a scrolling pane, a command
+field at the bottom (up/down arrows recall history). No Terminal is
+involved. The scoring engine runs in `~/.EZScore2`, which is
+created if needed and is where meet files live. The help file ships
+inside the bundle and is found automatically. Closing the window sends
+`quit` to the engine first, so the save-your-changes question appears
+in the window when scores are unsaved.
+
+Try, inside the program:
+
+    < tests/meet.ez      load the sample meet
+    help                 list all commands
+    division 1 -all      standings for division 1, every event
+    award 1 3            top-3 award standings
+    final report.txt     write the meet report
+    quit
+
+## Known reconstruction notes
+
+- Hand-entered score lines are `<comp#> <score> [score ...]`; each score
+  goes to the competitor's next event. The original syntax for this is
+  not recoverable and may have differed.
+- `stcompare()` in the surviving `ezstat.c` compared pointers rather
+  than values (an original 1993 bug), making the mode/median statistics
+  unreliable; fixed in r2.
+- Default printer name remains `lpt1` (output simply goes to a file of
+  that name on macOS).  The name `printer` is special: `open printer`
+  (or `printername printer` to make it the default) pipes print output
+  to the macOS print spooler formatted for 8.5 x 11 portrait pages --
+  e.g. `open printer` / `coach 1` / `close printer`, or
+  `final printer`, `roster printer`.  Pages print when the job closes.
+- `SAVe [file]` and `REAd <file>` (also `>` and `<`) keep meet files in
+  `~/.EZScore2` unless a path is given, and assume the `.ez` extension
+  unless another extension is typed.  `save` alone asks for a name.
+- Starting a second EZScore2 in the same directory warns that the data
+  file is in use (a lock on `.ezscore2.lock`, released automatically
+  when the first one ends, however it ends).
