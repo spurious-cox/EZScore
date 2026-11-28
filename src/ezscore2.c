@@ -96,6 +96,7 @@
 #include "ezscore2.h"
 #include "countries.h"
 #include "meetdb.h"
+#include "cformat.h"
 #include "editcmd.h"
 #include "sendhelp.h"
 #include "keyword.h"
@@ -1499,10 +1500,44 @@ static int save_meet_file(char *name)
   if (update_output(path))
     {
     (void)printf("file '%s' update successful.\n", path);
+    if (meetdb_is_db_name(path))
+      { /* 2.0: a saved database becomes the file later saves go to */
+      free(update_file);
+      update_file = (char *) malloc(strlen(path) + 1);
+      (void)strcpy(update_file, path);
+      }
     return (1);
     }
   return (0);
   } /* save_meet_file */
+
+/* 2.0: save into the working file.  The untouched default name means no  */
+/* meet file has been read or saved yet, so a name is asked for.          */
+/* returns 1 saved, 0 failed, 2 no name given (nothing saved)             */
+static int save_to_working_file(void)
+  {
+  static char  resp[TLEN];
+  static char  stoken[ILEN];
+  int          k = 0;
+
+  if (strcmp(update_file, "ezscore2.dat"))
+    {
+    if (update_output(update_file))
+      {
+      (void)printf("file '%s' update successful.\n", update_file);
+      return (1);
+      }
+    return (0);
+    }
+  (void)printf("Save to file: ");
+  (void)fflush(stdout);
+  if (!ISchar(fget_data(stdin, resp)) || !gettoken(resp, stoken, &k, 0))
+    {
+    (void)printf("No file name given. (not done)\n");
+    return (2);
+    }
+  return (save_meet_file(stoken));
+  } /* save_to_working_file */
 
 /* 2.4-r24: LISt shows what is stored in the meet file directory */
 static int list_meet_files(void)
@@ -1546,6 +1581,69 @@ static int list_meet_files(void)
     (void)tprintf("  (no files yet - SAVe creates them)\n");
   return (shown);
   } /* list_meet_files */
+
+/* 2.0: a new meet starts empty: no competitors, divisions, teams or     */
+/* events; no title, aliases or competitor format; high score back to 10; */
+/* and no working file, so the first save asks for a name.                */
+static void new_meet_state(void)
+  {
+  (void)close_down();
+  eventcount = 0;
+  (void)strcpy(e_names[0], "AA");
+  e_names_len[0] = strlen(e_names[0]);
+  free(meet_title);
+  meet_title = (char *) malloc(1);
+  meet_title[0] = '\0';
+  free(host_location);
+  host_location = (char *) malloc(1);
+  host_location[0] = '\0';
+  highscore = 10.0;
+  while (alias_head)
+    (void)unalias(alias_head->name);
+  cformat_restore("");
+  free(update_file);
+  update_file = (char *) malloc(strlen("ezscore2.dat") + 1);
+  (void)strcpy(update_file, "ezscore2.dat");
+  needs_to_update = 0;
+  } /* new_meet_state */
+
+/* 2.0: TEMplate <file> starts a new meet from a template file.  The      */
+/* template is any meet file (.ez2 or .ez), normally saved without         */
+/* competitors; it is read into an empty meet and is never changed.       */
+static int template_meet_file(char *name)
+  {
+  static char  qbuf[(TLEN * 2) + 4];
+  char         path[TLEN * 2];
+  FILE        *f;
+
+  (void)strcpy(path, resolve_meet_path(name, 0));
+  f = fopen(path, "r");
+  if (!ISfile(f))
+    {
+    (void)eprintf("Template '%s' not found.\n", path);
+    return (0);
+    }
+  (void)fclose(f);
+  if (needs_to_update)
+    {
+    (void)wprintf("The current meet has unsaved changes.  Discard it and start from the template?\n");
+    if (!continue_y_n())
+      {
+      (void)printf("Template not loaded.\n");
+      return (0);
+      }
+    }
+  new_meet_state();
+  (void)sprintf(qbuf, "\"%s\"", path);
+  if (!process_file(qbuf))
+    return (0);
+  free(update_file);                    /* the template itself is never the working file */
+  update_file = (char *) malloc(strlen("ezscore2.dat") + 1);
+  (void)strcpy(update_file, "ezscore2.dat");
+  needs_to_update = 1;
+  (void)printf("New meet started from template '%s'.  SAVe <name> to keep it.\n", path);
+  return (1);
+  } /* template_meet_file */
 
 /* 2.0: after REAd the meet's database is the working file.  A .ez2 is    */
 /* already one; a text meet (.ez) is saved at once as a .ez2 of the same   */
@@ -1782,26 +1880,20 @@ static int meet_file_cmd(char *line)
   (void)lowercase(mtoken);
   if (!strncmp(mtoken, "save", MAX(strlen(mtoken), 3)))
     {
-    if (!gettoken(line, mtoken, &j, 0) && meetdb_is_db_name(update_file))
-      { /* 2.0: no name given: save into the meet's database */
-      if (update_output(update_file))
-        (void)printf("file '%s' update successful.\n", update_file);
+    if (!gettoken(line, mtoken, &j, 0))
+      { /* no name given: save into the working file (asks for a name if none) */
+      (void)save_to_working_file();
       return (1);
       }
-    if (!mtoken[0])
-      { /* no name given: ask for one */
-      (void)printf("Save to file: ");
-      (void)fflush(stdout);
-      if (!ISchar(fget_data(stdin, resp)))
-        return (1);
-      k = 0;
-      if (!gettoken(resp, mtoken, &k, 0))
-        {
-        (void)printf("No file name given. (not done)\n");
-        return (1);
-        }
-      }
     (void)save_meet_file(mtoken);
+    return (1);
+    }
+  if (!strncmp(mtoken, "template", MAX(strlen(mtoken), 3)))
+    {
+    if (gettoken(line, mtoken, &j, 0))
+      (void)template_meet_file(mtoken);
+    else
+      (void)eprintf("Template file name required.\n");
     return (1);
     }
   if (!strncmp(mtoken, "read", MAX(strlen(mtoken), 3)))
@@ -1858,7 +1950,7 @@ static int quit_sequence(void)
     (void)wprintf("Scores have been altered do you want to update first?\n");
     if (continue_y_n())
       {
-      if (!update_output(update_file))
+      if (!save_to_working_file())
         {
         (void)tprintf("Could NOT update output file.  Quit cancelled.\n");
         return (0);
@@ -1902,8 +1994,7 @@ static int dispatch(char *line)
     if (gettoken(b + 1, utoken, &j, 0))
       (void)save_meet_file(utoken);     /* same path rules as SAVe */
     else
-      if (update_output(update_file))
-        (void)printf("file '%s' update successful.\n", update_file);
+      (void)save_to_working_file();
     break;
   case '/' :
     (void)search_for(b + 1);

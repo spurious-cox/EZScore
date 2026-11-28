@@ -1032,16 +1032,15 @@ int process_keyword(char *line)
             found = 0;
             if (!strcmp(token, "-all"))
               {
-              j = tvar1;
-              (void) strncpy(line+j, "    ", 4);
+              /* 2.0: blank exactly the token just read (the 1993 code rewound j and blanked 4 characters, which looped forever with '-all -name') */
+              (void) memset(line + j - strlen(token), ' ', strlen(token));
               all++;
               }
             else
               {
               if (!strcmp(token, "-name"))
                 {
-                j = tvar1;
-                (void) strncpy(line+j, "     ", 5);
+                (void) memset(line + j - strlen(token), ' ', strlen(token));
                 name++;
                 }
               else
@@ -1263,7 +1262,7 @@ int process_keyword(char *line)
       /* randomize here */
       for (; (roto <= roto1) ; roto+=1) 
         {
-        while ((j = rand()) >= k) {}; /* get a value between 0 and k */
+        j = (k > 0) ? (rand() % k) : 0;   /* 2.0: a value from 0 to k-1 (the 1993 loop waited for rand() < k and never ended on modern rand()) */
         /* printf("swap : %s [%d]\nwith : %s [%d]\n", roto->line, ((roto) - hold_roto), (hold_roto + j)->line, j); */
         (void)strcpy(swap.line, roto->line);
         (void)strcpy(roto->line, (hold_roto + j)->line);
@@ -1327,7 +1326,7 @@ int process_keyword(char *line)
       return (r_val);
       }
 
-    else if (++r_val && (!strncmp(token, "credits", MAX(strlen(lower), 4))))
+    else if (++r_val && (!strncmp(lower, "credits", MAX(strlen(lower), 4))))
       {
       credits();
       return (r_val);

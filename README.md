@@ -98,7 +98,13 @@ Try, inside the program:
   `REAd` tries `.ez2`, then the old text `.ez`. Reading a text meet saves
   it at once as a `.ez2` of the same name. After a read, `save` alone (and
   the quit prompt) saves into that database; with none, `save` asks for
-  a name. A name ending `.ez` writes the old text format.
+  a name. A name ending `.ez` writes the old text format. `SAVe <name>`
+  makes that database the one later saves go to.
+- `TEMplate <file>` starts a new meet from a template: any meet file
+  (`.ez2` or `.ez`), normally one saved without competitors. Its events,
+  divisions, teams, competitor format, aliases, title and high score come
+  with it, the template is never changed, and the first `save` asks for a
+  new name.
 - Starting a second EZScore2 in the same directory warns that the data
   file is in use (a lock on `.ezscore2.lock`, released automatically
   when the first one ends, however it ends).

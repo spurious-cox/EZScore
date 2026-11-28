@@ -6,8 +6,8 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 '<'
  < <filename>       read a meet file (same rules as REAd).
 '>'
- > [filename]       save meet data (same rules as SAVe; the default
- file is used when no name is given).
+ > [filename]       save meet data (same rules as SAVe, including
+ saving to the working file when no name is given).
 '/'
  / <text>           find competitors whose name contains the text.
 'c'
@@ -132,15 +132,23 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 'ROSter'
  ROSter [filename]  print a team by team roster.
 'SAVe'
- SAVe [file]        save meet data.  With no name the meet's database
- (the .ez2 last read or saved) is saved; if there is none you are asked
- for a name.  Without a path the file is written to ~/.EZScore2; without
- an extension .ez2 is appended.  A name ending .ez writes the old text
- format.
+ SAVe [file]        save meet data.  With a name the meet is written to
+ that file and, for a .ez2 database, that file becomes the one later
+ saves go to.  With no name the working file (the .ez2 last read or
+ saved) is saved; if there is none you are asked for a name.  Without a
+ path the file is written to ~/.EZScore2; without an extension .ez2 is
+ appended.  A name ending .ez writes the old text format.
 'SETup'
  SETup [type margin lines page cols cond std]   printer page setup.
 'SKIp'
  SKIp [n]           labels to skip on the first label page.
+'TEMplate'
+ TEMplate <file>    start a new meet from a template.  The template is
+ any meet file (.ez2 or .ez), normally one saved without competitors.
+ It is read into an empty meet (events, divisions, teams, competitor
+ format, aliases, title and high score come with it) and is never
+ changed; the first SAVe asks for a new name.  Unsaved changes in the
+ current meet are discarded after you confirm.
 'WRITe'
  WRITe <filename>   save all meet data to the named file.
 '= program ='
