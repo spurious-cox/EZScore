@@ -97,11 +97,11 @@ int editcmd(char *input)
         {
         (void)delete_div_member(ucomp);
         (void)delete_team_member(ucomp);
-        (void)printf("Competitor %4d '%s' is scratched.\n", j, ucomp->name) ;
+        (void)printf("Competitor  %03d '%s' is scratched.\n", j, ucomp->name) ;
         (void)delete_comp_member(ucomp);
         }  
       else 
-        (void)eprintf("Competitor %4d is not found.\n", j) ;
+        (void)eprintf("Competitor  %03d is not found.\n", j) ;
       }
     else
       continu = eprintf("Scratch NOT done!\n");
@@ -177,7 +177,7 @@ int editcmd(char *input)
           last_name_len = m;
         m = add_comp(k, subk, l, subl, comp_name, custom_num, sarray+j); /* pass remainder too */
         if (m > 0) 
-          (void)printf("NOTE: competitor %4d '%s' added.\n", m, comp_name);
+          (void)printf("NOTE: competitor  %03d '%s' added.\n", m, comp_name);
         else
           {
           (void)printf("NOTE: competitor '%s' NOT added.\n", comp_name);

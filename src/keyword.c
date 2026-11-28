@@ -75,7 +75,7 @@ int smallest_event(void)
 int toggle_comp_visibility(comp_ptr comp)
   {
   comp->mark = (!(comp->mark));
-  (void)printf("%4d %s of team #%d in division [%d.%d] is now %sVisible.\n",
+  (void)printf(" %03d %s of team #%d in division [%d.%d] is now %sVisible.\n",
                 comp->comp_number, comp->name, comp->team_info->td_number, 
                 comp->div_info->td_number, comp->div_info->td_subnumber, (comp->mark) ? "" : "IN");
   if (comp->mark && (!(C_VISIBLE(comp))))
@@ -93,7 +93,7 @@ int toggle_div_visibility(div_ptr div)
     while (IScomp(ucomp))
       {
       if (!(C_VISIBLE(ucomp)))
-        (void)wprintf("%4d %s is still invisible due to other invisibility.\n",
+        (void)wprintf(" %03d %s is still invisible due to other invisibility.\n",
           ucomp->comp_number, ucomp->name);
       ucomp = ucomp->next_div;
     }
@@ -109,7 +109,7 @@ int toggle_team_visibility(team_ptr team)
     while (IScomp(ucomp))
       {
       if (!(C_VISIBLE(ucomp)))
-        (void)wprintf("%4d %s is still invisible due to other invisibility.\n",
+        (void)wprintf(" %03d %s is still invisible due to other invisibility.\n",
           ucomp->comp_number, ucomp->name);
       ucomp = ucomp->next_team;
       }
@@ -254,7 +254,7 @@ int process_keyword(char *line)
               if (!tprintf("%20s ---     ------     %s\n", "---------", "----------"))
                 return(r_val);
               }
-            if (!tprintf("%20s %3d [            ] %s\n", ucomp->team_info->td_name, ucomp->comp_number, ucomp->name))
+            if (!tprintf("%20s %03d [            ] %s\n", ucomp->team_info->td_name, ucomp->comp_number, ucomp->name))
               return(r_val);
             tvar++;
             }
@@ -277,7 +277,7 @@ int process_keyword(char *line)
           if (!tprintf(  " -----------------------------\n"))
             return(r_val);
           }
-        if (!tprintf("%d.%d [%4d - %4d] %s\n", udiv->td_number, udiv->td_subnumber, udiv->td_range[TD_BASE] , 
+        if (!tprintf("%d.%d [%03d - %03d] %s\n", udiv->td_number, udiv->td_subnumber, udiv->td_range[TD_BASE] , 
                      (udiv->td_range[TD_BASE] + udiv->td_range[TD_LIMIT]), udiv->td_name))
           return(r_val);
         tvar++;
@@ -1131,7 +1131,7 @@ int process_keyword(char *line)
                   {
                   if ((ucomp->team_info->td_number == uteam->td_number) && ((ucomp->div_info->td_number == i) && (ucomp->div_info->td_subnumber == k ) && (C_VISIBLE(ucomp)) ))
                     {
-                    (void)sprintf(outmsg, "%4d", ucomp->comp_number);
+                    (void)sprintf(outmsg, " %03d", ucomp->comp_number);
                     total_members++;
                     tm[ucomp->team_info->td_number].count++;
                     (void)strcat(tm[ucomp->team_info->td_number].members, outmsg);
@@ -1508,7 +1508,7 @@ int process_keyword(char *line)
             while (IScomp(ucomp))
               {
               if ((ucomp->last_event == ( j + 1)) && (C_VISIBLE(ucomp)))
-                if (!tprintf(" %s %s %4d         %6.3lf\n", ucomp->name, 
+                if (!tprintf(" %s %s  %03d         %6.3lf\n", ucomp->name, 
                   sp1(full_name_len - (strlen(ucomp->name)) + 1), 
                   ucomp->comp_number, 
                   CSCORE(ucomp,j)))
@@ -1570,7 +1570,7 @@ int process_keyword(char *line)
             {
             if (C_VISIBLE(ucomp))
               {
-              (void)tprintf("|| %s %s | %4d |", ucomp->name, 
+              (void)tprintf("|| %s %s |  %03d |", ucomp->name, 
                   sp1(full_name_len - (strlen(ucomp->name)) + 1), 
                   ucomp->comp_number);
               for ( l = 0; l < eventcount; l++)
@@ -1622,7 +1622,7 @@ int process_keyword(char *line)
           while (IScomp(ucomp))
             {
             if (!C_VISIBLE(ucomp))
-              if (!tprintf(" %s %s %4d (%c), team [%2d] (%c), division [%d.%d] (%c).\n",
+              if (!tprintf(" %s %s  %03d (%c), team [%2d] (%c), division [%d.%d] (%c).\n",
                          ucomp->name, 
                          sp1(full_name_len - (strlen(ucomp->name)) + 1), 
                          ucomp->comp_number,    

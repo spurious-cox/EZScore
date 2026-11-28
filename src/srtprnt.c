@@ -257,7 +257,7 @@ int display_events(comp_ptr comp)
                 
   if ((ISdiv(comp->div_info)) && (ISteam(comp->team_info)))
     {
-    if (!tprintf(" %4d %10s '%s' [%d.%d] '%s' [%d] %s\n", 
+    if (!tprintf("  %03d %10s '%s' [%d.%d] '%s' [%d] %s\n", 
                   comp->comp_number, 
                   comp->customno, 
                   comp->name, 
@@ -277,7 +277,7 @@ int display_events(comp_ptr comp)
     return (1);
     }
   else
-    return(eprintf(" %4d %10s '%s' has invalid division or team information.\n",
+    return(eprintf("  %03d %10s '%s' has invalid division or team information.\n",
                    comp->comp_number, 
                    comp->customno, 
                    comp->name)); 
@@ -718,7 +718,7 @@ int presort_div_scores(int div, int subdiv, int event)
           }
         /*
         else
-          (void)wprintf("%s %d is NOT visible.\n", ucomp->name, ucomp->comp_number);
+          (void)wprintf("%s %03d is NOT visible.\n", ucomp->name, ucomp->comp_number);
         */
         /* (void)printf("ucomp = [%6ld] sort_ptr[%d] = [%6ld]\n", ucomp, j, sort_ptr[j]); */
         }
@@ -796,7 +796,7 @@ int presort_team_scores(int team, int subteam, int event)
         /* (void)printf("ucomp = [%6ld] sort_ptr[%d] = [%6ld]\n", ucomp, j, sort_ptr[j]); */
         /*
         else
-          (void)wprintf("%s %d is NOT visible.\n", ucomp->name, ucomp->comp_number);
+          (void)wprintf("%s %03d is NOT visible.\n", ucomp->name, ucomp->comp_number);
         */
         } 
       sort_ptr_len = j;    
@@ -871,7 +871,7 @@ int print_final(char *print_file, int how_line)
                 (void)fprintf(printer,"%*.3lf", colw(k, 0), SCSCORE(j, k));
               (void)fprintf(printer, "\n");
               /* line 2 */
-              (void)fprintf(printer, "    %4d of %s%s",
+              (void)fprintf(printer, "     %03d of %s%s",
                             sort_ptr[j]->comp_number,
                             sort_ptr[j]->team_info->td_name,
                             sp1(max_len - (strlen(sort_ptr[j]->team_info->td_name)) - 3));
@@ -903,7 +903,7 @@ int print_final(char *print_file, int how_line)
                 (void)fprintf(printer,"%-*s%c", colw(j, 1), e_names[j], (j == eventcount) ? '\n' : ' ');
               for (j = 0; j < sort_ptr_len; j++)
                 {
-                (void)fprintf(printer, "%-8s %s%s%s%s%4d  ",
+                (void)fprintf(printer, "%-8s %s%s%s%s %03d  ",
                               sort_ptr[j]->customno,
                               sort_ptr[j]->team_info->td_name,
                               sp1(team_len - (strlen(sort_ptr[j]->team_info->td_name)) + 1),
@@ -935,7 +935,7 @@ int print_final(char *print_file, int how_line)
               (void)fprintf(printer,"%-*s%c", colw(j, 1), e_names[j], (j == eventcount) ? '\n' : ' ');
             for (j = 0; j < sort_ptr_len; j++)
               {
-              (void)fprintf(printer, "%-8s %s%s%s%s%4d  ",
+              (void)fprintf(printer, "%-8s %s%s%s%s %03d  ",
                             sort_ptr[j]->customno,
                             sort_ptr[j]->team_info->td_name,
                             sp1(team_len - (strlen(sort_ptr[j]->team_info->td_name)) + 1),
@@ -1293,7 +1293,7 @@ int print_roster(char *print_file)
       (void)presort_team_numbers(uteam);
       (void)fprintf(printer, "\n%s %s\n", uteam->td_name, (uteam->td_info) ? uteam->td_info : "");
       for (j = 0; j < sort_ptr_len; j++)
-        (void)fprintf(printer, "%4d - %s\n", sort_ptr[j]->comp_number, sort_ptr[j]->name);
+        (void)fprintf(printer, " %03d - %s\n", sort_ptr[j]->comp_number, sort_ptr[j]->name);
       uteam = uteam->td_next;
       }
     (void)open_printer((char *) NULL, 0, 0, 0, 0);
@@ -1440,7 +1440,7 @@ int sort_division(int div, int subdiv, int event, int all, int stat)
         }
       /*
       else
-        (void)wprintf("%s %d is NOT visible.\n", ucomp->name, ucomp->comp_number);
+        (void)wprintf("%s %03d is NOT visible.\n", ucomp->name, ucomp->comp_number);
       */
         /* (void)printf("ucomp = [%6ld] sort_ptr[%d] = [%6ld]\n", ucomp, j, sort_ptr[j]); */
       }
@@ -1459,7 +1459,7 @@ int sort_division(int div, int subdiv, int event, int all, int stat)
     
     for (j = 0; j < sort_ptr_len; j++)
       {
-      if (!tprintf(" %4d %s %s of %s %s [%6.3lf]  %s\n",
+      if (!tprintf("  %03d %s %s of %s %s [%6.3lf]  %s\n",
                    sort_ptr[j]->comp_number,
                    SNAME(j),
                    sp1(full_name_len - strlen(SNAME(j))),
@@ -1513,7 +1513,7 @@ int sort_team(int team, int subteam, int event, int all, int stat)
         }
       /*
       else
-        (void)wprintf("%s %d is NOT visible.\n", ucomp->name, ucomp->comp_number);
+        (void)wprintf("%s %03d is NOT visible.\n", ucomp->name, ucomp->comp_number);
       */
       }
     sort_ptr_len = j;    
@@ -1535,7 +1535,7 @@ int sort_team(int team, int subteam, int event, int all, int stat)
       {
       if (!all)
         {
-        if (!tprintf(" %4d %s %s in %s %s [%6.3lf] %s\n",
+        if (!tprintf("  %03d %s %s in %s %s [%6.3lf] %s\n",
                      sort_ptr[j]->comp_number,
                      SNAME(j),
                      sp1(full_name_len - strlen(SNAME(j))),
@@ -1723,7 +1723,7 @@ int update_output(char *filename)
       ucomp = first_comp;
       while (IScomp(ucomp))
         {
-        (void)fprintf(data,"c %-8s %d.%d %3d  \"%s\" %s %4d ", 
+        (void)fprintf(data,"c %-8s %d.%d %3d  \"%s\" %s  %03d ", 
                       ucomp->customno, 
                       ucomp->div_info->td_number, 
                       ucomp->div_info->td_subnumber, 
@@ -1747,7 +1747,7 @@ int update_output(char *filename)
         ucomp = udiv->first_member;
         while (IScomp(ucomp))
           {
-          (void)fprintf(data,"c %-8s %d.%d %3d  \"%s\" %s %4d ", 
+          (void)fprintf(data,"c %-8s %d.%d %3d  \"%s\" %s  %03d ", 
                         ucomp->customno, 
                         ucomp->div_info->td_number, 
                         ucomp->div_info->td_subnumber, 
@@ -1773,7 +1773,7 @@ int update_output(char *filename)
         ucomp = uteam->first_member;
         while (IScomp(ucomp))
           {
-          (void)fprintf(data,"c %-8s %d.%d %3d  \"%s\" %s %4d ", 
+          (void)fprintf(data,"c %-8s %d.%d %3d  \"%s\" %s  %03d ", 
                         ucomp->customno, 
                         ucomp->div_info->td_number, 
                         ucomp->div_info->td_subnumber, 

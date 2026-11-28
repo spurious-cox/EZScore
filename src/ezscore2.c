@@ -374,7 +374,7 @@ int search_for(char *str)
     if (ISchar(my_strstr(ucomp->name, str)))
       {
       found++;
-      if (!tprintf(" %4d %s of '%s' in division [%d.%d] '%s'\n",
+      if (!tprintf("  %03d %s of '%s' in division [%d.%d] '%s'\n",
                    ucomp->comp_number,
                    ucomp->name,
                    ucomp->team_info->td_name,
@@ -572,7 +572,7 @@ int add_div(int divno, int subdivno, char *divname, int range)
       }
     divcount++;
     first_base = nd->td_range[TD_BASE] + nd->td_range[TD_LIMIT];
-    (void)printf("NOTE: division [%d.%d] '%s' added. [numbers %d - %d]\n",
+    (void)printf("NOTE: division [%d.%d] '%s' added. [numbers %03d - %03d]\n",
                  divno, subdivno, divname,
                  nd->td_range[TD_BASE] + 1,
                  nd->td_range[TD_BASE] + nd->td_range[TD_LIMIT]);
@@ -673,7 +673,7 @@ int check_for_duplicates(comp_ptr cmp)
         atoi(cmp->customno) && (!strcmp(c->customno, cmp->customno)))
       {
       count++;
-      (void)wprintf("custom number %s is also assigned to %4d '%s'.\n",
+      (void)wprintf("custom number %s is also assigned to  %03d '%s'.\n",
                     cmp->customno, c->comp_number, c->name);
       }
     c = c->next_comp;
@@ -778,7 +778,7 @@ int add_comp(int div, int subdiv, int team, int subteam,
     if (!insert_div_member(nc))
       return (0);
     (void)insert_team_member(nc);
-    (void)printf("NOTE: competitor %4d '%s' moved to division [%d.%d] team [%d].\n",
+    (void)printf("NOTE: competitor  %03d '%s' moved to division [%d.%d] team [%d].\n",
                  nc->comp_number, nc->name, div, subdiv, team);
     needs_to_update = 1;
     return (nc->comp_number);
@@ -895,7 +895,7 @@ int set_score(comp_ptr comp, char *line)
       }
     if (comp->last_event >= eventcount)
       {
-      (void)eprintf("All %d events are scored for %4d '%s'. ('verify -init' resets)\n",
+      (void)eprintf("All %d events are scored for  %03d '%s'. ('verify -init' resets)\n",
                     eventcount, comp->comp_number, comp->name);
       break;
       }
@@ -912,7 +912,7 @@ int set_score(comp_ptr comp, char *line)
     entered++;
     needs_to_update = 1;
     update_count++;
-    (void)printf("%4d %s  %s = %6.3f%s\n",
+    (void)printf(" %03d %s  %s = %6.3f%s\n",
                  comp->comp_number, comp->name, e_names[ev],
                  CSCORE(comp, ev),
                  (comp->last_event >= eventcount) ? "  [all events scored]" : "");
@@ -1172,7 +1172,7 @@ int scan_for_non_zeros(int non_zeros)
       if (count != non_zeros)
         {
         reported++;
-        if (!tprintf(" %4d %s %s has %d non-zero score%s (expected %d).\n",
+        if (!tprintf("  %03d %s %s has %d non-zero score%s (expected %d).\n",
                      c->comp_number,
                      c->name,
                      sp1(full_name_len - strlen(c->name) + 1),
@@ -1673,7 +1673,7 @@ static int about_cmd(char *line, int j)
     if (ISchar(tv->td_info) && strlen(tv->td_info))
       (void)tprintf("  %s\n", tv->td_info);
     for (c = tv->first_member; IScomp(c); c = c->next_team)
-      (void)tprintf("  %4d %s %s in [%d.%d] %s  AA %7.3lf\n",
+      (void)tprintf("   %03d %s %s in [%d.%d] %s  AA %7.3lf\n",
                     c->comp_number, c->name,
                     sp1(full_name_len - strlen(c->name)),
                     c->div_info->td_number, c->div_info->td_subnumber,
@@ -1688,13 +1688,13 @@ static int about_cmd(char *line, int j)
       }
     dv = udiv;
     (void)set_div_positions(item, sub);
-    (void)tprintf("Division [%d.%d] '%s'  (count = %2d)  [%sVISIBLE]  [numbers %d - %d]\n",
+    (void)tprintf("Division [%d.%d] '%s'  (count = %2d)  [%sVISIBLE]  [numbers %03d - %03d]\n",
                   dv->td_number, dv->td_subnumber, dv->td_name,
                   dv->td_members, (dv->td_mark) ? "" : "IN",
                   dv->td_range[TD_BASE] + 1,
                   dv->td_range[TD_BASE] + dv->td_range[TD_LIMIT]);
     for (c = dv->first_member; IScomp(c); c = c->next_div)
-      (void)tprintf("  %4d %s %s of %s %s AA %7.3lf  %s\n",
+      (void)tprintf("   %03d %s %s of %s %s AA %7.3lf  %s\n",
                     c->comp_number, c->name,
                     sp1(full_name_len - strlen(c->name)),
                     c->team_info->td_name,
