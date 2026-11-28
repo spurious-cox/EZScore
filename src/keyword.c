@@ -1460,7 +1460,7 @@ int process_keyword(char *line)
         ucomp = udiv->first_member;
         while (IScomp(ucomp))
           {
-          (void)fprintf(data, "%s\t%s\t%d\t%s\t%s", 
+          (void)fprintf(data, "%s\t%s\t%03d\t%s\t%s", 
                   ucomp->customno,
                   ucomp->name,
                   ucomp->comp_number,
