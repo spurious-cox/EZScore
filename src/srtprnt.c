@@ -99,6 +99,7 @@ void credits(void)
   paged_count = 0;
   (void)tprintf("\n%s (Event scoring for Personal Computers) Version %s\n", PGM, VERSION);
   (void)tprintf("   Tim McCoy, Mission Viejo, CA\n");
+  (void)tprintf("   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.\n");
   (void)tprintf("\n");
   } /* credits */
 
