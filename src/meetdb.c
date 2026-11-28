@@ -370,3 +370,18 @@ int meetdb_describe(char *filename)
   sqlite3_close(db);
   return (1);
   } /* meetdb_describe */
+
+/* 2.0: a .ez2 is normally a SQLite database but may be a plain text meet  */
+/* (templates are saved as text so they can be edited); this tells which   */
+int meetdb_is_sqlite(char *path)
+  {
+  FILE  *f = fopen(path, "rb");
+  char   magic[16];
+  int    ok = 0;
+  if (f)
+    {
+    ok = (fread(magic, 1, 15, f) == 15) && !memcmp(magic, "SQLite format 3", 15);
+    (void)fclose(f);
+    }
+  return (ok);
+  } /* meetdb_is_sqlite */

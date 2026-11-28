@@ -1690,7 +1690,7 @@ static int save_template_file(char *name)
       return (0);
       }
     }
-  if (!meetdb_save_template(path))
+  if (!write_template_text(path))        /* plain text, editable, .ez2 extension */
     return (0);
   (void)printf("Template saved: %s  (%d events, %d divisions, %d teams; no competitors)\n",
                path, eventcount, divcount, teamcount);
@@ -1719,7 +1719,7 @@ static void show_template(void)
     return;
     }
   (void)printf("Template: %s\n", tpath);
-  if (meetdb_is_db_name(tpath))
+  if (meetdb_is_db_name(tpath) && meetdb_is_sqlite(tpath))
     {
     if (!meetdb_describe(tpath))
       (void)eprintf("Template '%s' could not be read.\n", tpath);
@@ -1865,6 +1865,12 @@ static int read_meet_file(char *name)
     return (rc);
     }
   current_template[0] = '\0';
+  if (meetdb_is_db_name(path) && !meetdb_is_sqlite(path))
+    { /* a text .ez2 (a template or a hand-written meet): read, but never made the working file */
+    (void)printf("'%s' is a text file; it was read but is not the working file.  SAVe <name> to save this meet.\n", path);
+    needs_to_update = 1;
+    return (rc);
+    }
   if (meetdb_is_db_name(path) && meetdb_template[0])
     (void)strcpy(current_template, meetdb_template);   /* the meet remembers its template */
   if (meetdb_is_db_name(path))

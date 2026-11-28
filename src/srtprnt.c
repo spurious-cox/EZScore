@@ -1342,7 +1342,7 @@ int process_file(char *fname)
   /* (void)printf(" process_file\n"); */
 
   if (gettoken(fname, token, &j, 0))
-    if (meetdb_is_db_name(token))       /* 2.0: SQLite meet file */
+    if (meetdb_is_db_name(token) && meetdb_is_sqlite(token))   /* 2.0: SQLite meet file */
       return (meetdb_load(token));
     else if ((data = fopen(token, "r")) != NULL)
       {
@@ -1357,7 +1357,9 @@ int process_file(char *fname)
           {
           strcpy(fname, alias_expand(fname));
           /* printf("'%s'\n",fname); */
-          if (setup_locked && is_setup_line(fname) && !setup_line_adds(fname))
+          if (*fname == '#')
+            ;                           /* 2.0: comment lines in a meet file are not echoed */
+          else if (setup_locked && is_setup_line(fname) && !setup_line_adds(fname))
             setup_skipped++;            /* 2.0: a template's setup is not overwritten */
           else
             {
@@ -1700,6 +1702,48 @@ int tprintf(char *fmt, ...)
 /*****************************************************************************
 /*            U P D A T E _ O U T P U T
 /*****************************************************************************/
+/*****************************************************************************
+/*            W R I T E _ T E M P L A T E _ T E X T
+/*
+/*  2.0: a template is the setup of a meet written as plain text (the old
+/*  command-line format, no competitors) so it can be edited in any text
+/*  editor.  It is saved with the .ez2 extension and read like any meet.
+/*****************************************************************************/
+int write_template_text(char *filename)
+  {
+  FILE       *f = fopen(filename, "w");
+  int         j;
+  alias_ptr   al;
+  div_ptr     dv;
+  team_ptr    tm;
+
+  if (!f)
+    {
+    (void)eprintf("File failed to open. '%s'\n", filename);
+    return (0);
+    }
+  (void)fprintf(f, "# EZScore2 template: plain text, edit freely.  Read it with TEMplate <name>.\n");
+  (void)fprintf(f, "# e <n> \"event\"   d <n.s> \"division\" <limit> <base>   t <n> \"team\" \"info\"\n");
+  for (j = 0; j < eventcount && e_names[j]; j++)
+    (void)fprintf(f, "e %d \"%s\"\n", j + 1, e_names[j]);
+  for (dv = first_div; ISdiv(dv); dv = dv->td_next)
+    (void)fprintf(f, "d %d.%d \"%s\" \t%d %d\n", dv->td_number, dv->td_subnumber, dv->td_name,
+                  dv->td_range[TD_LIMIT], dv->td_range[TD_BASE]);
+  for (tm = first_team; ISteam(tm); tm = tm->td_next)
+    (void)fprintf(f, "t %d \"%s\" \"%s\"\n", tm->td_number, tm->td_name, (tm->td_info) ? tm->td_info : "");
+  (void)fprintf(f, "meet \"%s\"\n", meet_title);
+  (void)fprintf(f, "host \"%s\"\n", host_location);
+  (void)fprintf(f, "method %d %d\n", method, team_scores_count);
+  (void)fprintf(f, "seed %d\n", seed_value);
+  (void)fprintf(f, "highscore %g\n", highscore);
+  if (cformat_text()[0])
+    (void)fprintf(f, "fields c %s\n", cformat_text());
+  for (al = alias_head; al; al = al->next)
+    (void)fprintf(f, "alias %s %s\n", al->name, al->text);
+  (void)fclose(f);
+  return (1);
+  } /* write_template_text */
+
 int update_output(char *filename)
   {
   int j;

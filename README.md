@@ -93,7 +93,8 @@ Try, inside the program:
   to the macOS print spooler formatted for 8.5 x 11 portrait pages --
   e.g. `open printer` / `coach 1` / `close printer`, or
   `final printer`, `roster printer`.  Pages print when the job closes.
-- A meet is a SQLite database (`.ez2`). `SAVe [file]` and `REAd <file>`
+- A meet is a SQLite database (`.ez2`); a `.ez2` may also be plain text in
+  the old command format, which is how templates are saved. `SAVe [file]` and `REAd <file>`
   (also `>` and `<`) keep meets in `~/.EZScore2` unless a path is given;
   `REAd` tries `.ez2`, then the old text `.ez`. Reading a text meet saves
   it at once as a `.ez2` of the same name. After a read, `save` alone (and
@@ -108,7 +109,8 @@ Try, inside the program:
   the template in use or, if none, lists the templates available;
   `TEMplate -list` always lists them (marking the one in use) 
   `TEMplate -save <name>` makes a template from the current meet's setup
-  (never its competitors or scores; with no name it updates the template in
+  as a plain text file with the `.ez2` extension that any text editor can
+  change (never its competitors or scores; with no name it updates the template in
   use, after confirmation), and `TEMplate -none` removes the link. The saved meet records the template's
   name, and while a template is in use `REAd` and `<` keep the template's
   setup: a file's title, scoring, high score, format and aliases and any
