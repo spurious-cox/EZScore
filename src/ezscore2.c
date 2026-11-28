@@ -1615,14 +1615,21 @@ static void list_templates(void)
       if (e->d_name[0] != '.')
         {
         char *dot = strrchr(e->d_name, (int) '.');
-        (void)printf("  %.*s%s\n", (int) (dot ? dot - e->d_name : (long) strlen(e->d_name)), e->d_name,
-                     (dot && !strcmp(dot, ".ez")) ? "  (text)" : "");
+        int   len = (int) (dot ? dot - e->d_name : (long) strlen(e->d_name));
+        if (!n)
+          (void)printf("Templates available (in %s):\n", dir);
+        (void)printf("  %.*s%s%s\n", len, e->d_name,
+                     (dot && !strcmp(dot, ".ez")) ? "  (text)" : "",
+                     (current_template[0] && !strncmp(template_base_name(), e->d_name, len) &&
+                      strlen(template_base_name()) == (size_t) len) ? "  <- in use" : "");
         n++;
         }
     (void)closedir(d);
     }
   if (!n)
     (void)printf("No templates in %s.\n", dir);
+  else
+    (void)printf("TEMplate <name> starts a new meet from one; TEMplate -show prints the template in use.\n");
   } /* list_templates */
 
 /* 2.0: TEMplate with no name prints the template the meet was started from */
@@ -2026,6 +2033,8 @@ static int meet_file_cmd(char *line)
       {
       if (!strcmp(mtoken, "-list"))
         list_templates();
+      else if (!strcmp(mtoken, "-show"))
+        show_template();
       else if (!strcmp(mtoken, "-none"))
         {
         current_template[0] = '\0';
@@ -2036,7 +2045,7 @@ static int meet_file_cmd(char *line)
         (void)template_meet_file(mtoken);
       }
     else
-      show_template();
+      list_templates();
     return (1);
     }
   if (!strncmp(mtoken, "read", MAX(strlen(mtoken), 3)))

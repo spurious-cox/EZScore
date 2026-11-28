@@ -104,9 +104,9 @@ Try, inside the program:
   (`.ez2` or `.ez`), normally one saved without competitors, looked up in
   `~/.EZScore2/templates` first. Its events, divisions, teams, competitor
   format, aliases, title and high score come with it, the template is never
-  changed, and the first `save` asks for a new name. `TEMplate -list` shows
-  the templates, `TEMplate` alone prints the one in use, and
-  `TEMplate -none` removes the link. The saved meet records the template's
+  changed, and the first `save` asks for a new name. `TEMplate` alone lists
+  the templates (marking the one in use), `TEMplate -show` prints the one in
+  use, and `TEMplate -none` removes the link. The saved meet records the template's
   name, and while a template is in use `REAd` and `<` load only competitors
   and scores and ignore a file's setup lines.
 - Starting a second EZScore2 in the same directory warns that the data

@@ -153,16 +153,17 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 'SKIp'
  SKIp [n]           labels to skip on the first label page.
 'TEMplate'
- TEMplate [file|-list|-none]   with no name, print the template in use;
- with a name, start a new meet from that template; -list shows the
- templates in ~/.EZScore2/templates (a bare name is looked up there
- first); -none removes the template link.  A template is any meet file
- (.ez2 or .ez), normally saved without competitors.  Its events,
- divisions, teams, competitor format, aliases, title and high score come
- with it and the template is never changed.  The first SAVe asks for a
- new name; the saved meet records the template's name.  While a template
- is in use, REAd and < load only competitors and scores from a file and
- ignore its setup lines.  Unsaved changes are discarded after you confirm.
+ TEMplate [file|-show|-none]   with no name, list the templates
+ available (the one in use is marked); with a name, start a new meet from
+ that template; -show prints the template in use; -none removes the
+ template link.  A bare name is looked up in ~/.EZScore2/templates first
+ (-list is the same as no name).  A template is any meet file (.ez2 or
+ .ez), normally saved without competitors.  Its events, divisions, teams,
+ competitor format, aliases, title and high score come with it and the
+ template is never changed.  The first SAVe asks for a new name; the
+ saved meet records the template's name.  While a template is in use,
+ REAd and < load only competitors and scores from a file and ignore its
+ setup lines.  Unsaved changes are discarded after you confirm.
 'WRITe'
  WRITe <filename>   save all meet data to the named file.
 '= program ='
