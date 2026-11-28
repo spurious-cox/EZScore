@@ -14,6 +14,7 @@
 #include <stdio.h> 
 #include <string.h>         
 #include <ctype.h>
+#include <sys/stat.h>
 #include <stdarg.h>
 
 
@@ -718,6 +719,43 @@ void cups_list(void)
     (void)printf("  %s%s\n", q[j], strcmp(q[j], def) ? "" : "   (system default)");
   } /* cups_list */
 
+/* 2.0: a print job is collected in a temporary file and handed to lpr when */
+/* the job is closed, so a job with no output sends nothing (lpr refuses an  */
+/* empty request) and says so                                                */
+static char  print_tmp[64] = "";
+static char  print_cmd[512] = "";
+
+static FILE *open_print_job(const char *cmd)
+  {
+  int    fd;
+  FILE  *f;
+  (void)strcpy(print_tmp, "/tmp/ezscore2_print_XXXXXX");
+  fd = mkstemp(print_tmp);
+  if (fd < 0 || !(f = fdopen(fd, "w")))
+    return ((FILE *) NULL);
+  (void)strcpy(print_cmd, cmd);
+  return (f);
+  } /* open_print_job */
+
+/* returns 1 when a job was sent, 0 when there was nothing to print */
+static int finish_print_job(FILE *f)
+  {
+  struct stat  st;
+  char         full[640];
+  int          sent = 0;
+
+  (void)fclose(f);
+  if (!stat(print_tmp, &st) && st.st_size > 0)
+    {
+    (void)sprintf(full, "%s '%s'", print_cmd, print_tmp);
+    (void)system(full);
+    sent = 1;
+    }
+  (void)remove(print_tmp);
+  print_tmp[0] = '\0';
+  return (sent);
+  } /* finish_print_job */
+
 int open_printer(char *new_printer, int font, int size, int ncols, int nrows)
   {
   char  queue_name[96];
@@ -735,8 +773,10 @@ int open_printer(char *new_printer, int font, int size, int ncols, int nrows)
 #endif
     if (printer_is_pipe)
       {
-      (void)pclose(printer);
-      (void)printf("%s closed. (job sent to the system printer)\n", p_fname);
+      if (finish_print_job(printer))
+        (void)printf("%s closed. (job sent to the system printer)\n", p_fname);
+      else
+        (void)printf("%s closed. Nothing was printed: no report was produced while it was open.\n", p_fname);
       }
     else
       {
@@ -760,10 +800,9 @@ int open_printer(char *new_printer, int font, int size, int ncols, int nrows)
         /* print spooler formatted for US Letter portrait pages; the   */
         /* text filter paginates and condenses to fit 8.5 x 11         */
       (void)strcpy(p_fname, "printer");
-      if ((printer = popen("lpr -o media=Letter -o portrait -o cpi=17"
+      if ((printer = open_print_job("lpr -o media=Letter -o portrait -o cpi=17"
                            " -o lpi=9 -o page-left=24 -o page-right=24"
-                           " -o page-top=30 -o page-bottom=30",
-                           "w")) != NULL)
+                           " -o page-top=30 -o page-bottom=30")) != NULL)
         {
         printer_is_pipe = 1;
         (void)printf("%s opened. (pages print when it is closed)\n", p_fname);
@@ -777,7 +816,7 @@ int open_printer(char *new_printer, int font, int size, int ncols, int nrows)
       (void)sprintf(cmd, "lpr -P %s -o media=Letter -o portrait -o cpi=17"
                     " -o lpi=9 -o page-left=24 -o page-right=24"
                     " -o page-top=30 -o page-bottom=30", queue_name);
-      if ((printer = popen(cmd, "w")) != NULL)
+      if ((printer = open_print_job(cmd)) != NULL)
         {
         printer_is_pipe = 1;
         (void)printf("%s opened. (pages print when it is closed)\n", p_fname);
@@ -1732,7 +1771,14 @@ int sort_team(int team, int subteam, int event, int all, int stat)
     if (stat && (!all))
       (void)stat_team(team, subteam, event, 1);
     }
-  else return (0);
+  else
+    { /* 2.0: say why nothing was listed instead of printing nothing */
+    if (!ISteam(uteam))
+      (void)eprintf("Team %d is not defined.\n", team);
+    else
+      (void)printf("Team [%d] %s has no competitors.\n", uteam->td_number, uteam->td_name);
+    return (1);
+    }
   return (sort_ptr_len + 1);
   } /* sort_team */
 
