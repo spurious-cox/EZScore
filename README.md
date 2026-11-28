@@ -104,18 +104,18 @@ Try, inside the program:
 - `TEMplate <file>` starts a new meet from a template: any meet file
   (`.ez2` or `.ez`), normally one saved without competitors, looked up in
   `~/.EZScore2/templates` first. Its events, divisions, teams, competitor
-  format, aliases, title and high score come with it, the template is never
-  changed, and the first `save` asks for a new name. `TEMplate` alone prints
-  the template in use or, if none, lists the templates available;
-  `TEMplate -list` always lists them (marking the one in use) 
-  `TEMplate -save <name>` makes a template from the current meet's setup
-  as a plain text file with the `.ez2` extension that any text editor can
-  change (never its competitors or scores; with no name it updates the template in
-  use, after confirmation), and `TEMplate -none` removes the link. The saved meet records the template's
-  name, and while a template is in use `REAd` and `<` keep the template's
-  setup: a file's title, scoring, high score, format and aliases and any
-  division, team or event the template already defines are skipped, while
-  divisions, teams and events the template lacks are added.
+  format, aliases, title and high score come with it, the template file is
+  never changed by using it, and the first `save` asks for a new name.
+  `TEMplate` alone prints the template in use or, if none, lists the
+  templates available; `TEMplate -list` always lists them (marking the one
+  in use). `TEMplate -save <name>` makes a template from the current
+  meet's setup as a plain text file with the `.ez2` extension that any text
+  editor can change (never its competitors or scores); with no name it
+  updates the template in use, after confirmation. `TEMplate -none`
+  removes the link. The saved meet records the template's name. While a
+  template is in use, `REAd` and `<` load a file normally: its setup
+  overrules the template's where they differ, and `TEMplate -save` then
+  updates the template from the current setup.
 - Starting a second EZScore2 in the same directory warns that the data
   file is in use (a lock on `.ezscore2.lock`, released automatically
   when the first one ends, however it ends).
