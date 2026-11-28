@@ -76,6 +76,7 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  or division #[.sub]: identity, members, scores and visibility.
 'COACh'
  COACh [team# [event#|-all]]   coach report for a team or all teams.
+ COACh -all   every team, every event.
 'DIVision'
  DIVision [div#[.sub] [event#|-all] [-statistics]]   list division(s).
 'MOVe'

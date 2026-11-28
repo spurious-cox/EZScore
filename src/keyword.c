@@ -363,6 +363,21 @@ int process_keyword(char *line)
       /* (void)compute_team_scores(0); */
       if (gettoken(line, token, &j, 0))
         {
+        (void)lowercase(token);
+        if (!strcmp(token, "-all"))
+          { /* 2.0: COACh -all = every team, every event */
+          team_ptr  ct = first_team;
+          if (!ISteam(ct))
+            return (eprintf("No teams are defined.\n"), r_val);
+          while (ISteam(ct))
+            {
+            compute_team_score(ct, 0);
+            if (!sort_team(ct->td_number, 0, 0, 1, 0))
+              break;
+            ct = ct->td_next;
+            }
+          return (r_val);
+          }
         xteam = xtsub = 0;
         (void) capture_sub( token, &xteam, &xtsub);
         if (gettoken(line, token, &j, 0))
