@@ -314,3 +314,48 @@ int meetdb_load(char *filename)
   (void)remove(script);
   return (rc);
   } /* meetdb_load */
+
+/*****************************************************************************
+/*            M E E T D B _ D E S C R I B E
+/*
+/*  Prints the setup a meet file defines (title, events, divisions, teams,
+/*  competitor format, high score) without loading it.
+/*****************************************************************************/
+int meetdb_describe(char *filename)
+  {
+  sqlite3       *db = NULL;
+  sqlite3_stmt  *st;
+
+  if (sqlite3_open_v2(filename, &db, SQLITE_OPEN_READONLY, NULL) != SQLITE_OK ||
+      sqlite3_prepare_v2(db, "SELECT value FROM meta WHERE key='schema_version'", -1, &st, NULL) != SQLITE_OK ||
+      sqlite3_step(st) != SQLITE_ROW)
+    {
+    sqlite3_close(db);
+    return (0);
+    }
+  sqlite3_finalize(st);
+  sqlite3_prepare_v2(db, "SELECT key, value FROM meta WHERE key IN ('meet','host','highscore','competitor_format','method','team_scores_count')", -1, &st, NULL);
+  while (sqlite3_step(st) == SQLITE_ROW)
+    {
+    const char *v = (const char *) sqlite3_column_text(st, 1);
+    if (v && v[0])
+      (void)tprintf("  %-18s %s\n", (const char *) sqlite3_column_text(st, 0), v);
+    }
+  sqlite3_finalize(st);
+  sqlite3_prepare_v2(db, "SELECT num, name FROM events ORDER BY num", -1, &st, NULL);
+  while (sqlite3_step(st) == SQLITE_ROW)
+    (void)tprintf("  event %d      %s\n", sqlite3_column_int(st, 0), sqlite3_column_text(st, 1));
+  sqlite3_finalize(st);
+  sqlite3_prepare_v2(db, "SELECT number, subnumber, name, range_limit, range_base FROM divisions ORDER BY ord", -1, &st, NULL);
+  while (sqlite3_step(st) == SQLITE_ROW)
+    (void)tprintf("  division %d.%d  %s  [numbers %03d - %03d]\n", sqlite3_column_int(st, 0), sqlite3_column_int(st, 1),
+                  sqlite3_column_text(st, 2), sqlite3_column_int(st, 4) + 1, sqlite3_column_int(st, 4) + sqlite3_column_int(st, 3));
+  sqlite3_finalize(st);
+  sqlite3_prepare_v2(db, "SELECT number, name, info FROM teams ORDER BY ord", -1, &st, NULL);
+  while (sqlite3_step(st) == SQLITE_ROW)
+    (void)tprintf("  team %d        %s  %s\n", sqlite3_column_int(st, 0), sqlite3_column_text(st, 1),
+                  sqlite3_column_text(st, 2) ? (const char *) sqlite3_column_text(st, 2) : "");
+  sqlite3_finalize(st);
+  sqlite3_close(db);
+  return (1);
+  } /* meetdb_describe */

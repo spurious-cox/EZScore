@@ -1582,6 +1582,42 @@ static int list_meet_files(void)
   return (shown);
   } /* list_meet_files */
 
+static char  current_template[TLEN * 2] = "";
+
+/* 2.0: TEMplate with no name prints the template the meet was started from */
+static void show_template(void)
+  {
+  static char  line[TLEN];
+  FILE        *f;
+
+  if (!current_template[0])
+    {
+    (void)printf("No template in use.  TEMplate <file> starts a new meet from one.\n");
+    return;
+    }
+  (void)printf("Template: %s\n", current_template);
+  if (meetdb_is_db_name(current_template))
+    {
+    if (!meetdb_describe(current_template))
+      (void)eprintf("Template '%s' could not be read.\n", current_template);
+    return;
+    }
+  f = fopen(current_template, "r");
+  if (!ISfile(f))
+    {
+    (void)eprintf("Template '%s' could not be read.\n", current_template);
+    return;
+    }
+  while (ISchar(fget_data(f, line)))   /* the setup lines, not the competitors */
+    if (line[0] == 'e' || line[0] == 'd' || line[0] == 't' ||
+        !strncmp(line, "meet", 4) || !strncmp(line, "host", 4) ||
+        !strncmp(line, "method", 6) || !strncmp(line, "seed", 4) ||
+        !strncmp(line, "highscore", 9) || !strncmp(line, "fields", 6) ||
+        !strncmp(line, "alias", 5))
+      (void)tprintf("  %s\n", line);
+  (void)fclose(f);
+  } /* show_template */
+
 /* 2.0: a new meet starts empty: no competitors, divisions, teams or     */
 /* events; no title, aliases or competitor format; high score back to 10; */
 /* and no working file, so the first save asks for a name.                */
@@ -1641,6 +1677,7 @@ static int template_meet_file(char *name)
   update_file = (char *) malloc(strlen("ezscore2.dat") + 1);
   (void)strcpy(update_file, "ezscore2.dat");
   needs_to_update = 1;
+  (void)strcpy(current_template, path);
   (void)printf("New meet started from template '%s'.  SAVe <name> to keep it.\n", path);
   return (1);
   } /* template_meet_file */
@@ -1661,6 +1698,7 @@ static int read_meet_file(char *name)
   rc = process_file(qbuf);
   if (!rc)
     return (rc);
+  current_template[0] = '\0';          /* a meet read from a file is not from a template */
   if (meetdb_is_db_name(path))
     (void)strcpy(dbp, path);
   else
@@ -1893,7 +1931,7 @@ static int meet_file_cmd(char *line)
     if (gettoken(line, mtoken, &j, 0))
       (void)template_meet_file(mtoken);
     else
-      (void)eprintf("Template file name required.\n");
+      show_template();
     return (1);
     }
   if (!strncmp(mtoken, "read", MAX(strlen(mtoken), 3)))

@@ -2,3 +2,4 @@
 int meetdb_is_db_name (char *name);
 int meetdb_save       (char *filename);
 int meetdb_load       (char *filename);
+int meetdb_describe (char *filename);
