@@ -264,8 +264,7 @@ int meetdb_load(char *filename)
   sqlite3_prepare_v2(db, "SELECT key, value FROM meta", -1, &st, NULL);
   {
   char meet[ILEN] = "", host[ILEN] = "", meth[32] = "0", tsc[32] = "3", seed[32] = "0", hs[32] = "10";
-  if (!setup_locked)
-    cformat_restore("");
+  cformat_restore("");
   while (sqlite3_step(st) == SQLITE_ROW)
     {
     const char *k = (const char *) sqlite3_column_text(st, 0);

@@ -284,24 +284,3 @@ int cformat_translate(char *in, char *out)
     (void)sprintf(out + strlen(out), " %s", tk[i]);
   return (1);
   } /* cformat_translate */
-
-/* 2.0: while a template is in use, reading a meet file loads only         */
-/* competitors and scores; these setup lines are skipped and counted      */
-int setup_locked  = 0;
-int setup_skipped = 0;
-int setup_added   = 0;
-
-int is_setup_line(char *line)
-  {
-  char  w[ILEN];
-  int   j = 0, k;
-
-  if (!gettoken(line, w, &j, 0))
-    return (0);
-  for (k = 0; w[k]; k++)
-    w[k] = tolower((unsigned char) w[k]);
-  return (!strcmp(w, "e") || !strcmp(w, "d") || !strcmp(w, "t") ||
-          !strcmp(w, "meet") || !strcmp(w, "host") || !strcmp(w, "method") ||
-          !strcmp(w, "seed") || !strcmp(w, "highscore") || !strcmp(w, "fields") ||
-          !strcmp(w, "alias"));
-  } /* is_setup_line */

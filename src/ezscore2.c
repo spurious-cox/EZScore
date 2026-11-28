@@ -1848,19 +1848,12 @@ static int read_meet_file(char *name)
 
   (void)strcpy(path, resolve_meet_path(name, 0));
   (void)sprintf(qbuf, "\"%s\"", path);
-  setup_locked = locked;                /* a template in use keeps its setup */
-  setup_skipped = 0;
-  setup_added = 0;
   rc = process_file(qbuf);
-  setup_locked = 0;
   if (!rc)
     return (rc);
   if (locked)
     {
-    if (setup_skipped || setup_added)
-      (void)printf("Template in use: the template's setup was kept (%d setup line%s from the file skipped); %d division/team/event line%s the template lacked %s added.  TEMplate -none lets a file's setup replace it.\n",
-                   setup_skipped, (setup_skipped == 1) ? "" : "s",
-                   setup_added, (setup_added == 1) ? "" : "s", (setup_added == 1) ? "was" : "were");
+    (void)printf("Template in use: the file's setup replaced the template's where they differ (the template file is unchanged).  TEMplate -save updates the template from the current setup.\n");
     needs_to_update = 1;                /* merged into the open meet; saved with it */
     return (rc);
     }
