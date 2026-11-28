@@ -101,10 +101,14 @@ Try, inside the program:
   a name. A name ending `.ez` writes the old text format. `SAVe <name>`
   makes that database the one later saves go to.
 - `TEMplate <file>` starts a new meet from a template: any meet file
-  (`.ez2` or `.ez`), normally one saved without competitors. Its events,
-  divisions, teams, competitor format, aliases, title and high score come
-  with it, the template is never changed, and the first `save` asks for a
-  new name.
+  (`.ez2` or `.ez`), normally one saved without competitors, looked up in
+  `~/.EZScore2/templates` first. Its events, divisions, teams, competitor
+  format, aliases, title and high score come with it, the template is never
+  changed, and the first `save` asks for a new name. `TEMplate -list` shows
+  the templates, `TEMplate` alone prints the one in use, and
+  `TEMplate -none` removes the link. The saved meet records the template's
+  name, and while a template is in use `REAd` and `<` load only competitors
+  and scores and ignore a file's setup lines.
 - Starting a second EZScore2 in the same directory warns that the data
   file is in use (a lock on `.ezscore2.lock`, released automatically
   when the first one ends, however it ends).

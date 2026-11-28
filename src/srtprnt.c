@@ -1329,7 +1329,10 @@ int process_file(char *fname)
           {
           strcpy(fname, alias_expand(fname));
           /* printf("'%s'\n",fname); */
-          loop_on_infile = editcmd(fname);
+          if (setup_locked && is_setup_line(fname))
+            setup_skipped++;            /* 2.0: a template's setup is not overwritten */
+          else
+            loop_on_infile = editcmd(fname);
           }
         }
       (void) fclose(data);

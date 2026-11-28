@@ -1314,6 +1314,21 @@ int continue_y_n(void)
 /*  and reset the meet to an empty state.  Program settings, events,
 /*  aliases and the help text survive a purge.
 /*****************************************************************************/
+/* the template the meet was started from: a full path (TEMplate <file>) or  */
+/* a bare name restored from the meet file; empty when none is in use         */
+static char  current_template[TLEN * 2] = "";
+
+char *template_base_name(void)
+  {
+  static char  b[TLEN];
+  char        *sl = strrchr(current_template, (int) '/'), *dot;
+  (void)strcpy(b, (sl) ? sl + 1 : current_template);
+  dot = strrchr(b, (int) '.');
+  if (dot && (!strcmp(dot, ".ez2") || !strcmp(dot, ".ez")))
+    *dot = '\0';
+  return (b);
+  } /* template_base_name */
+
 int close_down(void)
   {
   comp_ptr  c, nextc;
@@ -1365,6 +1380,7 @@ int close_down(void)
   first_base = 0;
   needs_to_update = 0;
   update_count = 0;
+  current_template[0] = '\0';
   (void)printf("All meet data purged.\n");
   return (1);
   } /* close_down */
@@ -1582,7 +1598,6 @@ static int list_meet_files(void)
   return (shown);
   } /* list_meet_files */
 
-static char  current_template[TLEN * 2] = "";
 
 /* 2.0: TEMplate -list shows the templates in ~/.EZScore2/templates */
 static void list_templates(void)
@@ -1611,9 +1626,12 @@ static void list_templates(void)
   } /* list_templates */
 
 /* 2.0: TEMplate with no name prints the template the meet was started from */
+static int find_template(char *name, char *path);
+
 static void show_template(void)
   {
   static char  line[TLEN];
+  char         tpath[TLEN * 2];
   FILE        *f;
 
   if (!current_template[0])
@@ -1621,17 +1639,24 @@ static void show_template(void)
     (void)printf("No template in use.  TEMplate <file> starts a new meet from one.\n");
     return;
     }
-  (void)printf("Template: %s\n", current_template);
-  if (meetdb_is_db_name(current_template))
+  (void)strcpy(tpath, current_template);
+  if (!ISchar(strchr(tpath, '/')) && !find_template(current_template, tpath))
     {
-    if (!meetdb_describe(current_template))
-      (void)eprintf("Template '%s' could not be read.\n", current_template);
+    (void)printf("Template: %s  (the template file was not found; this meet keeps its own copy of the setup)\n",
+                 current_template);
     return;
     }
-  f = fopen(current_template, "r");
+  (void)printf("Template: %s\n", tpath);
+  if (meetdb_is_db_name(tpath))
+    {
+    if (!meetdb_describe(tpath))
+      (void)eprintf("Template '%s' could not be read.\n", tpath);
+    return;
+    }
+  f = fopen(tpath, "r");
   if (!ISfile(f))
     {
-    (void)eprintf("Template '%s' could not be read.\n", current_template);
+    (void)eprintf("Template '%s' could not be read.\n", tpath);
     return;
     }
   while (ISchar(fget_data(f, line)))   /* the setup lines, not the competitors */
@@ -1672,6 +1697,31 @@ static void new_meet_state(void)
 /* 2.0: TEMplate <file> starts a new meet from a template file.  The      */
 /* template is any meet file (.ez2 or .ez), normally saved without         */
 /* competitors; it is read into an empty meet and is never changed.       */
+/* 2.0: a bare template name is looked for in ~/.EZScore2/templates      */
+/* (.ez2, then .ez, then exactly as typed); returns 1 and the path if found */
+static int find_template(char *name, char *path)
+  {
+  char  *home = getenv("HOME");
+  char  *ext[3] = { ".ez2", ".ez", "" };
+  FILE  *f;
+  int    e;
+
+  if (ISchar(strchr(name, '/')))
+    return (0);
+  for (e = 0; e < 3; e++)
+    {
+    (void)sprintf(path, "%s/.EZScore2/templates/%s%s", (ISchar(home)) ? home : ".", name, ext[e]);
+    f = fopen(path, "r");
+    if (ISfile(f))
+      {
+      (void)fclose(f);
+      return (1);
+      }
+    }
+  path[0] = '\0';
+  return (0);
+  } /* find_template */
+
 static int template_meet_file(char *name)
   {
   static char  qbuf[(TLEN * 2) + 4];
@@ -1679,21 +1729,7 @@ static int template_meet_file(char *name)
   FILE        *f;
 
   path[0] = '\0';
-  if (!ISchar(strchr(name, '/')))
-    { /* 2.0: templates live in ~/.EZScore2/templates (.ez2 first, then .ez) */
-    char  *home = getenv("HOME");
-    char  *ext[3] = { ".ez2", ".ez", "" };
-    int    e;
-    for (e = 0; e < 3 && !path[0]; e++)
-      {
-      (void)sprintf(path, "%s/.EZScore2/templates/%s%s", (ISchar(home)) ? home : ".", name, ext[e]);
-      f = fopen(path, "r");
-      if (ISfile(f))
-        (void)fclose(f);
-      else
-        path[0] = '\0';
-      }
-    }
+  (void)find_template(name, path);
   if (!path[0])
     (void)strcpy(path, resolve_meet_path(name, 0));
   f = fopen(path, "r");
@@ -1736,12 +1772,27 @@ static int read_meet_file(char *name)
   FILE        *f;
   int          rc;
 
+  int          locked = (current_template[0] != '\0');
+
   (void)strcpy(path, resolve_meet_path(name, 0));
   (void)sprintf(qbuf, "\"%s\"", path);
+  setup_locked = locked;                /* a template in use keeps its setup */
+  setup_skipped = 0;
   rc = process_file(qbuf);
+  setup_locked = 0;
   if (!rc)
     return (rc);
-  current_template[0] = '\0';          /* a meet read from a file is not from a template */
+  if (locked)
+    {
+    if (setup_skipped)
+      (void)printf("Template in use: %d setup line%s in the file (events, divisions, teams, title...) ignored; competitors and scores were loaded.  TEMplate -none lets a file's setup load.\n",
+                   setup_skipped, (setup_skipped == 1) ? "" : "s");
+    needs_to_update = 1;                /* merged into the open meet; saved with it */
+    return (rc);
+    }
+  current_template[0] = '\0';
+  if (meetdb_is_db_name(path) && meetdb_template[0])
+    (void)strcpy(current_template, meetdb_template);   /* the meet remembers its template */
   if (meetdb_is_db_name(path))
     (void)strcpy(dbp, path);
   else
@@ -1975,6 +2026,12 @@ static int meet_file_cmd(char *line)
       {
       if (!strcmp(mtoken, "-list"))
         list_templates();
+      else if (!strcmp(mtoken, "-none"))
+        {
+        current_template[0] = '\0';
+        needs_to_update = 1;
+        (void)printf("Template link removed; reading a file now loads its setup as well.\n");
+        }
       else
         (void)template_meet_file(mtoken);
       }

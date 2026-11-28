@@ -26,6 +26,8 @@
 
 #define SCHEMA_VERSION "1"
 
+char meetdb_template[ILEN] = "";     /* template recorded in the meet last loaded */
+
 static const char *schema_sql =
   "CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);"
   "CREATE TABLE events(num INTEGER PRIMARY KEY, name TEXT NOT NULL);"
@@ -97,6 +99,7 @@ int meetdb_save(char *filename)
   (void)sprintf(nbuf, "%d", team_scores_count); meta_put(db, "team_scores_count", nbuf);
   (void)sprintf(nbuf, "%d", seed_value);        meta_put(db, "seed", nbuf);
   meta_put(db, "competitor_format", cformat_text());
+  meta_put(db, "template", template_base_name());
   (void)sprintf(nbuf, "%g", highscore);         meta_put(db, "highscore", nbuf);
 
   sqlite3_prepare_v2(db, "INSERT INTO events VALUES(?,?)", -1, &st, NULL);
@@ -252,10 +255,12 @@ int meetdb_load(char *filename)
     }
   sqlite3_finalize(st);
 
+  meetdb_template[0] = '\0';
   sqlite3_prepare_v2(db, "SELECT key, value FROM meta", -1, &st, NULL);
   {
   char meet[ILEN] = "", host[ILEN] = "", meth[32] = "0", tsc[32] = "3", seed[32] = "0", hs[32] = "10";
-  cformat_restore("");
+  if (!setup_locked)
+    cformat_restore("");
   while (sqlite3_step(st) == SQLITE_ROW)
     {
     const char *k = (const char *) sqlite3_column_text(st, 0);
@@ -266,6 +271,7 @@ int meetdb_load(char *filename)
     else if (!strcmp(k, "method")) (void)snprintf(meth, sizeof meth, "%s", v);
     else if (!strcmp(k, "team_scores_count")) (void)snprintf(tsc, sizeof tsc, "%s", v);
     else if (!strcmp(k, "seed")) (void)snprintf(seed, sizeof seed, "%s", v);
+    else if (!strcmp(k, "template")) (void)snprintf(meetdb_template, sizeof meetdb_template, "%s", v);
     else if (!strcmp(k, "highscore")) (void)snprintf(hs, sizeof hs, "%s", v);
     else if (!strcmp(k, "competitor_format")) (void)snprintf(cfmt, sizeof cfmt, "%s", v);
     }
