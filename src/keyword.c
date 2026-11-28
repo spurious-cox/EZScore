@@ -323,8 +323,10 @@ int process_keyword(char *line)
 
     else if (++r_val && (!strncmp(lower, "method", MAX(strlen(lower), 4))))
       {
+      int  method_given = 0;
       if (gettoken(line, token, &j, 0))
         {
+        method_given = 1;
         k = atoi(token);
         method = (k == AMETHOD) ? AMETHOD : 
           (k == EMETHOD) ? EMETHOD :
@@ -350,6 +352,8 @@ int process_keyword(char *line)
           team_scores_count, team_scores_count + 1);
         break;
         }
+      if (!method_given)
+        (void)printf("      Enter 'help method' for the available methods and details.\n");
       return (r_val);
       } /* method */
     else if (++r_val && (!strncmp(lower, "coach", MAX(strlen(lower), 4))))

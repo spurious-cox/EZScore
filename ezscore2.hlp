@@ -37,8 +37,18 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 'MEET'
  MEET ["title"]     set the meet title line for reports.
 'METHod'
- METHod [0|1|2 [count]]   team scoring: 0 all around, 1 event,
- 2 modified; count = how many scores contribute.
+ METHod [0|1|2 [count]]   how a team's score is built from its members.
+ METHod alone shows the current method.  count is how many scores
+ contribute (default 3).  The available methods:
+   0  all around   the team adds its top <count> all-around totals.
+   1  event        for each event the team takes its top <count>
+                   scores; the event totals are added.
+   2  modified     only the top <count>+1 all-around scorers are
+                   kept; then as method 1, using the top <count>
+                   scores per event from those competitors.
+ Examples:  METHod 0 3   top 3 all-around totals
+            METHod 1 4   top 4 scores in every event
+ The method and count are saved with the meet.
 'PASSword'
  PASSword [text]    define the program password.
 'UNALIAS'
