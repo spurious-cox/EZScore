@@ -2044,6 +2044,11 @@ static int meet_file_cmd(char *line)
       else
         (void)template_meet_file(mtoken);
       }
+    else if (current_template[0])
+      { /* no name: the template in use if there is one, else those available */
+      show_template();
+      (void)printf("TEMplate -list shows the templates available.\n");
+      }
     else
       list_templates();
     return (1);
