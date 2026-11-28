@@ -70,9 +70,12 @@ Try, inside the program:
   to the macOS print spooler formatted for 8.5 x 11 portrait pages --
   e.g. `open printer` / `coach 1` / `close printer`, or
   `final printer`, `roster printer`.  Pages print when the job closes.
-- `SAVe [file]` and `REAd <file>` (also `>` and `<`) keep meet files in
-  `~/.EZScore2` unless a path is given, and assume the `.ez` extension
-  unless another extension is typed.  `save` alone asks for a name.
+- A meet is a SQLite database (`.ez2`). `SAVe [file]` and `REAd <file>`
+  (also `>` and `<`) keep meets in `~/.EZScore2` unless a path is given;
+  `REAd` tries `.ez2`, then the old text `.ez`. Reading a text meet saves
+  it at once as a `.ez2` of the same name. After a read, `save` alone (and
+  the quit prompt) saves into that database; with none, `save` asks for
+  a name. A name ending `.ez` writes the old text format.
 - Starting a second EZScore2 in the same directory warns that the data
   file is in use (a lock on `.ezscore2.lock`, released automatically
   when the first one ends, however it ends).

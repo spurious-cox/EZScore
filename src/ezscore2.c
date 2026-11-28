@@ -95,6 +95,7 @@
 
 #include "ezscore2.h"
 #include "countries.h"
+#include "meetdb.h"
 #include "editcmd.h"
 #include "sendhelp.h"
 #include "keyword.h"
@@ -1546,11 +1547,57 @@ static int list_meet_files(void)
   return (shown);
   } /* list_meet_files */
 
+/* 2.0: after REAd the meet's database is the working file.  A .ez2 is    */
+/* already one; a text meet (.ez) is saved at once as a .ez2 of the same   */
+/* name in ~/.EZScore2.  update_file then names the database, so SAVe,    */
+/* '>', purge and the quit prompt all save into it.                        */
 static int read_meet_file(char *name)
   {
   static char  qbuf[(TLEN * 2) + 4];
-  (void)sprintf(qbuf, "\"%s\"", resolve_meet_path(name, 0));
-  return (process_file(qbuf));
+  char         path[TLEN * 2], dbp[TLEN * 2], *slash, *dot, *home;
+  FILE        *f;
+  int          rc;
+
+  (void)strcpy(path, resolve_meet_path(name, 0));
+  (void)sprintf(qbuf, "\"%s\"", path);
+  rc = process_file(qbuf);
+  if (!rc)
+    return (rc);
+  if (meetdb_is_db_name(path))
+    (void)strcpy(dbp, path);
+  else
+    {
+    home = getenv("HOME");
+    slash = strrchr(path, (int) '/');
+    (void)sprintf(dbp, "%s/.EZScore2", (ISchar(home)) ? home : ".");
+    (void)mkdir(dbp, 0755);
+    (void)sprintf(dbp + strlen(dbp), "/%s", (slash) ? slash + 1 : path);
+    dot = strrchr(dbp, (int) '.');
+    if (ISchar(dot) && (dot > strrchr(dbp, (int) '/')))
+      *dot = '\0';
+    (void)strcat(dbp, ".ez2");
+    f = fopen(dbp, "r");
+    if (ISfile(f))
+      {
+      (void)fclose(f);
+      (void)printf("'%s' already exists.  Replace it with this meet?\n", dbp);
+      if (!continue_y_n())
+        {
+        (void)printf("Not saved; the meet was read but the database is unchanged.\n");
+        return (rc);
+        }
+      }
+    }
+  free(update_file);                    /* naming it first skips the overwrite prompt */
+  update_file = (char *) malloc(strlen(dbp) + 1);
+  (void)strcpy(update_file, dbp);
+  if (!meetdb_is_db_name(path))
+    {
+    if (update_output(dbp))
+      (void)printf("meet saved to database '%s'.\n", dbp);
+    }
+  needs_to_update = 0;
+  return (rc);
   } /* read_meet_file */
 
 /* 2.4-r27: ABout c|t|d <#> displays everything known about one      */
@@ -1735,7 +1782,13 @@ static int meet_file_cmd(char *line)
   (void)lowercase(mtoken);
   if (!strncmp(mtoken, "save", MAX(strlen(mtoken), 3)))
     {
-    if (!gettoken(line, mtoken, &j, 0))
+    if (!gettoken(line, mtoken, &j, 0) && meetdb_is_db_name(update_file))
+      { /* 2.0: no name given: save into the meet's database */
+      if (update_output(update_file))
+        (void)printf("file '%s' update successful.\n", update_file);
+      return (1);
+      }
+    if (!mtoken[0])
       { /* no name given: ask for one */
       (void)printf("Save to file: ");
       (void)fflush(stdout);

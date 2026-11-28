@@ -124,14 +124,19 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  sends print output to the system printer (awards, labels, final,
  coach) formatted for 8.5 x 11 portrait pages.
 'REAd'
- REAd <file>        load a meet file.  Without a path the file is
- found in ~/.EZScore2; without an extension .ez is assumed.
+ REAd <file>        load a meet.  Without a path the file is found in
+ ~/.EZScore2; without an extension .ez2 (a SQLite meet) is tried, then
+ .ez (an old text meet).  A text meet is saved at once as a .ez2 of the
+ same name, and that database becomes the file SAVe, '>' and the quit
+ prompt save into.
 'ROSter'
  ROSter [filename]  print a team by team roster.
 'SAVe'
- SAVe [file]        save meet data.  With no name you are asked for
- one.  Without a path the file is written to ~/.EZScore2; without an
- extension .ez is appended; another extension is kept as typed.
+ SAVe [file]        save meet data.  With no name the meet's database
+ (the .ez2 last read or saved) is saved; if there is none you are asked
+ for a name.  Without a path the file is written to ~/.EZScore2; without
+ an extension .ez2 is appended.  A name ending .ez writes the old text
+ format.
 'SETup'
  SETup [type margin lines page cols cond std]   printer page setup.
 'SKIp'
