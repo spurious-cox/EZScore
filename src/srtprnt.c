@@ -588,8 +588,139 @@ int insert_team_member(comp_ptr comp)
 /*****************************************************************************
 /*            O P E N _ P R I N T E R 
 /*****************************************************************************/
+/*****************************************************************************
+/*            S Y S T E M   P R I N T   Q U E U E S
+/*
+/*  2.0: PRINTERNAME accepts the name of a print queue the system knows
+/*  (lpstat -e), spelled loosely: 'ET-3850' finds EPSON_ET_3850_Series.
+/*  Output for a queue goes to it with lpr -P.  With several matches the
+/*  system default is used if it is among them, otherwise the first.
+/*****************************************************************************/
+static void squash(const char *in, char *out)
+  {
+  for (; *in; in++)
+    if (isalnum((unsigned char) *in))
+      *out++ = tolower((unsigned char) *in);
+  *out = '\0';
+  } /* squash */
+
+static int safe_queue_name(const char *q)
+  {
+  for (; *q; q++)
+    if (!isalnum((unsigned char) *q) && *q != '_' && *q != '-' && *q != '.')
+      return (0);
+  return (1);
+  } /* safe_queue_name */
+
+/* fills queues[] (up to max) from lpstat -e; returns the count */
+static int cups_queues(char queues[][96], int max)
+  {
+  FILE  *f = popen("lpstat -e 2>/dev/null", "r");
+  char   line[256];
+  int    n = 0;
+  if (!f)
+    return (0);
+  while (n < max && fgets(line, sizeof line, f))
+    {
+    line[strcspn(line, "\r\n")] = '\0';
+    if (line[0] && strlen(line) < 96 && safe_queue_name(line))
+      (void)strcpy(queues[n++], line);
+    }
+  (void)pclose(f);
+  return (n);
+  } /* cups_queues */
+
+static void cups_default(char *def)
+  {
+  FILE  *f = popen("lpstat -d 2>/dev/null", "r");
+  char   line[256], *c;
+  def[0] = '\0';
+  if (f)
+    {
+    if (fgets(line, sizeof line, f) && (c = strrchr(line, ':')))
+      {
+      c++;
+      while (*c == ' ')
+        c++;
+      c[strcspn(c, "\r\n")] = '\0';
+      if (strlen(c) < 96 && safe_queue_name(c))
+        (void)strcpy(def, c);
+      }
+    (void)pclose(f);
+    }
+  } /* cups_default */
+
+/* name -> the system queue it means; returns 1 and the queue, else 0 */
+int cups_resolve(char *name, char *queue, int say)
+  {
+  static char  q[32][96];
+  char         def[96], want[96], have[96];
+  int          n = cups_queues(q, 32), j, hits[32], nh = 0, pick;
+
+  if (!n || !name[0])
+    return (0);
+  squash(name, want);
+  if (!want[0])
+    return (0);
+  for (j = 0; j < n; j++)
+    if (!strcmp(name, q[j]))
+      {
+      (void)strcpy(queue, q[j]);
+      return (1);
+      }
+  for (j = 0; j < n; j++)
+    {
+    squash(q[j], have);
+    if (!strcmp(want, have))
+      hits[nh++] = j;
+    }
+  if (!nh)
+    for (j = 0; j < n; j++)
+      {
+      squash(q[j], have);
+      if (strstr(have, want))
+        hits[nh++] = j;
+      }
+  if (!nh)
+    return (0);
+  pick = hits[0];
+  if (nh > 1)
+    {
+    cups_default(def);
+    for (j = 0; j < nh; j++)
+      if (!strcmp(q[hits[j]], def))
+        pick = hits[j];
+    if (say)
+      {
+      (void)printf("'%s' matches %d print queues:", name, nh);
+      for (j = 0; j < nh; j++)
+        (void)printf(" %s", q[hits[j]]);
+      (void)printf("\n  using %s.  PRINTERNAME <queue> picks another.\n", q[pick]);
+      }
+    }
+  (void)strcpy(queue, q[pick]);
+  return (1);
+  } /* cups_resolve */
+
+void cups_list(void)
+  {
+  static char  q[32][96];
+  char         def[96];
+  int          n = cups_queues(q, 32), j;
+  cups_default(def);
+  if (!n)
+    {
+    (void)printf("No system print queues found.\n");
+    return;
+    }
+  (void)printf("Print queues on this Mac (PRINTERNAME <queue> selects one):\n");
+  for (j = 0; j < n; j++)
+    (void)printf("  %s%s\n", q[j], strcmp(q[j], def) ? "" : "   (system default)");
+  } /* cups_list */
+
 int open_printer(char *new_printer, int font, int size, int ncols, int nrows)
   {
+  char  queue_name[96];
 #ifdef DEBUG
   if (debug) 
     (void) printf("after:  new_printer= '%s'\n", new_printer);
@@ -633,6 +764,20 @@ int open_printer(char *new_printer, int font, int size, int ncols, int nrows)
                            " -o lpi=9 -o page-left=24 -o page-right=24"
                            " -o page-top=30 -o page-bottom=30",
                            "w")) != NULL)
+        {
+        printer_is_pipe = 1;
+        (void)printf("%s opened. (pages print when it is closed)\n", p_fname);
+        }
+      else
+        printer = (FILE *) NULL;
+      }
+    else if (cups_resolve(p_fname, queue_name, 0) && !strcmp(queue_name, p_fname))
+      { /* 2.0: a named system print queue */
+      char  cmd[512];
+      (void)sprintf(cmd, "lpr -P %s -o media=Letter -o portrait -o cpi=17"
+                    " -o lpi=9 -o page-left=24 -o page-right=24"
+                    " -o page-top=30 -o page-bottom=30", queue_name);
+      if ((printer = popen(cmd, "w")) != NULL)
         {
         printer_is_pipe = 1;
         (void)printf("%s opened. (pages print when it is closed)\n", p_fname);

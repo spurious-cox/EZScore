@@ -42,3 +42,5 @@ EZScore (Gymnastics scoring for Personal Computers) Version 2.3.x
   int   wprintf              (char *fmt, ...);
 #endif         
 int write_template_text (char *filename);
+int  cups_resolve (char *name, char *queue, int say);
+void cups_list (void);

@@ -93,6 +93,9 @@ Try, inside the program:
   to the macOS print spooler formatted for 8.5 x 11 portrait pages --
   e.g. `open printer` / `coach 1` / `close printer`, or
   `final printer`, `roster printer`.  Pages print when the job closes.
+  `printername <queue>` selects a system print queue by name, spelled loosely
+  (`printername ET-3850`); `printername -list` shows the queues. Then
+  `print on`, the report command, and `print off` prints it.
 - A meet is a SQLite database (`.ez2`); a `.ez2` may also be plain text in
   the old command format, which is how templates are saved. `SAVe [file]` and `REAd <file>`
   (also `>` and `<`) keep meets in `~/.EZScore2` unless a path is given;

@@ -525,12 +525,24 @@ int process_keyword(char *line)
       } 
     else if (++r_val && (!strncmp(lower, "printername", MAX(strlen(lower), 11))))
       {
+      char  queue[96];
       if (gettoken(line, token, &j, 0))
         {
-        if (strlen(token) <= TLEN)
-          (void)strcpy(printer_name, token);
-        else
+        if (!strcmp(token, "-list") || !strcmp(token, "?"))
+          {
+          cups_list();
+          return (r_val);
+          }
+        if (strlen(token) > TLEN)
           (void)eprintf("Requested filename is too long. (limit = %d) characters.\n", TLEN);
+        else if (strcmp(token, "printer") && strcmp(token, "lpr") && cups_resolve(token, queue, 1))
+          { /* 2.0: a system print queue, spelled loosely */
+          (void)strcpy(printer_name, queue);
+          (void)printf("NOTE: printername = %s (system print queue)\n", printer_name);
+          return (r_val);
+          }
+        else
+          (void)strcpy(printer_name, token);
         }
       if (!strcmp(printer_name, ""))
         strcpy(printer_name, DEFAULT_PRINTER_NAME);

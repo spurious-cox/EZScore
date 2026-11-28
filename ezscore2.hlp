@@ -131,9 +131,14 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 'PRInt'
  PRInt [on|off [filename]]   turn print echoing on or off.
 'PRINTERNAME'
- PRINTERNAME [name]   set the printer or print file name.  'printer'
- sends print output to the system printer (awards, labels, final,
- coach) formatted for 8.5 x 11 portrait pages.
+ PRINTERNAME [name|-list]   set where print output goes.  A name the
+ Mac knows as a print queue (PRINTERNAME -list shows them) sends output
+ to that printer, spelled loosely: 'ET-3850' finds EPSON_ET_3850_Series
+ (with several matches the system default is used if it is one of them).
+ 'printer' sends to the default system printer.  Any other name is a
+ file.  Output is formatted for 8.5 x 11 portrait pages and prints when
+ the job is closed.  To print a report: PRINTERNAME <printer>, PRInt on,
+ then COACh, AWARD, LABEL, FINAL or ROSter as usual, then PRInt off.
 'REAd'
  REAd <file>        load a meet.  Without a path the file is found in
  ~/.EZScore2; without an extension .ez2 (a SQLite meet) is tried, then
