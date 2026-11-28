@@ -119,6 +119,10 @@ Try, inside the program:
   template is in use, `REAd` and `<` load a file normally: its setup
   overrules the template's where they differ, and `TEMplate -save` then
   updates the template from the current setup.
+- Several commands can be typed on one line, separated by `;` (for example
+  `t 1 ; t 2 ; method`). A `;` inside quotes is part of the text. Each
+  command runs as if typed alone, so an error in one doesn't stop the rest,
+  and `quit` ends the line.
 - Starting a second EZScore2 in the same directory warns that the data
   file is in use (a lock on `.ezscore2.lock`, released automatically
   when the first one ends, however it ends).

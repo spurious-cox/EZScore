@@ -2282,6 +2282,81 @@ static int dispatch(char *line)
   } /* dispatch */
 
 /*****************************************************************************
+/*            R U N _ T Y P E D _ L I N E
+/*
+/*  2.0: a typed line may hold several commands separated by ';'.  The
+/*  line is split at each ';' that is outside quotes (a quote opens only at
+/*  the start of a word, as in gettoken), and every piece runs exactly as if
+/*  it had been typed on its own line.  Returns 1 when the program should end.
+/*****************************************************************************/
+static int run_one_command(char *cmd)
+  {
+  char  *expanded;
+  int    k;
+
+  lineptr = linestart = buffer;
+  paged_count = 0;
+  if (!cmd[0])
+    return (0);
+  expanded = alias_expand(cmd);
+  if (expanded != cmd)
+    (void)strcpy(cmd, expanded);
+  if (meet_file_cmd(cmd))           /* SAVe and REAd come first */
+    return (0);
+  k = process_keyword(cmd);
+  if (k > 100)
+    { /* the quit keyword */
+    if (quit_sequence())
+      return (1);
+    }
+  else if (!k)
+    (void)dispatch(cmd);
+  return (0);
+  } /* run_one_command */
+
+static int run_typed_line(char *line)
+  {
+  static char  all[TLEN];
+  char        *seg, *c;
+  char         q = '\0';
+  int          at_word = 1;
+
+  (void)strncpy(all, line, TLEN - 1);
+  all[TLEN - 1] = '\0';
+  seg = all;
+  for (c = all; ; c++)
+    {
+    if (q)
+      {
+      if (*c == q)
+        q = '\0';
+      }
+    else if (at_word && (*c == '"' || *c == '\''))
+      q = *c;
+    else if (*c == ';' || *c == '\0')
+      {
+      int  last = (*c == '\0');
+      *c = '\0';
+      while (*seg == ' ' || *seg == '\t')
+        seg++;
+      if (*seg)
+        {
+        (void)strcpy(line, seg);    /* the engine's own routines read the global line buffer */
+        if (run_one_command(line))
+          return (1);
+        }
+      if (last)
+        break;
+      seg = c + 1;
+      at_word = 1;
+      continue;
+      }
+    at_word = (*c == ' ' || *c == '\t');
+    }
+  return (0);
+  } /* run_typed_line */
+
+/*****************************************************************************
 /*            M A I N
 /*****************************************************************************/
 int main(int argc, char *argv[])
@@ -2345,23 +2420,8 @@ int main(int argc, char *argv[])
         break;
         }
       }
-    lineptr = linestart = buffer;
-    paged_count = 0;
-    if (!buffer[0])
-      continue;
-    expanded = alias_expand(buffer);
-    if (expanded != buffer)
-      (void)strcpy(buffer, expanded);
-    if (meet_file_cmd(buffer))      /* SAVe and REAd come first */
-      continue;
-    k = process_keyword(buffer);
-    if (k > 100)
-      { /* the quit keyword */
-      if (quit_sequence())
-        break;
-      }
-    else if (!k)
-      (void)dispatch(buffer);
+    if (run_typed_line(buffer))
+      break;
     }
   return (0);
   } /* main */

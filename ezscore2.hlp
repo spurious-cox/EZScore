@@ -195,6 +195,8 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  CURRent            display the current program states.
 'HELP'
  HELP [topic|-all]  display help topics.
+ Several commands can be typed on one line separated by ';' (a ';'
+ inside quotes is part of the text); each runs as if typed on its own.
 'MAXimum'
  MAXimum            display name and report length information.
 'PURGE'
