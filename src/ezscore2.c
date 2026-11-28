@@ -1708,7 +1708,7 @@ static void show_template(void)
 
   if (!current_template[0])
     {
-    (void)printf("No template in use.  TEMplate <file> starts a new meet from one.\n");
+    (void)printf("No template in use.  TEMplate -list shows the templates available; TEMplate <name> starts a new meet from one.\n");
     return;
     }
   (void)strcpy(tpath, current_template);
