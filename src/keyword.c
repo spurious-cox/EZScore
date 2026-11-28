@@ -553,11 +553,15 @@ int process_keyword(char *line)
         else if (strcmp(token, "printer") && strcmp(token, "lpr") && cups_resolve(token, queue, 1))
           { /* 2.0: a system print queue, spelled loosely */
           (void)strcpy(printer_name, queue);
-          (void)printf("NOTE: printername = %s (system print queue)\n", printer_name);
+          save_printer_name();
+          (void)printf("NOTE: printername = %s (system print queue; remembered)\n", printer_name);
           return (r_val);
           }
         else
+          {
           (void)strcpy(printer_name, token);
+          save_printer_name();
+          }
         }
       if (!strcmp(printer_name, ""))
         strcpy(printer_name, DEFAULT_PRINTER_NAME);

@@ -1404,6 +1404,7 @@ static int initialize(int argc, char *argv[])
   meet_title[0] = '\0';
 
   (void)strcpy(printer_name, DEFAULT_PRINTER_NAME);
+  load_printer_name();                  /* 2.0: the printer chosen last time */
   p_fname[0]  = '\0';
   password[0] = '\0';
   buffer[0]   = '\0';

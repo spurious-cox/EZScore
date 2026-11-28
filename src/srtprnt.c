@@ -703,6 +703,45 @@ int cups_resolve(char *name, char *queue, int say)
   return (1);
   } /* cups_resolve */
 
+/* 2.0: the printer name is remembered between sessions in ~/.EZScore2/.printername */
+static char *printer_pref_path(void)
+  {
+  static char  path[TLEN];
+  char        *home = getenv("HOME");
+  (void)sprintf(path, "%s/.EZScore2/.printername", (ISchar(home)) ? home : ".");
+  return (path);
+  } /* printer_pref_path */
+
+void save_printer_name(void)
+  {
+  char   dir[TLEN], *home = getenv("HOME");
+  FILE  *f;
+  (void)sprintf(dir, "%s/.EZScore2", (ISchar(home)) ? home : ".");
+  (void)mkdir(dir, 0755);
+  f = fopen(printer_pref_path(), "w");
+  if (f)
+    {
+    (void)fprintf(f, "%s\n", printer_name);
+    (void)fclose(f);
+    }
+  } /* save_printer_name */
+
+void load_printer_name(void)
+  {
+  FILE  *f = fopen(printer_pref_path(), "r");
+  char   line[TLEN];
+  if (f)
+    {
+    if (fgets(line, sizeof line, f))
+      {
+      line[strcspn(line, "\r\n")] = '\0';
+      if (line[0] && strlen(line) < TLEN)
+        (void)strcpy(printer_name, line);
+      }
+    (void)fclose(f);
+    }
+  } /* load_printer_name */
+
 void cups_list(void)
   {
   static char  q[32][96];
