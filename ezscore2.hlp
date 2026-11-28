@@ -150,7 +150,7 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  BREak [on|off]   on: ties advance places (1,2,2,4).  off: (1,2,2,3).
 'CREDits'
  CREDits            display the program credits:
- EZScore2 (Event scoring for Personal Computers) Version 2.0
+ EZScore2 (Competition event scoring on macOS, iOS) Version 2.0
  Tim McCoy, Mission Viejo, CA
  Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
 'CURRent'
