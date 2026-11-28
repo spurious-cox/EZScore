@@ -143,8 +143,9 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 'SKIp'
  SKIp [n]           labels to skip on the first label page.
 'TEMplate'
- TEMplate [file]    with no name, print the template in use; with a
- name, start a new meet from that template.  The template is
+ TEMplate [file|-list]   with no name, print the template in use; with
+ a name, start a new meet from that template; -list shows the templates
+ in ~/.EZScore2/templates (a bare name is looked up there first).  The template is
  any meet file (.ez2 or .ez), normally one saved without competitors.
  It is read into an empty meet (events, divisions, teams, competitor
  format, aliases, title and high score come with it) and is never

@@ -1584,6 +1584,32 @@ static int list_meet_files(void)
 
 static char  current_template[TLEN * 2] = "";
 
+/* 2.0: TEMplate -list shows the templates in ~/.EZScore2/templates */
+static void list_templates(void)
+  {
+  char            dir[TLEN], *home = getenv("HOME");
+  DIR            *d;
+  struct dirent  *e;
+  int             n = 0;
+
+  (void)sprintf(dir, "%s/.EZScore2/templates", (ISchar(home)) ? home : ".");
+  d = opendir(dir);
+  if (d)
+    {
+    while ((e = readdir(d)) != NULL)
+      if (e->d_name[0] != '.')
+        {
+        char *dot = strrchr(e->d_name, (int) '.');
+        (void)printf("  %.*s%s\n", (int) (dot ? dot - e->d_name : (long) strlen(e->d_name)), e->d_name,
+                     (dot && !strcmp(dot, ".ez")) ? "  (text)" : "");
+        n++;
+        }
+    (void)closedir(d);
+    }
+  if (!n)
+    (void)printf("No templates in %s.\n", dir);
+  } /* list_templates */
+
 /* 2.0: TEMplate with no name prints the template the meet was started from */
 static void show_template(void)
   {
@@ -1652,11 +1678,28 @@ static int template_meet_file(char *name)
   char         path[TLEN * 2];
   FILE        *f;
 
-  (void)strcpy(path, resolve_meet_path(name, 0));
+  path[0] = '\0';
+  if (!ISchar(strchr(name, '/')))
+    { /* 2.0: templates live in ~/.EZScore2/templates (.ez2 first, then .ez) */
+    char  *home = getenv("HOME");
+    char  *ext[3] = { ".ez2", ".ez", "" };
+    int    e;
+    for (e = 0; e < 3 && !path[0]; e++)
+      {
+      (void)sprintf(path, "%s/.EZScore2/templates/%s%s", (ISchar(home)) ? home : ".", name, ext[e]);
+      f = fopen(path, "r");
+      if (ISfile(f))
+        (void)fclose(f);
+      else
+        path[0] = '\0';
+      }
+    }
+  if (!path[0])
+    (void)strcpy(path, resolve_meet_path(name, 0));
   f = fopen(path, "r");
   if (!ISfile(f))
     {
-    (void)eprintf("Template '%s' not found.\n", path);
+    (void)eprintf("Template '%s' not found.\n", name);
     return (0);
     }
   (void)fclose(f);
@@ -1676,7 +1719,7 @@ static int template_meet_file(char *name)
   free(update_file);                    /* the template itself is never the working file */
   update_file = (char *) malloc(strlen("ezscore2.dat") + 1);
   (void)strcpy(update_file, "ezscore2.dat");
-  needs_to_update = 1;
+  needs_to_update = 0;                  /* nothing to save until the meet is changed */
   (void)strcpy(current_template, path);
   (void)printf("New meet started from template '%s'.  SAVe <name> to keep it.\n", path);
   return (1);
@@ -1929,7 +1972,12 @@ static int meet_file_cmd(char *line)
   if (!strncmp(mtoken, "template", MAX(strlen(mtoken), 3)))
     {
     if (gettoken(line, mtoken, &j, 0))
-      (void)template_meet_file(mtoken);
+      {
+      if (!strcmp(mtoken, "-list"))
+        list_templates();
+      else
+        (void)template_meet_file(mtoken);
+      }
     else
       show_template();
     return (1);
