@@ -18,6 +18,21 @@
 
 #import <Cocoa/Cocoa.h>
 
+/* the command field's cell: the text, the placeholder and the cursor all start */
+/* to the right of the mark, which sits inside the field's rectangle            */
+@interface PromptCell : NSTextFieldCell
+@end
+@implementation PromptCell
+- (NSRect)clearOfMark:(NSRect)r
+  {
+  r.origin.x += 30;
+  r.size.width -= 30;
+  return r;
+  }
+- (NSRect)drawingRectForBounds:(NSRect)r { return [self clearOfMark:[super drawingRectForBounds:r]]; }
+- (NSRect)titleRectForBounds:(NSRect)r   { return [self clearOfMark:[super titleRectForBounds:r]]; }
+@end
+
 @interface EZController : NSObject <NSApplicationDelegate, NSWindowDelegate,
                                     NSTextFieldDelegate>
 @property (strong) NSWindow      *window;
@@ -303,13 +318,13 @@
   NSView *content = self.window.contentView;
 
   /* command field along the top */
-  /* the prompt: the mark in front of the command field */
-  NSImageView *prompt = [self markViewWithSize:24];
-  prompt.frame = NSMakeRect(8, frame.size.height - 33, 24, 24);
-  prompt.autoresizingMask = NSViewMinYMargin;
-  [content addSubview:prompt];
-
-  self.input = [[NSTextField alloc] initWithFrame:NSMakeRect(38, frame.size.height - 34, frame.size.width - 46, 26)];
+  /* the command field; the mark sits inside its rectangle, at the left */
+  [NSTextField setCellClass:[PromptCell class]];
+  self.input = [[NSTextField alloc] initWithFrame:NSMakeRect(8, frame.size.height - 34, frame.size.width - 16, 26)];
+  [NSTextField setCellClass:[NSTextFieldCell class]];
+  NSImageView *prompt = [self markViewWithSize:20];
+  prompt.frame = NSMakeRect(6, 3, 20, 20);
+  [self.input addSubview:prompt];
   self.input.font = [self mono];
   self.input.delegate = self;
   self.input.target = self;
