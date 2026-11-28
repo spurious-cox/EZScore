@@ -5,5 +5,5 @@ int   cformat_active    (void);
 int   cformat_command   (char *line);
 void  cformat_restore   (char *text);
 int   cformat_translate (char *in, char *out);
-extern int setup_locked, setup_skipped;
+extern int setup_locked, setup_skipped, setup_added;
 int is_setup_line (char *line);

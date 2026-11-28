@@ -110,8 +110,10 @@ Try, inside the program:
   `TEMplate -save <name>` makes a template from the current meet's setup
   (never its competitors or scores; with no name it updates the template in
   use, after confirmation), and `TEMplate -none` removes the link. The saved meet records the template's
-  name, and while a template is in use `REAd` and `<` load only competitors
-  and scores and ignore a file's setup lines.
+  name, and while a template is in use `REAd` and `<` keep the template's
+  setup: a file's title, scoring, high score, format and aliases and any
+  division, team or event the template already defines are skipped, while
+  divisions, teams and events the template lacks are added.
 - Starting a second EZScore2 in the same directory warns that the data
   file is in use (a lock on `.ezscore2.lock`, released automatically
   when the first one ends, however it ends).

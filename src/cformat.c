@@ -289,6 +289,7 @@ int cformat_translate(char *in, char *out)
 /* competitors and scores; these setup lines are skipped and counted      */
 int setup_locked  = 0;
 int setup_skipped = 0;
+int setup_added   = 0;
 
 int is_setup_line(char *line)
   {

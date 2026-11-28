@@ -1304,6 +1304,34 @@ int print_roster(char *print_file)
 /*****************************************************************************
 /*            P R O C E S S _ F I L E 
 /*****************************************************************************/
+/* 2.0: while a template is in use, a file's setup line is applied only if  */
+/* it ADDS a division, team or event the meet does not have; anything that  */
+/* would redefine something the template already defines (or change the     */
+/* title, scoring, high score, format or aliases) is skipped                */
+static int setup_line_adds(char *line)
+  {
+  char  w[ILEN], n[ILEN];
+  int   j = 0, item, sub;
+
+  if (!gettoken(line, w, &j, 0) || !gettoken(line, n, &j, 0))
+    return (0);
+  if (!strcmp(w, "d"))
+    {
+    (void)capture_sub(n, &item, &sub);
+    SETudiv(item, sub);
+    return (!ISdiv(udiv));
+    }
+  if (!strcmp(w, "t"))
+    {
+    (void)capture_sub(n, &item, &sub);
+    SETuteam(item, 0);
+    return (!ISteam(uteam));
+    }
+  if (!strcmp(w, "e"))
+    return (atoi(n) > eventcount);
+  return (0);
+  } /* setup_line_adds */
+
 int process_file(char *fname)
   {
   static              int j;
@@ -1329,10 +1357,14 @@ int process_file(char *fname)
           {
           strcpy(fname, alias_expand(fname));
           /* printf("'%s'\n",fname); */
-          if (setup_locked && is_setup_line(fname))
+          if (setup_locked && is_setup_line(fname) && !setup_line_adds(fname))
             setup_skipped++;            /* 2.0: a template's setup is not overwritten */
           else
+            {
+            if (setup_locked && is_setup_line(fname))
+              setup_added++;            /* a division, team or event the template lacks */
             loop_on_infile = editcmd(fname);
+            }
           }
         }
       (void) fclose(data);

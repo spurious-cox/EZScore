@@ -168,8 +168,10 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  competitor format, aliases, title and high score come with it and the
  template is never changed.  The first SAVe asks for a new name; the
  saved meet records the template's name.  While a template is in use,
- REAd and < load only competitors and scores from a file and ignore its
- setup lines.  Unsaved changes are discarded after you confirm.
+ REAd and < keep the template's setup: the file's title, scoring, high
+ score, format and aliases, and any division, team or event the template
+ already defines, are skipped; divisions, teams and events the template
+ lacks are added so the competitors can load.  Unsaved changes are discarded after you confirm.
 'WRITe'
  WRITe <filename>   save all meet data to the named file.
 '= program ='
