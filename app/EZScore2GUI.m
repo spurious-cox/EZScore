@@ -39,6 +39,17 @@
           stringByAppendingPathComponent:@".history"];
 }
 
+/* the program's mark (Tim's image, used as supplied) as a view of the given size */
+- (NSImageView *)markViewWithSize:(CGFloat)size
+  {
+  NSString *path = [[NSBundle mainBundle] pathForResource:@"EZScore2Mark" ofType:@"jpg"];
+  NSImage *img = [[NSImage alloc] initWithContentsOfFile:path];
+  NSImageView *v = [[NSImageView alloc] initWithFrame:NSMakeRect(0, 0, size, size)];
+  v.image = img;
+  v.imageScaling = NSImageScaleProportionallyUpOrDown;
+  return v;
+  }
+
 - (NSFont *)mono
   {
   return [NSFont monospacedSystemFontOfSize:13.0 weight:NSFontWeightRegular];
@@ -285,17 +296,16 @@
                                               backing:NSBackingStoreBuffered
                                                 defer:NO];
   self.window.title = @"EZScore2";
-  self.window.titleVisibility = NSWindowTitleHidden;   /* the title bar shows the target and the copyright instead */
+  /* the app name is the window title, at the beginning of the title bar */
   self.window.delegate = self;
   [self.window center];
 
   NSView *content = self.window.contentView;
 
   /* command field along the top */
-  /* the prompt: a target in front of the command field */
-  NSTextField *prompt = [NSTextField labelWithString:@"\U0001F3AF"];
-  prompt.font = [NSFont systemFontOfSize:18];
-  prompt.frame = NSMakeRect(8, frame.size.height - 34, 28, 26);
+  /* the prompt: the mark in front of the command field */
+  NSImageView *prompt = [self markViewWithSize:24];
+  prompt.frame = NSMakeRect(8, frame.size.height - 33, 24, 24);
   prompt.autoresizingMask = NSViewMinYMargin;
   [content addSubview:prompt];
 
@@ -331,18 +341,14 @@
   [self launchEngine];
   }
 
-/* the target in the centre of the title bar, the copyright at its far right */
+/* the mark in the centre of the title bar, the copyright at its far right */
 - (void)addTitleBarMarks
   {
   NSView *tb = [self.window standardWindowButton:NSWindowCloseButton].superview;
   if (!tb)
     return;
-  NSTextField *mark = [NSTextField labelWithString:@"\U0001F3AF"];
-  mark.font = [NSFont systemFontOfSize:20];
-  [mark sizeToFit];
-  mark.frame = NSMakeRect((tb.bounds.size.width - mark.frame.size.width) / 2,
-                          (tb.bounds.size.height - mark.frame.size.height) / 2,
-                          mark.frame.size.width, mark.frame.size.height);
+  NSImageView *mark = [self markViewWithSize:22];
+  mark.frame = NSMakeRect((tb.bounds.size.width - 22) / 2, (tb.bounds.size.height - 22) / 2, 22, 22);
   mark.autoresizingMask = NSViewMinXMargin | NSViewMaxXMargin | NSViewMinYMargin | NSViewMaxYMargin;
   [tb addSubview:mark];
 
