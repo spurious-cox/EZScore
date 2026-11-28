@@ -1577,7 +1577,12 @@ static int list_meet_files(void)
   (void)tprintf("Meet files in %s:\n", dbuf);
   for (j = 0; j < n; j++)
     {
-    if (names[j]->d_name[0] != '.')
+    { /* 2.0: only meet files: .ez2 (database) and .ez (old text) */
+    size_t  nl = strlen(names[j]->d_name);
+    int     is_meet = (names[j]->d_name[0] != '.') &&
+                      ((nl > 4 && !strcmp(names[j]->d_name + nl - 4, ".ez2")) ||
+                       (nl > 3 && !strcmp(names[j]->d_name + nl - 3, ".ez")));
+    if (is_meet)
       {
       (void)sprintf(fbuf, "%s/%s", dbuf, names[j]->d_name);
       when[0] = '\0';
@@ -1590,11 +1595,14 @@ static int list_meet_files(void)
         shown++;
         }
       }
+    }
     free(names[j]);
     }
   free(names);
   if (!shown)
     (void)tprintf("  (no files yet - SAVe creates them)\n");
+  else
+    (void)tprintf("REAd <name> (or < <name>) loads one; .ez2 is tried first, then .ez.  TEMplate lists templates.\n");
   return (shown);
   } /* list_meet_files */
 

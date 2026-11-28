@@ -122,7 +122,8 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 'LABELSTYLE'
  LABELSTYLE [columns [width [indent]]]   set label layout.
 'LISt'
- LISt               list the meet files stored in ~/.EZScore2.
+ LISt               list the meet files (.ez2 databases and old .ez text
+ files) stored in ~/.EZScore2 that REAd and < can load.
 'OPEn'
  OPEn [filename]    open a print file; output is echoed to it.
  OPEn printer       start a print job; output is captured and the
