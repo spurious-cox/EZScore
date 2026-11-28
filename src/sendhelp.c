@@ -305,6 +305,7 @@ int print_help_topics(void)
       j++;
       }
     (void)tprintf("\n");
+    (void)tprintf("  Enter 'help <topic>' for details on a topic, or 'help -all' for every topic.\n");
     free(kwd);
     }
   else

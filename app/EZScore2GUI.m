@@ -383,6 +383,14 @@
   [self submitCommand:line];
   }
 
+/* put recalled text in the command field with the cursor at its end and */
+/* nothing selected                                                       */
+- (void)setField:(NSTextView *)tv text:(NSString *)text
+  {
+  tv.string = text;
+  [tv setSelectedRange:NSMakeRange(text.length, 0)];
+  }
+
 /* up/down arrow history in the command field */
 - (BOOL)control:(NSControl *)control
        textView:(NSTextView *)tv
@@ -393,7 +401,7 @@
     if (self.historyPos > 0)
       {
       self.historyPos--;
-      self.input.stringValue = self.history[(NSUInteger) self.historyPos];
+      [self setField:tv text:self.history[(NSUInteger) self.historyPos]];
       }
     return YES;
     }
@@ -402,12 +410,12 @@
     if (self.historyPos < (NSInteger) self.history.count - 1)
       {
       self.historyPos++;
-      self.input.stringValue = self.history[(NSUInteger) self.historyPos];
+      [self setField:tv text:self.history[(NSUInteger) self.historyPos]];
       }
     else
       {
       self.historyPos = (NSInteger) self.history.count;
-      self.input.stringValue = @"";
+      [self setField:tv text:@""];
       }
     return YES;
     }
