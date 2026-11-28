@@ -61,7 +61,7 @@ int meetdb_is_db_name(char *name)
 /*****************************************************************************
 /*            M E E T D B _ S A V E
 /*****************************************************************************/
-int meetdb_save(char *filename)
+static int save_db(char *filename, int setup_only)
   {
   sqlite3       *db = NULL;
   sqlite3_stmt  *st;
@@ -99,7 +99,7 @@ int meetdb_save(char *filename)
   (void)sprintf(nbuf, "%d", team_scores_count); meta_put(db, "team_scores_count", nbuf);
   (void)sprintf(nbuf, "%d", seed_value);        meta_put(db, "seed", nbuf);
   meta_put(db, "competitor_format", cformat_text());
-  meta_put(db, "template", template_base_name());
+  meta_put(db, "template", setup_only ? "" : template_base_name());
   (void)sprintf(nbuf, "%g", highscore);         meta_put(db, "highscore", nbuf);
 
   sqlite3_prepare_v2(db, "INSERT INTO events VALUES(?,?)", -1, &st, NULL);
@@ -145,6 +145,7 @@ int meetdb_save(char *filename)
     sqlite3_finalize(st);
     }
 
+  if (!setup_only)
   {
   sqlite3_stmt *sc;
   sqlite3_prepare_v2(db, "INSERT INTO competitors VALUES(?,?,?,?,?,?,?)", -1, &st, NULL);
@@ -185,9 +186,13 @@ int meetdb_save(char *filename)
     (void)remove(tmp);
     return (0);
     }
-  needs_to_update = 0;
+  if (!setup_only)
+    needs_to_update = 0;
   return (1);
-  } /* meetdb_save */
+  } /* save_db */
+
+int meetdb_save(char *filename)          { return (save_db(filename, 0)); }
+int meetdb_save_template(char *filename) { return (save_db(filename, 1)); }
 
 /*****************************************************************************
 /*            M E E T D B _ L O A D

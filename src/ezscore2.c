@@ -1640,6 +1640,63 @@ static void list_templates(void)
     (void)printf("TEMplate <name> starts a new meet from one; TEMplate -show prints the template in use.\n");
   } /* list_templates */
 
+/* 2.0: TEMplate -save [name] writes the setup of the current meet (events,   */
+/* divisions, teams, title, scoring, high score, competitor format, aliases)  */
+/* as a template, without competitors or scores.  With no name the template   */
+/* in use is updated.  An existing template is replaced after you confirm.    */
+static int find_template(char *name, char *path);
+
+static int save_template_file(char *name)
+  {
+  char   path[TLEN * 2], dir[TLEN], *home = getenv("HOME");
+  FILE  *f;
+
+  (void)sprintf(dir, "%s/.EZScore2/templates", (ISchar(home)) ? home : ".");
+  if (ISchar(name))
+    {
+    if (ISchar(strchr(name, '/')))
+      (void)strcpy(path, name);
+    else
+      (void)sprintf(path, "%s/%s", dir, name);
+    }
+  else if (current_template[0])
+    {
+    if (ISchar(strchr(current_template, '/')))
+      (void)strcpy(path, current_template);
+    else if (!find_template(current_template, path))
+      (void)sprintf(path, "%s/%s", dir, current_template);
+    }
+  else
+    return (eprintf("Template name required (no template is in use to update).\n"));
+  if (!meetdb_is_db_name(path))
+    {
+    char *dot = strrchr(path, (int) '.');
+    char *sl  = strrchr(path, (int) '/');
+    if (dot && sl && dot > sl)
+      *dot = '\0';                      /* a template is always a .ez2 database */
+    (void)strcat(path, ".ez2");
+    }
+  if (!ISchar(first_div) && !eventcount)
+    return (eprintf("The meet has no events or divisions to save as a template.\n"));
+  (void)mkdir(dir, 0755);
+  f = fopen(path, "r");
+  if (ISfile(f))
+    {
+    (void)fclose(f);
+    (void)printf("Template '%s' exists.  Replace it with this meet's setup?\n", path);
+    if (!continue_y_n())
+      {
+      (void)printf("Template not saved.\n");
+      return (0);
+      }
+    }
+  if (!meetdb_save_template(path))
+    return (0);
+  (void)printf("Template saved: %s  (%d events, %d divisions, %d teams; no competitors)\n",
+               path, eventcount, divcount, teamcount);
+  return (1);
+  } /* save_template_file */
+
 /* 2.0: TEMplate with no name prints the template the meet was started from */
 static int find_template(char *name, char *path);
 
@@ -2043,6 +2100,13 @@ static int meet_file_cmd(char *line)
         list_templates();
       else if (!strcmp(mtoken, "-show"))
         show_template();
+      else if (!strcmp(mtoken, "-save"))
+        {
+        if (gettoken(line, mtoken, &j, 0))
+          (void)save_template_file(mtoken);
+        else
+          (void)save_template_file((char *) NULL);
+        }
       else if (!strcmp(mtoken, "-none"))
         {
         current_template[0] = '\0';

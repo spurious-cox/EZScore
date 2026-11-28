@@ -106,8 +106,10 @@ Try, inside the program:
   format, aliases, title and high score come with it, the template is never
   changed, and the first `save` asks for a new name. `TEMplate` alone prints
   the template in use or, if none, lists the templates available;
-  `TEMplate -list` always lists them (marking the one in use) and
-  `TEMplate -none` removes the link. The saved meet records the template's
+  `TEMplate -list` always lists them (marking the one in use) 
+  `TEMplate -save <name>` makes a template from the current meet's setup
+  (never its competitors or scores; with no name it updates the template in
+  use, after confirmation), and `TEMplate -none` removes the link. The saved meet records the template's
   name, and while a template is in use `REAd` and `<` load only competitors
   and scores and ignore a file's setup lines.
 - Starting a second EZScore2 in the same directory warns that the data

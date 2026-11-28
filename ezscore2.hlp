@@ -154,11 +154,15 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 'SKIp'
  SKIp [n]           labels to skip on the first label page.
 'TEMplate'
- TEMplate [file|-list|-show|-none]   with no name: print the template in
+ TEMplate [file|-list|-show|-none|-save [name]]   with no name: print the template in
  use, or, if none is in use, list the templates available.  With a name,
  start a new meet from that template.  -list always lists the templates
  (the one in use is marked); -show prints the template in use; -none
- removes the template link.  A bare name is looked up in
+ removes the template link; -save <name> writes the current meet's
+ setup (events, divisions, teams, title, scoring, high score, competitor
+ format, aliases, never competitors or scores) as a template, and -save
+ with no name updates the template in use; an existing template is
+ replaced only after you confirm.  A bare name is looked up in
  ~/.EZScore2/templates first.  A template is any meet file (.ez2 or .ez),
  normally saved without competitors.  Its events, divisions, teams,
  competitor format, aliases, title and high score come with it and the

@@ -5,3 +5,4 @@ int meetdb_load       (char *filename);
 int meetdb_describe (char *filename);
 extern char meetdb_template[];
 char *template_base_name (void);
+int meetdb_save_template (char *filename);
