@@ -7,6 +7,29 @@ EZScore2 — gymnastics scoring for personal computers. Copyright (c) 1993
 Tim McCoy. Originally written for Amiga, MS-DOS, Macintosh, HP-UX and
 SunOS; this directory is the June 2026 restoration for modern macOS.
 
+## What it can score
+
+EZScore2 scores any competition where each entrant gets a number score in
+a fixed set of events and the highest total wins. Per-event ranks, team
+totals and tie handling are built in.
+
+Good fits: judged sports (gymnastics, diving, cheer and dance), target and
+shooting sports, bowling and golf-style rounds (entered so that higher is
+better), judged tasting and showing contests (BBQ, chili, baking, wine,
+fairs, livestock, dog and horse shows), talent shows, pageants, marching
+band, debate and speech meets, science fairs, and quiz or trivia nights.
+
+How it maps:
+
+- **Divisions** are classes: age group, level or discipline.
+- **Teams** are clubs, countries or schools.
+- **Events** are rounds, judges or judging categories (up to 10 per meet).
+- **Custom** is a free ID for each competitor, such as a licence or bib number.
+
+Limits: every competitor in a meet shares the same events; higher scores
+win; there are no brackets, head-to-head matches, advance-to-finals rounds,
+handicaps, time entry or event weighting.
+
 ## What was restored
 
 The original `ezscore2.c` (the main module: `main()`, the command loop,
