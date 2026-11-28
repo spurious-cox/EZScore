@@ -38,6 +38,8 @@
 @property (strong) NSWindow      *window;
 @property (strong) NSTextView    *output;
 @property (strong) NSTextField   *input;
+@property (strong) NSScrollView  *scrollView;
+@property (assign) CGFloat        fontSize;
 @property (strong) NSTask        *task;
 @property (strong) NSPipe        *inPipe;
 @property (strong) NSMutableArray<NSString *> *history;
@@ -67,7 +69,12 @@
 
 - (NSFont *)mono
   {
-  return [NSFont monospacedSystemFontOfSize:13.0 weight:NSFontWeightRegular];
+  if (self.fontSize < 9)
+    {
+    CGFloat saved = [[NSUserDefaults standardUserDefaults] floatForKey:@"fontSize"];
+    self.fontSize = (saved >= 9 && saved <= 36) ? saved : 13.0;
+    }
+  return [NSFont monospacedSystemFontOfSize:self.fontSize weight:NSFontWeightRegular];
   }
 
 /*****************************************************************************
@@ -126,6 +133,21 @@
   [editMenu addItemWithTitle:@"Paste" action:@selector(paste:) keyEquivalent:@"v"];
   [editMenu addItemWithTitle:@"Select All" action:@selector(selectAll:) keyEquivalent:@"a"];
   editItem.submenu = editMenu;
+
+  /* view menu: text size */
+  NSMenuItem *viewItem = [mainMenu addItemWithTitle:@"View" action:nil keyEquivalent:@""];
+  NSMenu *viewMenu = [[NSMenu alloc] initWithTitle:@"View"];
+  mi = [viewMenu addItemWithTitle:@"Bigger Text" action:@selector(textBigger:) keyEquivalent:@"+"];
+  mi.target = self;
+  mi = [viewMenu addItemWithTitle:@"Bigger Text" action:@selector(textBigger:) keyEquivalent:@"="];   /* \u2318= without Shift */
+  mi.target = self;
+  mi.hidden = YES;
+  mi.allowsKeyEquivalentWhenHidden = YES;
+  mi = [viewMenu addItemWithTitle:@"Smaller Text" action:@selector(textSmaller:) keyEquivalent:@"-"];
+  mi.target = self;
+  mi = [viewMenu addItemWithTitle:@"Actual Size" action:@selector(textActual:) keyEquivalent:@"0"];
+  mi.target = self;
+  viewItem.submenu = viewMenu;
 
   /* window menu */
   NSMenuItem *winItem = [mainMenu addItemWithTitle:@"Window" action:nil keyEquivalent:@""];
@@ -245,6 +267,31 @@
     }];
   }
 
+/* text size: \u2318+ and \u2318- (and \u2318= and \u23180 for the default); the size is remembered */
+- (void)setTextSize:(CGFloat)size
+  {
+  self.fontSize = MAX(9.0, MIN(36.0, size));
+  [[NSUserDefaults standardUserDefaults] setFloat:(float) self.fontSize forKey:@"fontSize"];
+  NSFont *f = [self mono];
+  self.input.font = f;
+  self.output.font = f;
+  [self.output.textStorage addAttribute:NSFontAttributeName value:f
+                                  range:NSMakeRange(0, self.output.textStorage.length)];
+  /* the command field grows with the text; the output fills the rest */
+  NSView *content = self.window.contentView;
+  CGFloat h = ceil(self.fontSize * 1.25) + 13;
+  self.input.frame = NSMakeRect(8, content.bounds.size.height - h - 8, content.bounds.size.width - 16, h);
+  self.scrollView.frame = NSMakeRect(0, 0, content.bounds.size.width, content.bounds.size.height - h - 16);
+  for (NSView *v in self.input.subviews)                /* keep the mark centred in the field */
+    if ([v isKindOfClass:[NSImageView class]])
+      v.frame = NSMakeRect(6, (h - 20) / 2, 20, 20);
+  [self.output scrollRangeToVisible:NSMakeRange(self.output.string.length, 0)];
+  }
+
+- (void)textBigger:(id)sender  { [self setTextSize:self.fontSize + 1]; }
+- (void)textSmaller:(id)sender { [self setTextSize:self.fontSize - 1]; }
+- (void)textActual:(id)sender  { [self setTextSize:13.0]; }
+
 /* File > Save as Template: asks for a name, then TEMplate -save <name>      */
 /* (the setup only: no competitors or scores; the engine confirms before    */
 /* it replaces an existing template)                                         */
@@ -280,6 +327,7 @@
 
 - (void)applicationWillFinishLaunching:(NSNotification *)note
   {
+  [NSWindow setAllowsAutomaticWindowTabbing:NO];    /* one window; no tab items in the View menu */
   [self buildMenus];
   }
 
@@ -346,9 +394,12 @@
   self.output.autoresizingMask = NSViewWidthSizable;
   self.output.textContainer.widthTracksTextView = YES;
   scroll.documentView = self.output;
+  self.scrollView = scroll;
   [content addSubview:scroll];
 
   [self.window makeKeyAndOrderFront:nil];
+  if ([self mono] && self.fontSize != 13.0)
+    [self setTextSize:self.fontSize];             /* the size used last time */
   [self addTitleBarMarks];
   [self.window makeFirstResponder:self.input];
   [NSApp activateIgnoringOtherApps:YES];
