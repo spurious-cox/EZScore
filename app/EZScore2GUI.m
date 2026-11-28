@@ -9,7 +9,7 @@
 /*   below it.  The original C engine runs unmodified as a subprocess
 /*   (Contents/Resources/ezscore2) working in ~/.EZScore2 (2.4-r19;
 /*   formerly ~/Documents/EZScore2).
-/*   Up and down arrows in the command field recall command history.
+/*   Up and down arrows in the command field recall the last 25 commands.
 /*   2.4-r13: standard menu bar.  File Open/Save drive the engine's
 /*   '<' and '>' commands; the Help menu is built from ezscore2.hlp and
 /*   choosing a topic prints that command's instructions in the window.
@@ -357,7 +357,11 @@
   NSString *line = self.input.stringValue;
   self.input.stringValue = @"";
   if (line.length)
+    { /* the last 25 commands are remembered */
     [self.history addObject:line];
+    if (self.history.count > 25)
+      [self.history removeObjectAtIndex:0];
+    }
   self.historyPos = (NSInteger) self.history.count;
   [self submitCommand:line];
   }
