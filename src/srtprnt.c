@@ -1807,11 +1807,29 @@ int sort_team(int team, int subteam, int event, int all, int stat)
         }
       else
         { /* all */
-        (void)sprintf(outmsg, "%-8s %s%s%-6s\0",
+        { /* 2.0: say which divisions the places below refer to */
+        div_ptr  ld;
+        int      first_ld = 1;
+        (void)tprintf("Places are within each competitor's division (div):");
+        for (ld = first_div; ISdiv(ld); ld = ld->td_next)
+          {
+          int  q, present = 0;
+          for (q = 0; q < sort_ptr_len; q++)
+            if (sort_ptr[q]->div_info == ld)
+              present = 1;
+          if (present)
+            {
+            (void)tprintf("%s %d.%d %s", first_ld ? "" : ",", ld->td_number, ld->td_subnumber, ld->td_name);
+            first_ld = 0;
+            }
+          }
+        (void)tprintf("\n");
+        }
+        (void)sprintf(outmsg, "%-8s %s%s%-6s%-5s\0",
                       "custom#", 
                       "competitor",
                       sp2(full_name_len-strlen("competitor") + 2),
-                      "#");
+                      "#", "div");
         for (j = 0; j <= eventcount; j++)
           {
           (void)sprintf(token, "%-*s%c\0", colw(j, 1), e_names[j], (j == eventcount) ? '\0' : ' ');
@@ -1821,11 +1839,12 @@ int sort_team(int team, int subteam, int event, int all, int stat)
           return(0);
         for (j = 0; j < sort_ptr_len; j++)
           {
-          (void)sprintf(outmsg, "%-8s %s%s%-6d\0",
+          (void)sprintf(outmsg, "%-8s %s%s%-6d%d.%-3d\0",
                         sort_ptr[j]->customno,
                         SNAME(j),
                         sp2(full_name_len - strlen(SNAME(j)) + 2), 
-                        sort_ptr[j]->comp_number);
+                        sort_ptr[j]->comp_number,
+                        sort_ptr[j]->div_info->td_number, sort_ptr[j]->div_info->td_subnumber);
           for (k = 0; k <= eventcount; k++)
             {
             (void)sprintf(token,"%*.3lf %-*s%c",
