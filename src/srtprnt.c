@@ -1518,12 +1518,33 @@ static int roster_out(FILE *f, char *line)
   return (tprintf("%s", line));
   } /* roster_out */
 
-/* 2.0: ROSter [-COLumns n] [file].  One column lists team after team.     */
+/* columns needed for 'rows' lines per column (mirrors the dealing below) */
+static int roster_ncols(int *ishead, int nall, int rows, int together)
+  {
+  int j, k, blk, used = 0, n = 1;
+  for (j = 0; j < nall; j++)
+    {
+    int need = (ishead[j]) ? 2 : 1;
+    if (used + need > rows)
+      { n++; used = ishead[j] ? 0 : 1; }
+    else if (together && ishead[j] && used > 0)
+      {
+      for (blk = 1, k = j + 1; k < nall && !ishead[k]; k++)
+        blk++;
+      if (blk <= rows && used + blk > rows)
+        { n++; used = 0; }
+      }
+    used++;
+    }
+  return (n);
+  } /* roster_ncols */
+
+/* 2.0: ROSter [-COLumns n] [-TOGether] [file].  One column lists team after team. */
 /* With more columns the lines fill each column from the top and then      */
 /* continue in the next; a team that carries over repeats its heading      */
 /* with (cont.).  On a page (a file or the printer) the columns are as     */
 /* many as fit unless n is given; on the screen the default is one column. */
-int print_roster(char *print_file, int columns)
+int print_roster(char *print_file, int columns, int together)
   {
   int      j, k, r, cw, cols, rows, page_mode, ncol = 0, total = 0;
   int      pg, pages, c;
@@ -1596,6 +1617,16 @@ int print_roster(char *print_file, int columns)
     rows = (nall + 2 * (cols - 1) + cols - 1) / cols;   /* balanced, with room for repeated headings */
     if (rows < 3)
       rows = 3;
+    if (together)
+      { /* room for the longest team, then the fewest rows that fit the columns */
+      int maxblk = 0, blk = 0, cap = page_mode ? ROSTER_PAGE_ROWS : nall + 2;
+      for (j = 0; j < nall; j++)
+        { blk = (ishead[j]) ? 1 : blk + 1; if (blk > maxblk) maxblk = blk; }
+      if (rows < maxblk)
+        rows = maxblk;
+      while (rows < cap && roster_ncols(ishead, nall, rows, together) > cols)
+        rows++;
+      }
     if (page_mode && rows > ROSTER_PAGE_ROWS)
       rows = ROSTER_PAGE_ROWS;
     /* deal the lines into columns of at most 'rows' lines */
@@ -1606,7 +1637,16 @@ int print_roster(char *print_file, int columns)
       {
       int need = (ishead[j]) ? 2 : 1;
       char *cur_head = NULL;
-      if (col[ncol - 1].n + need > rows)
+      int   newcol = (col[ncol - 1].n + need > rows);
+      if (!newcol && together && ishead[j] && col[ncol - 1].n > 0)
+        { /* keep a team that fits in one column whole */
+        int blk = 1, kk;
+        for (kk = j + 1; kk < nall && !ishead[kk]; kk++)
+          blk++;
+        if (blk <= rows && col[ncol - 1].n + blk > rows)
+          newcol = 1;
+        }
+      if (newcol)
         { /* start a new column; a carried-over team repeats its heading */
         col = (rcol_t *) realloc(col, (ncol + 1) * sizeof(rcol_t));
         col[ncol].cell = (char **) calloc(rows + 1, sizeof(char *));

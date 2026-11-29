@@ -874,8 +874,8 @@ int process_keyword(char *line)
 
     else if (++r_val && (!strncmp(lower, "roster", MAX(strlen(lower), 3))))
       {
-      { /* ROSter [-COLumns n] [file] */
-      int    rcols = 0;
+      { /* ROSter [-COLumns n] [-TOGether] [file] */
+      int    rcols = 0, rtog = 0;
       char  *rfile = (char *) NULL;
       static char rname[ILEN];
       while (gettoken(line, token, &j, 0))
@@ -892,13 +892,15 @@ int process_keyword(char *line)
             return (r_val);
             }
           }
+        else if (!strncmp(utoken, "-together", MAX(strlen(utoken), 4)))
+          rtog = 1;
         else
           {
           (void)strcpy(rname, token);
           rfile = rname;
           }
         }
-      (void)print_roster(rfile, rcols);
+      (void)print_roster(rfile, rcols, rtog);
       return (r_val);
       }
       } /* roster */
