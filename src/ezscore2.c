@@ -890,7 +890,7 @@ int set_score(comp_ptr comp, char *line)
     {
     if ((!isdigit((unsigned char) stoken[0])) && (stoken[0] != '.'))
       {
-      (void)eprintf("Invalid score '%s' for competitor %d.\n",
+      (void)eprintf("Invalid score '%s' for competitor %03d.\n",
                     stoken, comp->comp_number);
       break;
       }

@@ -1845,7 +1845,7 @@ int sort_team(int team, int subteam, int event, int all, int stat)
           if (team_div_aa && j > 0 && sort_ptr[j]->div_info != sort_ptr[j - 1]->div_info)
             if (!tprintf("\n"))
               return(0);
-          (void)sprintf(outmsg, "%-8s %s%s%-6d%d.%-3d\0",
+          (void)sprintf(outmsg, "%-8s %s%s%03d   %d.%-3d\0",
                         sort_ptr[j]->customno,
                         SNAME(j),
                         sp2(full_name_len - strlen(SNAME(j)) + 2), 
