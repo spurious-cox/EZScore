@@ -230,7 +230,8 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  OPEn printer       start a print job; output is captured and the
  pages (8.5 x 11 portrait) print when the job is closed.
 'PRInt'
- PRInt [on|off [filename]]   turn print echoing on or off.
+ PRInt [on|off [filename]]   turn print echoing on or off.  With no
+ argument PRInt switches it: off becomes on, on becomes off.
 'PRINTERNAME'
  PRINTERNAME [name|-list]   set where print output goes.  A name the
  Mac knows as a print queue (PRINTERNAME -list shows them) sends output

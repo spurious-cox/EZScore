@@ -780,13 +780,15 @@ int process_keyword(char *line)
 
     else if (++r_val && (!strncmp(lower, "print", MAX(strlen(lower), 3))))
       {
-      if (gettoken(line, token, &j, 0))
+      { /* PRInt alone toggles; PRInt on|off [file] sets */
+      int havearg = gettoken(line, token, &j, 0);
+      k = (havearg) ? TURNONOFF(token, dprint) : (dprint ? 0 : 1);
+      if (k == 0 || k == 1)
         {
-        k = TURNONOFF(token, dprint);
-        dprint = (k == 0) ? 0 : (k == 1) ? 1 : dprint;
+        dprint = k;
         if (dprint)
           {
-          if (gettoken(line, token, &j, 0))
+          if (havearg && gettoken(line, token, &j, 0))
             {
             if (!open_printer(token, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r))
               return(r_val);
@@ -797,6 +799,7 @@ int process_keyword(char *line)
         else
           (void)open_printer((char *) NULL, 0, 0, 0, 0);
         }
+      }
       (void)printf(" print == %s (filename = '%s')\n", (dprint) ? "on" : "off", p_fname); 
       return (r_val);
       } /* print */
