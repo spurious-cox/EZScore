@@ -353,7 +353,7 @@ int display_divs(char *info)
     xdiv = xdsub = 0;
     (void) capture_sub( token, &xdiv, &xdsub);
     /* (void)printf("division=%d subdivision=%d\n", xdiv, xdsub); */
-    while (gettoken(lineptr + 1, token, &j, 0))
+    while (gettoken(info, token, &j, 0))
       {
       /* printf("%s\n", token); */
       if ((!strncmp(token, "-all", MAX(strlen(token), 4))) || (!strncmp(token, "-statistics", MAX(strlen(token), 4))))
@@ -372,7 +372,7 @@ int display_divs(char *info)
         for ( j = 1; j <= (eventcount + 1); j++)
         (void)sort_division(xdiv, xdsub, j, all, stat);
       else
-        (void)sort_division(xdiv, xdsub, atok, all, stat);
+        (void)sort_division(xdiv, xdsub, (atok) ? atok : eventcount + 1, all, stat);   /* no event: the all around */
     else
       return 0;
     }

@@ -132,9 +132,9 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  DIVision [div#[.sub] [event#|-all] [-statistics]]   with no number, list
  the divisions with their competitor counts and visibility.  With a
  division number, list its competitors in place order with their team,
- score and place (T marks a tie).  The default is event 1; give an event
- number for another event, the number one past the last event for the
- all around, or -all for every event followed by the all around.
+ score and place (T marks a tie).  The default is the all around; give an
+ event number for one event, or -all for every event followed by the all
+ around.
  -statistics adds the division's statistics.
 'MOVe'
  MOVe <comp#> <div#>[.sub]   move a competitor to another division.
