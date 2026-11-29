@@ -373,7 +373,6 @@
   self.window.title = @"EZScore2";
   /* the app name is the window title, at the beginning of the title bar */
   self.window.delegate = self;
-  [self.window center];
 
   NSView *content = self.window.contentView;
 
@@ -409,6 +408,11 @@
   scroll.documentView = self.output;
   self.scrollView = scroll;
   [content addSubview:scroll];
+
+  /* the window's position and size are remembered between launches */
+  if (![self.window setFrameUsingName:@"EZScore2Main"])
+    [self.window center];
+  [self.window setFrameAutosaveName:@"EZScore2Main"];
 
   [self.window makeKeyAndOrderFront:nil];
   if ([self mono] && self.fontSize != 13.0)
