@@ -132,6 +132,10 @@
   [editMenu addItemWithTitle:@"Copy" action:@selector(copy:) keyEquivalent:@"c"];
   [editMenu addItemWithTitle:@"Paste" action:@selector(paste:) keyEquivalent:@"v"];
   [editMenu addItemWithTitle:@"Select All" action:@selector(selectAll:) keyEquivalent:@"a"];
+  [editMenu addItem:[NSMenuItem separatorItem]];
+  mi = [editMenu addItemWithTitle:@"Copy All Output" action:@selector(copyAllOutput:) keyEquivalent:@"c"];
+  mi.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagOption;
+  mi.target = self;
   editItem.submenu = editMenu;
 
   /* view menu: text size */
@@ -267,6 +271,14 @@
     }];
   }
 
+/* Edit > Copy All Output (Option-Command-C): the whole output pane to the clipboard */
+- (void)copyAllOutput:(id)sender
+  {
+  NSPasteboard *pb = [NSPasteboard generalPasteboard];
+  [pb clearContents];
+  [pb setString:self.output.string forType:NSPasteboardTypeString];
+  }
+
 /* text size: \u2318+ and \u2318- (and \u2318= and \u23180 for the default); the size is remembered */
 - (void)setTextSize:(CGFloat)size
   {
@@ -389,6 +401,7 @@
 
   self.output = [[NSTextView alloc] initWithFrame:scroll.bounds];
   self.output.editable = NO;
+  self.output.selectable = YES;                 /* drag to select, then Command-C */
   self.output.richText = NO;
   self.output.font = [self mono];
   self.output.autoresizingMask = NSViewWidthSizable;
