@@ -1906,6 +1906,19 @@ static int read_meet_file(char *name)
 
 /* 2.4-r27: ABout c|t|d <#> displays everything known about one      */
 /* competitor, team, or division                                      */
+/* highest all around score first; equal scores by competitor number */
+static int compare_all_around(const void *j, const void *i)
+  {
+  comp_ptr  a = *(comp_ptr *) j;
+  comp_ptr  b = *(comp_ptr *) i;
+  double    diff = CSCORE(b, eventcount) - CSCORE(a, eventcount);
+
+  if (diff != 0.0)
+    return ((diff > 0.0) ? 1 : -1);
+  return ((a->comp_number > b->comp_number) ? 1 :
+          (a->comp_number < b->comp_number) ? -1 : 0);
+  } /* compare_all_around */
+
 static int about_cmd(char *line, int j)
   {
   int          item, sub;
@@ -1997,13 +2010,27 @@ static int about_cmd(char *line, int j)
                   dv->td_members, (dv->td_mark) ? "" : "IN",
                   dv->td_range[TD_BASE] + 1,
                   dv->td_range[TD_BASE] + dv->td_range[TD_LIMIT]);
-    for (c = dv->first_member; IScomp(c); c = c->next_div)
-      (void)tprintf("   %03d %s %s of %s %s AA %7.3lf  %s\n",
-                    c->comp_number, c->name,
-                    sp1(full_name_len - strlen(c->name)),
-                    c->team_info->td_name,
-                    sp2(team_len - strlen(c->team_info->td_name)),
-                    CSCORE(c, eventcount), CPOS(c, eventcount));
+    { /* 2.0: the division is listed in place order (highest all around first) */
+    comp_ptr  *order = (comp_ptr *) malloc((size_t) ((dv->td_members + 1) * sizeof(comp_ptr)));
+    int        n = 0, q;
+    if (order)
+      {
+      for (c = dv->first_member; IScomp(c); c = c->next_div)
+        order[n++] = c;
+      qsort(order, n, sizeof(comp_ptr), compare_all_around);
+      for (q = 0; q < n; q++)
+        {
+        c = order[q];
+        (void)tprintf("   %03d %s %s of %s %s AA %7.3lf  %s\n",
+                      c->comp_number, c->name,
+                      sp1(full_name_len - strlen(c->name)),
+                      c->team_info->td_name,
+                      sp2(team_len - strlen(c->team_info->td_name)),
+                      CSCORE(c, eventcount), CPOS(c, eventcount));
+        }
+      free(order);
+      }
+    }
     break;
     }
   return (1);
