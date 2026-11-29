@@ -177,7 +177,7 @@ int process_keyword(char *line)
         sheet_feed, (sheet_feed) ? "sheet" : "tractor" , top_margin, extra_lines, page, cols, cnd_print, std_print);
       (void)printf("  'skip'        == %d\n", skip);
       (void)printf("  'update'      == %d\n", update_limit);
-      (void)printf("  'alias'       == %sdefined\n", (alias_head) ? "un" : "");
+      (void)printf("  'alias'       == %sdefined\n", (alias_head) ? "" : "un");
       return(r_val);
       } /* current */
 
