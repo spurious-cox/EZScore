@@ -215,7 +215,18 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  FINAL [-0|-1|-2] [filename]   write the final meet report: -0 one
  combined list, -1 one line per competitor (default), -2 two lines.
 'LABEL'
- LABEL <div#>[.sub] <places> [event#]   print award labels.
+ LABEL <div#>[.sub] <places> [event#]   print award labels for a
+ division: one label for each competitor placing in the top <places>.
+ With no event number labels are printed for every event and the all
+ around; with an event number only that event (the number one past the
+ last event means the all around).  Ties at the last place are all
+ included, and an event whose top score is 0 prints no labels.
+ Each label has five lines: the meet title (MEET), the host (HOST),
+ "<competitor> of <team>", "<event>: <place>  <score>", and the division
+ name.  Labels are laid out across the page as set by LABELSTYLE.  Output
+ goes to the printer set by PRINTERNAME; unless the label printer takes
+ sheets you are asked to align the labels and press enter first.
+ Example:  LABEL 2 3   labels for the top 3 in every event of division 2.
 'LABELSTYLE'
  LABELSTYLE [columns [width [indent]]]   set the layout of the label
  sheets that LABEL and ALABEL print: the number of labels across the
