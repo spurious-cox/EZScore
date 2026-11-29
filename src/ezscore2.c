@@ -1772,6 +1772,36 @@ static void new_meet_state(void)
 /* competitors; it is read into an empty meet and is never changed.       */
 /* 2.0: a bare template name is looked for in ~/.EZScore2/templates      */
 /* (.ez2, then .ez, then exactly as typed); returns 1 and the path if found */
+/* 2.0: TEMplate -delete <name> removes a template file (never a meet) */
+static int delete_template_file(char *name)
+  {
+  char  path[TLEN * 2], cpath[TLEN * 2];
+  int   in_use = 0;
+
+  if (ISchar(strchr(name, '/')) || !find_template(name, path))
+    return (eprintf("No template named '%s' (TEMplate -list shows them).\n", name));
+  if (current_template[0] &&
+      (ISchar(strchr(current_template, '/')) ? !strcmp(current_template, path)
+       : (find_template(current_template, cpath) && !strcmp(cpath, path))))
+    in_use = 1;
+  (void)printf("Delete template '%s'%s?  This cannot be undone.\n", path,
+               in_use ? " (the template this meet uses)" : "");
+  if (!continue_y_n())
+    {
+    (void)printf("Template not deleted.\n");
+    return (0);
+    }
+  if (unlink(path))
+    return (eprintf("Could not delete '%s'.\n", path));
+  if (in_use)
+    {
+    current_template[0] = '\0';
+    needs_to_update = 1;
+    }
+  (void)printf("Template deleted: %s\n", path);
+  return (1);
+  } /* delete_template_file */
+
 static int find_template(char *name, char *path)
   {
   char  *home = getenv("HOME");
@@ -2171,6 +2201,13 @@ static int meet_file_cmd(char *line)
           (void)save_template_file(mtoken);
         else
           (void)save_template_file((char *) NULL);
+        }
+      else if (!strcmp(mtoken, "-delete"))
+        {
+        if (gettoken(line, mtoken, &j, 0))
+          (void)delete_template_file(mtoken);
+        else
+          (void)eprintf("Template name required: TEMplate -delete <name>.\n");
         }
       else if (!strcmp(mtoken, "-none"))
         {
