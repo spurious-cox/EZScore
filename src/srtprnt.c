@@ -1761,14 +1761,16 @@ int sort_team(int team, int subteam, int event, int all, int stat)
       }
     sort_ptr_len = j;    
     SETuevent(event);
+    /* the coach report for one event is listed by division; the all-events */
+    /* table (no event named) is listed by all around, highest first        */
     qsort(sort_ptr, sort_ptr_len, (int) sizeof(comp_ptr),
-          team_by_division ? compare_div_scores : compare_scores);
+          (team_by_division && !all) ? compare_div_scores : compare_scores);
 
     if (!tprintf("\nTeam [%d] %s \t(count = %2d) [%s%s] \t{%-7.3lf}\n", 
                  uteam->td_number, 
                  uteam->td_name, 
                  uteam->td_members, 
-                 team_by_division ? "BY DIVISION, THEN " : "SORTED BY ",
+                 (team_by_division && !all) ? "BY DIVISION, THEN " : "SORTED BY ",
                  e_names[uevent - 1], 
                  uteam->td_score))
       return(0);
