@@ -1963,21 +1963,13 @@ int tprintf(char *fmt, ...)
 /*  command-line format, no competitors) so it can be edited in any text
 /*  editor.  It is saved with the .ez2 extension and read like any meet.
 /*****************************************************************************/
-int write_template_text(char *filename)
+static void write_setup_lines(FILE *f)
   {
-  FILE       *f = fopen(filename, "w");
   int         j;
   alias_ptr   al;
   div_ptr     dv;
   team_ptr    tm;
 
-  if (!f)
-    {
-    (void)eprintf("File failed to open. '%s'\n", filename);
-    return (0);
-    }
-  (void)fprintf(f, "# EZScore2 template: plain text, edit freely.  Read it with TEMplate <name>.\n");
-  (void)fprintf(f, "# e <n> \"event\"   d <n.s> \"division\" <limit> <base>   t <n> \"team\" \"info\"\n");
   for (j = 0; j < eventcount && e_names[j]; j++)
     (void)fprintf(f, "e %d \"%s\"\n", j + 1, e_names[j]);
   for (dv = first_div; ISdiv(dv); dv = dv->td_next)
@@ -1995,9 +1987,65 @@ int write_template_text(char *filename)
     (void)fprintf(f, "fields c %s\n", cformat_text());
   for (al = alias_head; al; al = al->next)
     (void)fprintf(f, "alias %s %s\n", al->name, al->text);
+  } /* write_setup_lines */
+
+int write_template_text(char *filename)
+  {
+  FILE       *f = fopen(filename, "w");
+
+  if (!f)
+    {
+    (void)eprintf("File failed to open. '%s'\n", filename);
+    return (0);
+    }
+  (void)fprintf(f, "# EZScore2 template: plain text, edit freely.  Read it with TEMplate <name>.\n");
+  (void)fprintf(f, "# e <n> \"event\"   d <n.s> \"division\" <limit> <base>   t <n> \"team\" \"info\"\n");
+  write_setup_lines(f);
   (void)fclose(f);
   return (1);
   } /* write_template_text */
+
+/* 2.0: EXPort -text: the meet as plain editable text.  setup = the events, */
+/* divisions, teams and settings; scores = each competitor's scores.  The   */
+/* competitor lines are always classic order, so they read the same under   */
+/* any template; the meet's own format is switched back after them.         */
+int export_meet_text(char *filename, int setup, int scores)
+  {
+  FILE       *f = fopen(filename, "w");
+  comp_ptr    c;
+  int         j;
+
+  if (!f)
+    {
+    (void)eprintf("File failed to open. '%s'\n", filename);
+    return (0);
+    }
+  (void)fprintf(f, "# EZScore2 meet text: plain text, edit freely, give it the .ez2 extension.\n");
+  (void)fprintf(f, "# %s%s%s\n", setup ? "setup, " : "", "competitors",
+                scores ? ", scores" : " (no scores)");
+  if (setup)
+    write_setup_lines(f);
+  if (cformat_text()[0])
+    (void)fprintf(f, "fields c classic\n");
+  (void)fprintf(f, "# custom#   div team \"competitor\"  number%s\n", scores ? " {scores}" : "");
+  for (c = first_comp; IScomp(c); c = c->next_comp)
+    {
+    (void)fprintf(f, "c %-8s %d.%d %3d  \"%s\"  %03d", c->customno,
+                  c->div_info->td_number, c->div_info->td_subnumber,
+                  c->team_info->td_number, c->name, c->comp_number);
+    if (scores)
+      {
+      for (j = 0; j < eventcount; j++)
+        (void)fprintf(f, " %6.3lf", CSCORE(c, j));
+      (void)fprintf(f, " %6.3lf", CSCORE(c, eventcount));
+      }
+    (void)fprintf(f, "\n");
+    }
+  if (cformat_text()[0])
+    (void)fprintf(f, "fields c %s\n", cformat_text());
+  (void)fclose(f);
+  return (1);
+  } /* export_meet_text */
 
 int update_output(char *filename)
   {

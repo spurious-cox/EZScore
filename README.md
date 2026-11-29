@@ -104,6 +104,11 @@ Try, inside the program:
   the quit prompt) saves into that database; with none, `save` asks for
   a name. A name ending `.ez` writes the old text format. `SAVe <name>`
   makes that database the one later saves go to.
+- `EXPort -text [-NOSCores] [-NOSEtup] <file>` writes the meet as plain,
+  editable text (setup, competitors, scores); name it `.ez2` to open it with
+  `REAd`. `-NOSCores` drops the scores and `-NOSEtup` drops the setup; with both
+  you get a competitors-only roster to load with `<` onto a meet started from a
+  template. Plain `EXPort <file>` is still the tab-separated table.
 - `MATches` lists every saved meet in `~/.EZScore2` with the time it was last
   saved (`yymmdd:hhmmss`), its competitor count and title, marking the one you are working in; `REAd <name>` opens one.
 - `TEMplate <file>` starts a new meet from a template: any meet file

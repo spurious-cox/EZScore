@@ -1477,15 +1477,50 @@ int process_keyword(char *line)
 
     else if (++r_val && (!strncmp(lower, "export", MAX(strlen(lower), 3))))
       {
-      if (!gettoken(line, token, &j, 0))
+      { /* 2.0: EXPort -text [-NOSCores] [-NOSEtup] <file> writes plain editable meet text */
+      int   text = 0, noscores = 0, nosetup = 0, bad = 0;
+      char  name[ILEN];
+      name[0] = '\0';
+      while (gettoken(line, token, &j, 0))
+        {
+        (void)strcpy(utoken, token);
+        (void)lowercase(utoken);
+        if (utoken[0] != '-')
+          (void)strcpy(name, token);
+        else if (strlen(utoken) >= 2 && !strncmp(utoken, "-text", strlen(utoken)))
+          text = 1;
+        else if (strlen(utoken) >= 5 && !strncmp(utoken, "-noscores", strlen(utoken)))
+          noscores = 1;
+        else if (strlen(utoken) >= 5 && !strncmp(utoken, "-nosetup", strlen(utoken)))
+          nosetup = 1;
+        else
+          { (void)eprintf("Unknown option '%s'.\n", token); bad = 1; }
+        }
+      if (bad)
+        return (r_val);
+      if ((noscores || nosetup) && !text)
+        {
+        (void)eprintf("-NOSCores and -NOSEtup go with -text.\n");
+        return (r_val);
+        }
+      if (!name[0])
         {
         (void)eprintf("File name required.\n"); 
         if (autohelp)
           (void)send_help("export");
         return(r_val);
         }
-      if (!check_overwrite(token))
+      if (!check_overwrite(name))
         return(r_val);
+      if (text)
+        {
+        if (export_meet_text(name, !nosetup, !noscores))
+          (void)printf("Meet text written to %s%s%s.\n", name, nosetup ? " (no setup)" : "",
+                       noscores ? " (no scores)" : "");
+        return (r_val);
+        }
+      (void)strcpy(token, name);
+      }
       if ((data = fopen(token, "w")) == NULL)
         return(r_val);
       (void)fprintf(data, "%s\n", meet_title); 

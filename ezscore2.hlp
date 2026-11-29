@@ -118,6 +118,14 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  confirm before anything is removed.
 'EXPort'
  EXPort <filename>  write a tab separated export of all data.
+ EXPort -text [-NOSCores] [-NOSEtup] <filename>   write the meet as plain
+ editable text instead: the setup (events, divisions, teams, title, scoring,
+ aliases), then every competitor with scores.  Give the file the .ez2
+ extension to open it with REAd.  -NOSCores leaves the scores out; -NOSEtup
+ leaves the setup out.  Both together make a roster of competitors only, to
+ load with '<' on top of a template meet (TEMplate <name>, then
+ < <roster>).  The competitor lines are always in the classic order, so they
+ read the same under any template.  The meet in use is not changed.
 'FINAL'
  FINAL [-0|-1|-2] [filename]   write the final meet report: -0 one
  combined list, -1 one line per competitor (default), -2 two lines.
