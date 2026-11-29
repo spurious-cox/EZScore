@@ -259,7 +259,7 @@ typedef struct aliasinfo
   int   print_label          (int div, int subdiv, int places, int event);
   int   print_label_column   (int div, int subdiv, int places, int event);
   int   print_labels         (int div, int subdiv, int places);
-  int   print_roster         (char *roster_file);
+  int   print_roster         (char *roster_file, int columns);
   int   process_input        (double stdata);
   int   recalc_aa            (comp_ptr comp);
   int   search_for           (char *str);

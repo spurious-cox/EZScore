@@ -874,11 +874,33 @@ int process_keyword(char *line)
 
     else if (++r_val && (!strncmp(lower, "roster", MAX(strlen(lower), 3))))
       {
-      if (gettoken(line, token, &j, 0))
-        (void)print_roster(token);
-      else
-        (void)print_roster((char *) NULL);
+      { /* ROSter [-COLumns n] [file] */
+      int    rcols = 0;
+      char  *rfile = (char *) NULL;
+      static char rname[ILEN];
+      while (gettoken(line, token, &j, 0))
+        {
+        (void)strcpy(utoken, token);
+        (void)lowercase(utoken);
+        if (!strncmp(utoken, "-columns", MAX(strlen(utoken), 4)))
+          {
+          if (gettoken(line, token, &j, 0) && atoi(token) > 0 && atoi(token) <= 8)
+            rcols = atoi(token);
+          else
+            {
+            (void)eprintf("-COLumns needs a number from 1 to 8.\n");
+            return (r_val);
+            }
+          }
+        else
+          {
+          (void)strcpy(rname, token);
+          rfile = rname;
+          }
+        }
+      (void)print_roster(rfile, rcols);
       return (r_val);
+      }
       } /* roster */
 
     else if (++r_val && (!strncmp(lower, "setup", MAX(strlen(lower), 3))))

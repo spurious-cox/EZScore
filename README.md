@@ -104,6 +104,9 @@ Try, inside the program:
   the quit prompt) saves into that database; with none, `save` asks for
   a name. A name ending `.ez` writes the old text format. `SAVe <name>`
   makes that database the one later saves go to.
+- `ROSter [-COLumns n] [file]` lists a team by team roster on the screen (and the printer
+  while `PRInt` is on), or into a file. `-COLumns n` sets 1 to 8 columns; on paper the
+  default is as many as fit the page, and long rosters continue on more pages.
 - `BACKup [file]` writes a copy of the meet to a `.bak` file (a bare name goes to
   `~/.EZScore2`; no name uses the working file's name). The working file does not
   change; rename the `.bak` to `.ez2` to open it. Replaces `WRITe`.

@@ -1505,40 +1505,167 @@ int print_label(int div, int subdiv, int places, int event)
 /*****************************************************************************
 /*            P R I N T _ R O S T E R 
 /*****************************************************************************/
-int print_roster(char *print_file)
+#define ROSTER_PAGE_COLS   130   /* Letter portrait at 17 cpi, less margins */
+#define ROSTER_PAGE_ROWS   84    /* lines per page at 9 lpi, less margins   */
+
+typedef struct { char **cell; int n; } rcol_t;
+
+/* roster lines go to f, or (f == NULL) to the screen and any open print file */
+static int roster_out(FILE *f, char *line)
   {
-  int  j;
-  
-  /* (void)printf(" print_roster\n"); */
-  if (!print_file)
-    { /* no file name: on the screen, and on the printer too while PRInt is on */
-    paged_count = 0;
-    uteam = first_team;
-    while (ISteam(uteam))
-      {
-      (void)presort_team_numbers(uteam);
-      if (!tprintf("\n%s %s\n", uteam->td_name, (uteam->td_info) ? uteam->td_info : ""))
-        return (1);
-      for (j = 0; j < sort_ptr_len; j++)
-        if (!tprintf(" %03d - %s\n", sort_ptr[j]->comp_number, sort_ptr[j]->name))
-          return (1);
-      uteam = uteam->td_next;
-      }
-    return (1);
-    }
-  if (open_printer(print_file, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r))
+  if (f)
+    return (fputs(line, f) != EOF);
+  return (tprintf("%s", line));
+  } /* roster_out */
+
+/* 2.0: ROSter [-COLumns n] [file].  One column lists team after team.     */
+/* With more columns the lines fill each column from the top and then      */
+/* continue in the next; a team that carries over repeats its heading      */
+/* with (cont.).  On a page (a file or the printer) the columns are as     */
+/* many as fit unless n is given; on the screen the default is one column. */
+int print_roster(char *print_file, int columns)
+  {
+  int      j, k, r, cw, cols, rows, page_mode, ncol = 0, total = 0;
+  int      pg, pages, c;
+  char     line[TLEN], head[TLEN];
+  char   **all = (char **) NULL, **kind = (char **) NULL;
+  int      nall = 0, *ishead = (int *) NULL;
+  char   **tname = (char **) NULL;     /* each line's team name (not owned) */
+  rcol_t  *col = (rcol_t *) NULL;
+  FILE    *out = (FILE *) NULL;
+  team_ptr tm;
+
+  if (print_file)
     {
-    uteam = first_team;
-    while (ISteam(uteam))
-      {
-      (void)presort_team_numbers(uteam);
-      (void)fprintf(printer, "\n%s %s\n", uteam->td_name, (uteam->td_info) ? uteam->td_info : "");
-      for (j = 0; j < sort_ptr_len; j++)
-        (void)fprintf(printer, " %03d - %s\n", sort_ptr[j]->comp_number, sort_ptr[j]->name);
-      uteam = uteam->td_next;
-      }
-    (void)open_printer((char *) NULL, 0, 0, 0, 0);
+    if (!open_printer(print_file, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r))
+      return (1);
+    out = printer;
     }
+  page_mode = (print_file != NULL) || (printer != NULL);
+  /* gather the lines: a heading for each team, then its competitors */
+  cw = 24;
+  for (tm = first_team; ISteam(tm); tm = tm->td_next)
+    {
+    uteam = tm;
+    (void)presort_team_numbers(uteam);
+    (void)sprintf(head, "%s %s", tm->td_name, (tm->td_info) ? tm->td_info : "");
+    if ((int) strlen(head) + 3 > cw)
+      cw = (int) strlen(head) + 3;
+    all = (char **) realloc(all, (nall + 1) * sizeof(char *));
+    ishead = (int *) realloc(ishead, (nall + 1) * sizeof(int));
+    tname = (char **) realloc(tname, (nall + 1) * sizeof(char *));
+    tname[nall] = tm->td_name;
+    ishead[nall] = 1;
+    all[nall] = strdup(head);
+    nall++;
+    for (j = 0; j < sort_ptr_len; j++)
+      {
+      (void)sprintf(line, " %03d - %s", sort_ptr[j]->comp_number, sort_ptr[j]->name);
+      if ((int) strlen(line) + 3 > cw)
+        cw = (int) strlen(line) + 3;
+      all = (char **) realloc(all, (nall + 1) * sizeof(char *));
+      ishead = (int *) realloc(ishead, (nall + 1) * sizeof(int));
+      tname = (char **) realloc(tname, (nall + 1) * sizeof(char *));
+      tname[nall] = tm->td_name;
+      ishead[nall] = 0;
+      all[nall] = strdup(line);
+      nall++;
+      }
+    }
+  (void)kind;
+  if (cw > 44)
+    cw = 44;
+  cols = (columns > 0) ? columns : (page_mode ? ROSTER_PAGE_COLS / cw : 1);
+  if (cols < 1)
+    cols = 1;
+  if (cols == 1)
+    { /* one column: team after team */
+    paged_count = 0;
+    for (j = 0; j < nall; j++)
+      {
+      if (ishead[j])
+        if (!roster_out(out, "\n"))
+          break;
+      (void)sprintf(line, "%s\n", ishead[j] ? all[j] : all[j] + 0);
+      if (!roster_out(out, line))
+        break;
+      }
+    }
+  else
+    {
+    rows = (nall + 2 * (cols - 1) + cols - 1) / cols;   /* balanced, with room for repeated headings */
+    if (rows < 3)
+      rows = 3;
+    if (page_mode && rows > ROSTER_PAGE_ROWS)
+      rows = ROSTER_PAGE_ROWS;
+    /* deal the lines into columns of at most 'rows' lines */
+    col = (rcol_t *) calloc(1, sizeof(rcol_t));
+    ncol = 1;
+    col[0].cell = (char **) calloc(rows + 1, sizeof(char *));
+    for (j = 0; j < nall; j++)
+      {
+      int need = (ishead[j]) ? 2 : 1;
+      char *cur_head = NULL;
+      if (col[ncol - 1].n + need > rows)
+        { /* start a new column; a carried-over team repeats its heading */
+        col = (rcol_t *) realloc(col, (ncol + 1) * sizeof(rcol_t));
+        col[ncol].cell = (char **) calloc(rows + 1, sizeof(char *));
+        col[ncol].n = 0;
+        ncol++;
+        if (!ishead[j])
+          {
+          (void)sprintf(head, "%s (cont.)", tname[j]);
+          cur_head = strdup(head);
+          col[ncol - 1].cell[col[ncol - 1].n++] = cur_head;
+          }
+        }
+      col[ncol - 1].cell[col[ncol - 1].n++] = all[j];
+      }
+    pages = (ncol + cols - 1) / cols;
+    for (pg = 0; pg < pages; pg++)
+      {
+      if (pg > 0)
+        {
+        if (printer)
+          (void)fputs("\f", printer);
+        if (!out)
+          (void)fputs("\n", stdout);
+        }
+      for (r = 0; r < rows; r++)
+        {
+        char  row[TLEN * 2];
+        int   any = 0, len = 0;
+        row[0] = '\0';
+        for (c = pg * cols; c < (pg + 1) * cols && c < ncol; c++)
+          {
+          char *t = (r < col[c].n) ? col[c].cell[r] : "";
+          if (r < col[c].n)
+            any = 1;
+          len += (int) sprintf(row + len, "%-*.*s", cw, cw - 1, t);
+          }
+        if (!any)
+          break;
+        while (len > 0 && row[len - 1] == ' ')
+          row[--len] = '\0';
+        (void)strcat(row, "\n");
+        if (!out)
+          paged_count = 0;
+        if (!roster_out(out, row))
+          { pg = pages; break; }
+        }
+      }
+    for (c = 0; c < ncol; c++)
+      free(col[c].cell);
+    free(col);
+    }
+  (void)total;
+  for (j = 0; j < nall; j++)
+    free(all[j]);
+  free(all);
+  free(ishead);
+  free(tname);
+  if (print_file)
+    (void)open_printer((char *) NULL, 0, 0, 0, 0);
   return (1);
   } /* print_roster */
 

@@ -30,7 +30,7 @@ EZScore (Gymnastics scoring for Personal Computers) Version 2.3.x
   int   print_awards         (int div, int subdiv, int places);
   int   print_label          (int div, int subdiv, int places, int event);
   int   print_labels         (int div, int subdiv, int places);
-  int   print_roster         (char *roster_file);
+  int   print_roster         (char *roster_file, int columns);
   int   process_file         (char *fname);
   int   sort_comp            (void);
   int   sort_division        (int div, int subdiv, int event, int all, int stat);
