@@ -33,6 +33,21 @@
 - (NSRect)titleRectForBounds:(NSRect)r   { return [self clearOfMark:[super titleRectForBounds:r]]; }
 @end
 
+/* the results pane: a plain click (no drag, nothing selected) tells the controller, */
+/* which moves the cursor to the detached command field                              */
+@interface OutputView : NSTextView
+@property (copy) void (^plainClick)(void);
+@end
+
+@implementation OutputView
+- (void)mouseDown:(NSEvent *)event
+  {
+  [super mouseDown:event];                 /* runs until the button is released */
+  if (self.selectedRange.length == 0 && self.plainClick)
+    self.plainClick();
+  }
+@end
+
 @interface EZController : NSObject <NSApplicationDelegate, NSWindowDelegate,
                                     NSTextFieldDelegate>
 @property (strong) NSWindow      *window;
@@ -523,7 +538,17 @@
   scroll.hasVerticalScroller = YES;
   scroll.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
 
-  self.output = [[NSTextView alloc] initWithFrame:scroll.bounds];
+  OutputView *ov = [[OutputView alloc] initWithFrame:scroll.bounds];
+  __weak EZController *weakSelf = self;
+  ov.plainClick = ^{
+    EZController *me = weakSelf;
+    if (me && [me.termMode isEqualToString:@"detach"])
+      { /* detached: a click in the results goes on to the floating command field */
+      [me.entryPanel makeKeyAndOrderFront:nil];
+      [me.entryPanel makeFirstResponder:me.input];
+      }
+  };
+  self.output = ov;
   self.output.editable = NO;
   self.output.selectable = YES;                 /* drag to select, then Command-C */
   self.output.richText = NO;

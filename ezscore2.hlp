@@ -229,7 +229,8 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  TERMinal [TOP|BOTtom|DETach]   (EZScore2 window only) where the command
  field sits.  TOP (the default) puts it above the output, BOTtom below it,
  and DETach makes it a separate floating window that stays in front.  It
- opens as wide as the output window; move it anywhere and change its width.  TERMinal alone says where
+ opens as wide as the output window; move it anywhere and change its width.
+ Clicking in the results (without dragging) moves the cursor to it.  TERMinal alone says where
  it is now.  Closing the floating window, or TOP or BOTtom, puts the field
  back in the main window.  The choice is remembered between launches and
  is also in the View menu.
