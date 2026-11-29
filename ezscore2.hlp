@@ -75,13 +75,11 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  ABout c|t|d <#>    display everything about competitor #, team #,
  or division #[.sub]: identity, members, scores and visibility.
 'COACh'
- COACh [team# [event#|-all]]   coach report for a team or all teams.  With
- an event number the team is listed by division and, within a division,
- by the score for that event; with
- a team number and no event (or -all) every event is shown and the team
- is listed by all around score, highest first.  COACh alone lists every
- team with every event, by division and, within a division, by all around
- score.  COACh -all lists every team by all around score.
+ COACh [team# [event#|-all]]   coach report for a team or all teams, always
+ listed by division.  With an event number, each division is ordered by
+ the score for that event; otherwise every event is shown and each division
+ is ordered by all around score, highest first.  COACh alone lists every
+ team; COACh <team#> and COACh <team#> -all are the same full table.
 'DIVision'
  DIVision [div#[.sub] [event#|-all] [-statistics]]   list division(s).
 'MOVe'

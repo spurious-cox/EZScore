@@ -359,6 +359,7 @@ int process_keyword(char *line)
     else if (++r_val && (!strncmp(lower, "coach", MAX(strlen(lower), 4))))
       {
       team_by_division = 1;             /* 2.0: the coach report is listed by division */
+      team_div_aa = 1;                  /* ... then by all around (or the event named) */
       all = k = 0;
       (void)strcpy(utoken, "\0");
       (void)compute_team_scores(0);     /* 2.0: the team score in the header must not be 0.000 */

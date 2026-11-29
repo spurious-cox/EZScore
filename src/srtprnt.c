@@ -313,6 +313,7 @@ int display_teams(char *info)
         atok = atoi(token);
       }
     team_by_division = 0;               /* the TEAM listing keeps the plain score order */
+    team_div_aa = 0;
     if (xteam)
       if (all)
         for ( j = 1; j <= (eventcount + 1); j++)
