@@ -9,7 +9,10 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  > [filename]       save meet data (same rules as SAVe, including
  saving to the working file when no name is given).
 '/'
- / <text>           find competitors whose name contains the text.
+ / <text>   search competitor names.  Lists every competitor whose name
+ contains the text, showing the competitor number, name, team, and
+ division.  Reports 'No competitor name contains ...' when nothing
+ matches.  Example:  / smith
 'c'
  c <custom#> <div#> <team#> <"name"> [comp#] [scores]   add a competitor.
 'd'
@@ -20,22 +23,41 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 't'
  t [<team#> <"title"> ["info"]]   define or list teams; "t <#|name|code>" shows its members by division, then all around.
 'x'
- x <comp#>          scratch (remove) a competitor.
+ x <comp#>   scratch a competitor: remove the competitor and all of
+ their scores from the meet.  Use the competitor number shown by / or
+ the division listing.  There is no confirmation and no undo; if you
+ scratch the wrong one, REAd the meet again (provided it has not been
+ saved since).
 '= meet setup ='
 'ALIAS'
- ALIAS [name [text]]   define an alias or list those defined.
+ ALIAS [name [text]]   an alias is a short name you type in place of the
+ first word of a command line.  ALIAS tt t 1 makes 'tt' run 't 1'.  With
+ no arguments it lists the aliases defined.  Aliases are saved with the
+ meet and in templates.
 'DEFAULTfile'
- DEFAULTfile [filename]   set the default data file for updates.
+ DEFAULTfile [filename]   set the file that SAVe and the quit prompt
+ save into when no name is given.  With no name it shows the current
+ setting.  READing or SAVing a .ez2 database sets this automatically,
+ so you rarely need it.  Nothing is written until you save.
 'FORMat'
- FORMat [0|1|2]     save order: 0 original, 1 by team, 2 by division.
+ FORMat [0|1|2]   the order competitors are written when a meet is
+ saved in the old text format: 0 original entry order, 1 grouped by
+ team, 2 grouped by division.  With no number it shows the current
+ setting.  It does not change what is displayed or printed.
 'HELPFile'
- HELPFile [filename]   set the help file name.
+ HELPFile [filename]   choose the file HELP reads its topics from.
+ With no name it shows the current help file.  Use it to try an
+ edited copy of ezscore2.hlp without replacing the original.
 'HIGHscore'
  HIGHscore [value]  set the maximum valid score.
 'HOST'
- HOST ["location"]  set the host/location line for reports.
+ HOST ["location"]   set the host or location line printed under the meet
+ title at the top of reports.  Put the text in quotes.  With no text it
+ shows the current line.  It is saved with the meet and in templates.
 'MEET'
- MEET ["title"]     set the meet title line for reports.
+ MEET ["title"]   set the meet title printed at the top of reports.  Put
+ the text in quotes.  With no text it shows the current title.  It is
+ saved with the meet and in templates.
 'METHod'
  METHod [0|1|2 [count]]   how a team's score is built from its members.
  METHod alone shows the current method.  count is how many scores
@@ -50,24 +72,50 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
             METHod 1 4   top 4 scores in every event
  The method and count are saved with the meet.
 'PASSword'
- PASSword [text]    define the program password.
+ PASSword [text]   store a password for this session.  With no text it
+ only says whether one is defined (the text is never shown).  Nothing
+ in the program asks for it yet, and it is not saved with the meet.
 'UNALIAS'
  UNALIAS <name ...>   remove alias definitions.
 'UPDAte'
- UPDAte [n]         auto-save after n score changes.
+ UPDAte [n]   save the working file automatically after every n score
+ entries (default 20).  With no number it shows the current setting.
+ The save goes to the file that SAVe would use; before any file has
+ been read or saved it goes to ezscore2.dat in the current directory.
 '= organizing the meet ='
 'INFOrmation'
- INFOrmation [div ...|-all]   competitor counts by team and division.
+ INFOrmation [div ...|-all]   planning aid for a meet.  Prints a table of
+ how many competitors each team has in the divisions you name (-all for
+ every division), with totals, and an estimate of how many competitors
+ will compete at once in each event and how many rotations of how many
+ members that makes.  Example:  INFOrmation 1 2.1
 'MANual'
- MANual [div ...]   print blank score sheets for manual scoring.
+ MANual [div ...]   print blank score sheets for scoring by hand: one
+ sheet per division listing its competitors with an empty box under each
+ event, headed by the meet title and host.  Name the divisions you want
+ (for example MANual 1 2.1).  The sheets appear on the screen, or go to
+ the printer or print file while printing is on.
 'RANGe'
- RANGe              display the competitor number range per division.
+ RANGe   list each division with the competitor numbers it covers (the
+ first and last number set by its 'd' definition), so you know which
+ numbers to give new competitors in that division.
 'ROTATE'
- ROTATE [n]         set the number of rotations (events).
+ ROTATE [n]   set how many rotations ROTAtion builds, normally one per
+ event.  A value of 0 or less (and the starting value) means one per
+ event.  With no number it shows the current setting.
 'ROTAtion'
- ROTAtion [div ...|-all] [-name]   build balanced event rotations.
+ ROTAtion [div ...|-all] [-name]   build a rotation schedule for the
+ divisions you name (-all for every division): the competitors are mixed
+ with a random shuffle (see SEED) and dealt into groups, one group per
+ event start, so teams are spread out and the groups are balanced.
+ Competitors are shown by number; -name adds their names.  ROTATE sets
+ the number of rotations and SEED reproduces a schedule.
 'SEED'
- SEED [n]           set the random seed for rotation shuffles.
+ SEED [n]   set the starting number for the random shuffle that ROTAtion
+ uses to mix competitors.  The same seed gives the same rotation, so keep
+ the number to reproduce a printed rotation later; a new number gives a
+ different mix.  0 or less means the number of events.  With no number it
+ shows the current setting.
 'CUSTOMno'
  CUSTOMno [comp# [custom#]]   set or audit custom numbers.
 '= scores and standings ='
@@ -81,11 +129,20 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  is ordered by all around score, highest first.  COACh alone lists every
  team; COACh <team#> and COACh <team#> -all are the same full table.
 'DIVision'
- DIVision [div#[.sub] [event#|-all] [-statistics]]   list division(s).
+ DIVision [div#[.sub] [event#|-all] [-statistics]]   with no number, list
+ the divisions with their competitor counts and visibility.  With a
+ division number, list its competitors in place order with their team,
+ score and place (T marks a tie).  The default is event 1; give an event
+ number for another event, the number one past the last event for the
+ all around, or -all for every event followed by the all around.
+ -statistics adds the division's statistics.
 'MOVe'
  MOVe <comp#> <div#>[.sub]   move a competitor to another division.
 'NONZeros'
- NONZeros <n>       list competitors without exactly n non-zero scores.
+ NONZeros <n>   check that scores are complete: list each visible
+ competitor who does not have exactly n non-zero event scores, with the
+ number they do have.  NONZeros 6 on a six-event meet finds anyone with
+ a missing score.  n must be from 0 to the number of events.
 'SCORE'
  <comp#> <score> [score ...]   enter scores for a competitor.  Each
  score goes to the competitor's next event.  This is a data line, not
@@ -96,17 +153,38 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  Shows zero/value counts, sum, min, max, average, mode, median and
  standard deviation.  Without an event the all around is used.
 'TEAM'
- TEAM [team# [event#|-all] [-statistics]]   list team(s).
+ TEAM [team# [event#|-all] [-statistics]]   with no number, list the
+ teams with their competitor counts, visibility and team score.  With a
+ team number, list that team's members by all around score, showing each
+ competitor's division, score and place.  Give an event number to rank
+ the members on that event, or -all for every event.  -statistics adds
+ the team's statistics.
 'VERify'
- VERify [-initialize]   show scores by last event entered.
+ VERify [-initialize]   list, event by event, the visible competitors
+ whose most recent score entry was for that event, with their scores,
+ so you can proof-read a batch of entries against the score sheets.
+ -initialize resets the markers so the next entries start a fresh list.
 'VISible'
- VISible ?|-all|-visible|-invisible|d ...|t ...|comp# ...   toggle
- competitor, team, or division visibility.
+ VISible ?|-all|-visible|-invisible|d ...|t ...|comp# ...   show or hide
+ competitors, teams and divisions in reports and listings (hidden ones
+ are skipped, for example to print one team at a time).  Each name or
+ number you give is toggled.
+   ?           list the competitors that are hidden, with v (visible) or
+               i (invisible) for the competitor, team and division
+   -visible    make everything visible
+   -invisible  hide everything
+   -all        toggle every competitor
+   d <div#>... toggle divisions;  t <team#>... toggle teams
+   <comp#>...  toggle individual competitors
 '= files and printing ='
 'ALABEL'
  ALABEL <comp#> [event#]   print award label(s) for one competitor.
 'AWARD'
- AWARD <div#>[.sub] <places> [event#]   print award standings.
+ AWARD <div#>[.sub] <places> [event#]   print the award standings for a
+ division: the top <places> finishers.  With no event number every event
+ and the all around are printed; with an event number only that event
+ (the number one past the last event means the all around).
+ Example:  AWARD 2 3   top 3 in every event of division 2.
 'BACKup'
  BACKup [file]      write a copy of the meet to a .bak file.  The working
  file does not change.  Without a path the file is written to ~/.EZScore2;
@@ -137,7 +215,11 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 'LABEL'
  LABEL <div#>[.sub] <places> [event#]   print award labels.
 'LABELSTYLE'
- LABELSTYLE [columns [width [indent]]]   set label layout.
+ LABELSTYLE [columns [width [indent]]]   set the layout of the label
+ sheets that LABEL and ALABEL print: the number of labels across the
+ page, the width of each label in characters, and how far in the first
+ label starts.  A value of 0 leaves that setting as it is; with no
+ values it shows the current layout.
 'LISt'
  LISt               list the meet files (.ez2 databases and old .ez text
  files) stored in ~/.EZScore2 that REAd and < can load.
@@ -220,7 +302,10 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  last saved (yymmdd:hhmmss), its competitor count and title; the one you are working in is marked <- current.  Use
  REAd <name> to open one.
 'MAXimum'
- MAXimum            display name and report length information.
+ MAXimum   show the lengths that decide how wide reports are: the meet
+ title, the host line, the longest competitor name and the longest team
+ name, and the report line widths that result.  Use it when a printed
+ line is too wide for the page.
 'PURGE'
  PURGE              release all meet data (offers to save first).
 'QUIT'
