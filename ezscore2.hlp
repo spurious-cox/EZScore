@@ -187,7 +187,9 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 'AUTOhelp'
  AUTOhelp [on|off]   show help automatically after a command error.
 'BREak'
- BREak [on|off]   on: ties advance places (1,2,2,4).  off: (1,2,2,3).
+ BREak [on|off]   on (the default): tied competitors share a place and the
+ next place is skipped (1,1,3).  off: the next place follows (1,1,2).  The
+ setting is saved with the meet and in templates.
 'CREDits'
  CREDits            display the program credits:
  EZScore2 (Competition event scoring on macOS, iOS) Version 2.0

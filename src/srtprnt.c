@@ -1955,6 +1955,7 @@ int write_template_text(char *filename)
   (void)fprintf(f, "method %d %d\n", method, team_scores_count);
   (void)fprintf(f, "seed %d\n", seed_value);
   (void)fprintf(f, "highscore %g\n", highscore);
+  (void)fprintf(f, "break %s\n", breakit ? "on" : "off");
   if (cformat_text()[0])
     (void)fprintf(f, "fields c %s\n", cformat_text());
   for (al = alias_head; al; al = al->next)
@@ -2005,6 +2006,7 @@ int update_output(char *filename)
     (void)fprintf(data,"host \"%s\"\n",host_location);
     (void)fprintf(data,"method %d %d\n",method, team_scores_count);              
     (void)fprintf(data,"seed %d\n", seed_value);
+    (void)fprintf(data,"break %s\n", breakit ? "on" : "off");
     alias = alias_head;
     while(alias)
       {
