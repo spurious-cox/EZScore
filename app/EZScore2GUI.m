@@ -357,7 +357,13 @@
       }
     self.entryPanel.contentMinSize = NSMakeSize(320, h + 16);
     self.entryPanel.contentMaxSize = NSMakeSize(4000, h + 16);
-    [self.entryPanel setContentSize:NSMakeSize(self.entryPanel.contentView.bounds.size.width, h + 16)];
+    { /* it opens as wide as the output window, lined up with its left edge (still adjustable) */
+    NSRect mf = self.window.frame;
+    NSRect pf = self.entryPanel.frame;
+    [self.entryPanel setContentSize:NSMakeSize(cb.size.width, h + 16)];
+    pf = self.entryPanel.frame;
+    [self.entryPanel setFrameOrigin:NSMakePoint(mf.origin.x, pf.origin.y)];
+    }
     NSRect pb = self.entryPanel.contentView.bounds;
     self.input.frame = NSMakeRect(8, 8, pb.size.width - 16, h);
     self.input.autoresizingMask = NSViewWidthSizable;
