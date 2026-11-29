@@ -104,8 +104,8 @@ Try, inside the program:
   the quit prompt) saves into that database; with none, `save` asks for
   a name. A name ending `.ez` writes the old text format. `SAVe <name>`
   makes that database the one later saves go to.
-- `MATches` lists every saved meet in `~/.EZScore2` with its title and competitor
-  count, marking the one you are working in; `REAd <name>` opens one.
+- `MATches` lists every saved meet in `~/.EZScore2` with the time it was last
+  saved (`yymmdd:hhmmss`), its competitor count and title, marking the one you are working in; `REAd <name>` opens one.
 - `TEMplate <file>` starts a new meet from a template: any meet file
   (`.ez2` or `.ez`), normally one saved without competitors, looked up in
   `~/.EZScore2/templates` first. Its events, divisions, teams, competitor

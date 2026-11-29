@@ -1853,6 +1853,13 @@ static void list_matches(void)
     if (sql)
       (void)meetdb_summary(path, title, (int) sizeof(title), &ncomp);
     (void)printf("  %-16.*s", len, names[i]);
+    { /* when the file was last saved: yymmdd:hhmmss */
+    struct stat  sb;
+    char         when[16] = "";
+    if (!stat(path, &sb))
+      (void)strftime(when, sizeof(when), "%y%m%d:%H%M%S", localtime(&sb.st_mtime));
+    (void)printf(" %s", when);
+    }
     if (sql)
       (void)printf(" %3d competitors  %s", ncomp, title);
     else
