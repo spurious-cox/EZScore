@@ -1528,6 +1528,51 @@ static int save_meet_file(char *name)
   return (0);
   } /* save_meet_file */
 
+/* BACKup [file]: write a copy of the meet (SQLite) without changing the   */
+/* working file.  A bare name goes to ~/.EZScore2; no extension gets .bak.  */
+/* With no name the working file's name is used with .bak in place of .ez2. */
+static int backup_meet_file(char *name)
+  {
+  static char  nbuf[TLEN * 2];
+  char        *slash, *dot, *path;
+
+  if (name)
+    {
+    (void)strncpy(nbuf, name, sizeof(nbuf) - 5);
+    nbuf[sizeof(nbuf) - 5] = '\0';
+    slash = strrchr(nbuf, (int) '/');
+    dot   = strrchr(nbuf, (int) '.');
+    if ((!ISchar(dot)) || (ISchar(slash) && (dot < slash)))
+      (void)strcat(nbuf, ".bak");
+    path = resolve_meet_path(nbuf, 1);
+    }
+  else
+    {
+    if (!strcmp(update_file, "ezscore2.dat"))
+      {
+      (void)eprintf("No working file yet; give a name: BACKup <name>.\n");
+      return (0);
+      }
+    (void)strncpy(nbuf, update_file, sizeof(nbuf) - 5);
+    nbuf[sizeof(nbuf) - 5] = '\0';
+    dot = strrchr(nbuf, (int) '.');
+    slash = strrchr(nbuf, (int) '/');
+    if (ISchar(dot) && !(ISchar(slash) && dot < slash))
+      *dot = '\0';
+    (void)strcat(nbuf, ".bak");
+    path = nbuf;
+    }
+  if (!check_overwrite(path))
+    return (0);
+  if (meetdb_save(path))
+    {
+    (void)printf("backup '%s' written.\n", path);
+    return (1);
+    }
+  (void)eprintf("backup '%s' failed.\n", path);
+  return (0);
+  } /* backup_meet_file */
+
 /* 2.0: save into the working file.  The untouched default name means no  */
 /* meet file has been read or saved yet, so a name is asked for.          */
 /* returns 1 saved, 0 failed, 2 no name given (nothing saved)             */
@@ -2253,6 +2298,14 @@ static int meet_file_cmd(char *line)
       return (1);
       }
     (void)save_meet_file(mtoken);
+    return (1);
+    }
+  if (!strncmp(mtoken, "backup", MAX(strlen(mtoken), 4)))
+    {
+    if (gettoken(line, mtoken, &j, 0))
+      (void)backup_meet_file(mtoken);
+    else
+      (void)backup_meet_file((char *) NULL);
     return (1);
     }
   if (!strncmp(mtoken, "matches", MAX(strlen(mtoken), 3)))

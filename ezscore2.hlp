@@ -107,6 +107,11 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  ALABEL <comp#> [event#]   print award label(s) for one competitor.
 'AWARD'
  AWARD <div#>[.sub] <places> [event#]   print award standings.
+'BACKup'
+ BACKup [file]      write a copy of the meet to a .bak file.  The working
+ file does not change.  Without a path the file is written to ~/.EZScore2;
+ without an extension .bak is appended.  With no name the working file's
+ name is used with .bak.  To restore, rename the .bak to .ez2.
 'CATfile'
  CATfile <file>     show a stored file's contents (names as shown
  by LISt; ~/.EZScore2 is searched, .ez assumed without an extension).
@@ -192,8 +197,6 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  template's where they differ, and TEMplate -save then updates the
  template from the current setup.  Unsaved changes are discarded after
  you confirm.
-'WRITe'
- WRITe <filename>   save all meet data to the named file.
 '= program ='
 'AUTOhelp'
  AUTOhelp [on|off]   show help automatically after a command error.

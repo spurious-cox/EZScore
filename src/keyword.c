@@ -1912,17 +1912,6 @@ int process_keyword(char *line)
         }
       return (r_val);
       }
-    else if (++r_val && (!strncmp(lower, "write", MAX(strlen(lower), 4))))
-      {
-      if (gettoken(line, utoken, &j, 0))
-        if (update_output(utoken))
-          (void)printf("file '%s' update successful.\n", utoken);
-        else
-          (void)eprintf("file '%s' update failed.\n", utoken);
-      else
-        (void)eprintf("File name required.\n"); 
-      return (r_val);
-      } /* write */
     else if (++r_val && (!strncmp(lower, "help", MAX(strlen(lower), 4))))
       {
       if (gettoken(line, utoken, &j, 0))

@@ -104,6 +104,9 @@ Try, inside the program:
   the quit prompt) saves into that database; with none, `save` asks for
   a name. A name ending `.ez` writes the old text format. `SAVe <name>`
   makes that database the one later saves go to.
+- `BACKup [file]` writes a copy of the meet to a `.bak` file (a bare name goes to
+  `~/.EZScore2`; no name uses the working file's name). The working file does not
+  change; rename the `.bak` to `.ez2` to open it. Replaces `WRITe`.
 - `EXPort -text [-NOSCores] [-NOSEtup] <file>` writes the meet as plain,
   editable text (setup, competitors, scores); name it `.ez2` to open it with
   `REAd`. `-NOSCores` drops the scores and `-NOSEtup` drops the setup; with both
