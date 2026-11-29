@@ -77,7 +77,7 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 'COACh'
  COACh [team# [event#|-all]]   coach report for a team or all teams.  With
  an event number the team is listed by division and, within a division,
- by the score for that event (with the team name after each name); with
+ by the score for that event; with
  a team number and no event (or -all) every event is shown and the team
  is listed by all around score, highest first.  COACh alone lists every
  team with every event, by division and, within a division, by all around

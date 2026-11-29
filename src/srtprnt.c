@@ -1796,12 +1796,10 @@ int sort_team(int team, int subteam, int event, int all, int stat)
           return(0);
       if (!all)
         {
-        if (!tprintf("  %03d %s %s  %s %s in %s %s [%6.3lf] %s\n",
+        if (!tprintf("  %03d %s %s in %s %s [%6.3lf] %s\n",
                      sort_ptr[j]->comp_number,
                      SNAME(j),
                      sp1(full_name_len - strlen(SNAME(j))),
-                     sort_ptr[j]->team_info->td_name,
-                     sp2(team_len - strlen(sort_ptr[j]->team_info->td_name)),
                      sort_ptr[j]->div_info->td_name,
                      sp2(div_len - strlen(sort_ptr[j]->div_info->td_name)),
                      SCSCORE(j, uevent-1),
