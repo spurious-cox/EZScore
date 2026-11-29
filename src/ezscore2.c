@@ -1919,6 +1919,22 @@ static int compare_all_around(const void *j, const void *i)
           (a->comp_number < b->comp_number) ? -1 : 0);
   } /* compare_all_around */
 
+/* 2.0: a team is listed by division, then highest all around first */
+static int compare_div_all_around(const void *j, const void *i)
+  {
+  comp_ptr  a = *(comp_ptr *) j;
+  comp_ptr  b = *(comp_ptr *) i;
+
+  if (a->div_info != b->div_info)
+    {
+    if (a->div_info->td_number != b->div_info->td_number)
+      return ((a->div_info->td_number > b->div_info->td_number) ? 1 : -1);
+    return ((a->div_info->td_subnumber > b->div_info->td_subnumber) ? 1 : -1);
+    }
+  return (compare_all_around(j, i));
+  } /* compare_div_all_around */
+
+
 static int about_cmd(char *line, int j)
   {
   int          item, sub;
@@ -1989,12 +2005,32 @@ static int about_cmd(char *line, int j)
                   (tv->td_mark) ? "" : "IN", tv->td_score);
     if (ISchar(tv->td_info) && strlen(tv->td_info))
       (void)tprintf("  %s\n", tv->td_info);
-    for (c = tv->first_member; IScomp(c); c = c->next_team)
-      (void)tprintf("   %03d %s %s in [%d.%d] %s  AA %7.3lf\n",
-                    c->comp_number, c->name,
-                    sp1(full_name_len - strlen(c->name)),
-                    c->div_info->td_number, c->div_info->td_subnumber,
-                    c->div_info->td_name, CSCORE(c, eventcount));
+    { /* 2.0: members by division, then all around; places are within the division */
+    comp_ptr  *order = (comp_ptr *) malloc((size_t) ((tv->td_members + 1) * sizeof(comp_ptr)));
+    div_ptr    ld;
+    int        n = 0, q;
+    if (order)
+      {
+      for (ld = first_div; ISdiv(ld); ld = ld->td_next)
+        (void)set_div_positions(ld->td_number, ld->td_subnumber);
+      for (c = tv->first_member; IScomp(c); c = c->next_team)
+        order[n++] = c;
+      qsort(order, n, sizeof(comp_ptr), compare_div_all_around);
+      for (q = 0; q < n; q++)
+        {
+        c = order[q];
+        if (q > 0 && c->div_info != order[q - 1]->div_info)
+          (void)tprintf("\n");
+        (void)tprintf("   %03d %s %s in [%d.%d] %s  AA %7.3lf  %s\n",
+                      c->comp_number, c->name,
+                      sp1(full_name_len - strlen(c->name)),
+                      c->div_info->td_number, c->div_info->td_subnumber,
+                      c->div_info->td_name, CSCORE(c, eventcount),
+                      CPOS(c, eventcount));
+        }
+      free(order);
+      }
+    }
     break;
   case 'd' :
     SETudiv(item, sub);

@@ -18,7 +18,7 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  e [<event#> <"title">]   define or list events.  Define events first.
  EVent and EVents are accepted in place of 'e'.
 't'
- t [<team#> <"title"> ["info"]]   define or list teams.
+ t [<team#> <"title"> ["info"]]   define or list teams; "t <#|name|code>" shows its members by division, then all around.
 'x'
  x <comp#>          scratch (remove) a competitor.
 '= meet setup ='
