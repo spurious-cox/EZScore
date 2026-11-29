@@ -1710,6 +1710,7 @@ int sort_division(int div, int subdiv, int event, int all, int stat)
 /* 2.0: the coach report lists a team by division, and by score within a  */
 /* division; other team listings keep the plain score order               */
 int team_by_division = 0;
+int team_div_aa      = 0;      /* plain COACh: every event, by division then all around */
 
 static int compare_div_scores(const void *j, const void *i)
   {
@@ -1773,13 +1774,13 @@ int sort_team(int team, int subteam, int event, int all, int stat)
     /* the coach report for one event is listed by division; the all-events */
     /* table (no event named) is listed by all around, highest first        */
     qsort(sort_ptr, sort_ptr_len, (int) sizeof(comp_ptr),
-          (team_by_division && !all) ? compare_div_scores : compare_scores);
+          ((team_by_division && !all) || team_div_aa) ? compare_div_scores : compare_scores);
 
     if (!tprintf("\nTeam [%d] %s \t(count = %2d) [%s%s] \t{%-7.3lf}\n", 
                  uteam->td_number, 
                  uteam->td_name, 
                  uteam->td_members, 
-                 (team_by_division && !all) ? "BY DIVISION, THEN " : "SORTED BY ",
+                 ((team_by_division && !all) || team_div_aa) ? "BY DIVISION, THEN " : "SORTED BY ",
                  e_names[uevent - 1], 
                  uteam->td_score))
       return(0);
@@ -1795,10 +1796,12 @@ int sort_team(int team, int subteam, int event, int all, int stat)
           return(0);
       if (!all)
         {
-        if (!tprintf("  %03d %s %s in %s %s [%6.3lf] %s\n",
+        if (!tprintf("  %03d %s %s  %s %s in %s %s [%6.3lf] %s\n",
                      sort_ptr[j]->comp_number,
                      SNAME(j),
                      sp1(full_name_len - strlen(SNAME(j))),
+                     sort_ptr[j]->team_info->td_name,
+                     sp2(team_len - strlen(sort_ptr[j]->team_info->td_name)),
                      sort_ptr[j]->div_info->td_name,
                      sp2(div_len - strlen(sort_ptr[j]->div_info->td_name)),
                      SCSCORE(j, uevent-1),
@@ -1839,6 +1842,9 @@ int sort_team(int team, int subteam, int event, int all, int stat)
           return(0);
         for (j = 0; j < sort_ptr_len; j++)
           {
+          if (team_div_aa && j > 0 && sort_ptr[j]->div_info != sort_ptr[j - 1]->div_info)
+            if (!tprintf("\n"))
+              return(0);
           (void)sprintf(outmsg, "%-8s %s%s%-6d%d.%-3d\0",
                         sort_ptr[j]->customno,
                         SNAME(j),

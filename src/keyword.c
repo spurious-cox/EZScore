@@ -401,14 +401,16 @@ int process_keyword(char *line)
         }
       else
         { 
-        uteam = first_team;
-        while (ISdiv(uteam))
+        team_ptr  ct = first_team;      /* 2.0: every team, by division then all around */
+        team_div_aa = 1;
+        while (ISteam(ct))
           {
-          compute_team_score(uteam, 0);
-          (void)sprintf(utoken, "coach %d\0", uteam->td_number);
-          (void)process_keyword(utoken);
-          uteam = uteam->td_next;
+          compute_team_score(ct, 0);
+          if (!sort_team(ct->td_number, 0, 0, 1, 0))
+            break;
+          ct = ct->td_next;
           }
+        team_div_aa = 0;
         }
       return (r_val);
       } /* coach */
