@@ -213,3 +213,11 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 'SCREen'
  SCREen [rows]      rows shown before pausing.  Default 999 (no pause);
  'screen 24' restores the 1993 screenful-at-a-time behavior.
+'TERMinal'
+ TERMinal [TOP|BOTtom|DETach]   (EZScore2 window only) where the command
+ field sits.  TOP (the default) puts it above the output, BOTtom below it,
+ and DETach makes it a separate floating window that stays in front, which
+ you can move and widen anywhere on the screen.  TERMinal alone says where
+ it is now.  Closing the floating window, or TOP or BOTtom, puts the field
+ back in the main window.  The choice is remembered between launches and
+ is also in the View menu.

@@ -46,6 +46,9 @@
 @property (assign) NSInteger      historyPos;
 @property (assign) BOOL           quitting;
 @property (strong) NSString      *workDir;
+@property (strong) NSPanel       *entryPanel;   /* the detached command field */
+@property (copy)   NSString      *termMode;     /* top, bottom or detach      */
+@property (copy)   NSString      *dockMode;     /* top or bottom: where it returns to */
 @end
 
 @implementation EZController
@@ -160,6 +163,13 @@
   mi = [viewMenu addItemWithTitle:@"Smaller Text" action:@selector(textSmaller:) keyEquivalent:@"-"];
   mi.target = self;
   mi = [viewMenu addItemWithTitle:@"Actual Size" action:@selector(textActual:) keyEquivalent:@"0"];
+  mi.target = self;
+  [viewMenu addItem:[NSMenuItem separatorItem]];
+  mi = [viewMenu addItemWithTitle:@"Command Field on Top" action:@selector(termTop:) keyEquivalent:@""];
+  mi.target = self;
+  mi = [viewMenu addItemWithTitle:@"Command Field on Bottom" action:@selector(termBottom:) keyEquivalent:@""];
+  mi.target = self;
+  mi = [viewMenu addItemWithTitle:@"Detach Command Field" action:@selector(termDetach:) keyEquivalent:@""];
   mi.target = self;
   viewItem.submenu = viewMenu;
 
@@ -301,15 +311,112 @@
                                   range:NSMakeRange(0, self.output.textStorage.length)];
   [self.output.textStorage addAttribute:NSParagraphStyleAttributeName value:[self tabStyle]
                                   range:NSMakeRange(0, self.output.textStorage.length)];
-  /* the command field grows with the text; the output fills the rest */
-  NSView *content = self.window.contentView;
-  CGFloat h = ceil(self.fontSize * 1.25) + 13;
-  self.input.frame = NSMakeRect(8, content.bounds.size.height - h - 8, content.bounds.size.width - 16, h);
-  self.scrollView.frame = NSMakeRect(0, 0, content.bounds.size.width, content.bounds.size.height - h - 16);
+  [self placeEntry:self.termMode];
+  [self.output scrollRangeToVisible:NSMakeRange(self.output.string.length, 0)];
+  }
+
+/* TERMinal TOP | BOTTOM | DETACH: where the command field sits.  It is a   */
+/* docked strip above or below the output, or the only item of a floating  */
+/* panel; the choice is remembered.                                        */
+- (void)placeEntry:(NSString *)mode
+  {
+  NSView  *content = self.window.contentView;
+  NSRect   cb = content.bounds;
+  CGFloat  h = ceil(self.fontSize * 1.25) + 13;
+  BOOL     hadFocus = (self.input.window.firstResponder == self.input.currentEditor) ||
+                      self.input.window.firstResponder == self.input;
+
+  if (![@[@"top", @"bottom", @"detach"] containsObject:mode])
+    mode = @"top";
+  self.termMode = mode;
+  if (![mode isEqualToString:@"detach"])
+    self.dockMode = mode;
+  [[NSUserDefaults standardUserDefaults] setObject:self.termMode forKey:@"termMode"];
+  [[NSUserDefaults standardUserDefaults] setObject:self.dockMode forKey:@"dockMode"];
+  [self.input removeFromSuperview];
+  if ([mode isEqualToString:@"detach"])
+    {
+    if (!self.entryPanel)
+      {
+      self.entryPanel = [[NSPanel alloc]
+          initWithContentRect:NSMakeRect(0, 0, 640, h + 16)
+                    styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable |
+                              NSWindowStyleMaskResizable | NSWindowStyleMaskUtilityWindow
+                      backing:NSBackingStoreBuffered defer:NO];
+      self.entryPanel.title = @"EZScore2 Command";
+      self.entryPanel.floatingPanel = YES;
+      self.entryPanel.hidesOnDeactivate = NO;
+      self.entryPanel.releasedWhenClosed = NO;
+      self.entryPanel.delegate = self;
+      if (![self.entryPanel setFrameUsingName:@"EZScore2Entry"])
+        { /* first time: just below the main window */
+        NSRect mf = self.window.frame;
+        [self.entryPanel setFrameOrigin:NSMakePoint(mf.origin.x, MAX(0, mf.origin.y - h - 56))];
+        }
+      [self.entryPanel setFrameAutosaveName:@"EZScore2Entry"];
+      }
+    self.entryPanel.contentMinSize = NSMakeSize(320, h + 16);
+    self.entryPanel.contentMaxSize = NSMakeSize(4000, h + 16);
+    [self.entryPanel setContentSize:NSMakeSize(self.entryPanel.contentView.bounds.size.width, h + 16)];
+    NSRect pb = self.entryPanel.contentView.bounds;
+    self.input.frame = NSMakeRect(8, 8, pb.size.width - 16, h);
+    self.input.autoresizingMask = NSViewWidthSizable;
+    [self.entryPanel.contentView addSubview:self.input];
+    self.scrollView.frame = cb;
+    [self.entryPanel makeKeyAndOrderFront:nil];
+    }
+  else
+    {
+    [self.entryPanel orderOut:nil];
+    BOOL top = [mode isEqualToString:@"top"];
+    self.input.frame = NSMakeRect(8, top ? cb.size.height - h - 8 : 8, cb.size.width - 16, h);
+    self.input.autoresizingMask = NSViewWidthSizable | (top ? NSViewMinYMargin : NSViewMaxYMargin);
+    [content addSubview:self.input];
+    self.scrollView.frame = NSMakeRect(0, top ? 0 : h + 16, cb.size.width, cb.size.height - h - 16);
+    }
+  if ([mode isEqualToString:@"detach"])
+    self.scrollView.frame = cb;
   for (NSView *v in self.input.subviews)                /* keep the mark centred in the field */
     if ([v isKindOfClass:[NSImageView class]])
       v.frame = NSMakeRect(6, (h - 20) / 2, 20, 20);
+  [self.input.window makeFirstResponder:self.input];
+  (void)hadFocus;
   [self.output scrollRangeToVisible:NSMakeRange(self.output.string.length, 0)];
+  }
+
+- (void)termTop:(id)sender    { [self placeEntry:@"top"]; }
+- (void)termBottom:(id)sender { [self placeEntry:@"bottom"]; }
+- (void)termDetach:(id)sender { [self placeEntry:@"detach"]; }
+
+/* the TERMinal command, run here because it is about this window; returns YES if handled */
+- (BOOL)terminalCommand:(NSString *)line
+  {
+  NSArray *w = [[line stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]]
+                componentsSeparatedByCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
+  NSString *cmd = [w.firstObject lowercaseString];
+  if (cmd.length < 4 || ![@"terminal" hasPrefix:cmd])
+    return NO;
+  NSMutableArray *args = [NSMutableArray array];
+  for (NSString *s in w)
+    if (s.length && s != w.firstObject)
+      [args addObject:s.lowercaseString];
+  if (args.count == 0)
+    {
+    [self appendOutput:[NSString stringWithFormat:@"The command field is %@.  TERMinal TOP|BOTtom|DETach moves it.\n",
+        [self.termMode isEqualToString:@"detach"] ? @"detached (a floating window)" :
+        [NSString stringWithFormat:@"at the %@", self.termMode]]];
+    return YES;
+    }
+  NSString *a = args[0];
+  if (a.length >= 1 && [@"top" hasPrefix:a])
+    [self placeEntry:@"top"];
+  else if (a.length >= 3 && [@"bottom" hasPrefix:a])
+    [self placeEntry:@"bottom"];
+  else if (a.length >= 3 && [@"detach" hasPrefix:a])
+    [self placeEntry:@"detach"];
+  else
+    [self appendOutput:@"TERMinal TOP | BOTtom | DETach\n"];
+  return YES;
   }
 
 - (void)textBigger:(id)sender  { [self setTextSize:self.fontSize + 1]; }
@@ -429,6 +536,11 @@
   [self.window makeKeyAndOrderFront:nil];
   if ([self mono] && self.fontSize != 13.0)
     [self setTextSize:self.fontSize];             /* the size used last time */
+  { /* where the command field was last time */
+  NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
+  self.dockMode = [[ud stringForKey:@"dockMode"] isEqualToString:@"bottom"] ? @"bottom" : @"top";
+  [self placeEntry:[ud stringForKey:@"termMode"] ?: @"top"];
+  }
   [self addTitleBarMarks];
   [self.window makeFirstResponder:self.input];
   [NSApp activateIgnoringOtherApps:YES];
@@ -532,6 +644,8 @@
 - (void)submitCommand:(NSString *)line
   {
   [self appendOutput:[line stringByAppendingString:@"\n"]];
+  if ([self terminalCommand:line])
+    return;
   if ([[line stringByTrimmingCharactersInSet:
         [NSCharacterSet whitespaceCharacterSet]].lowercaseString hasPrefix:@"quit"])
     self.quitting = YES;
@@ -608,6 +722,11 @@
 
 - (BOOL)windowShouldClose:(NSWindow *)w
   {
+  if (w == self.entryPanel)
+    { /* closing the floating field puts it back in the main window */
+    [self placeEntry:self.dockMode];
+    return NO;
+    }
   [NSApp terminate:nil];
   return NO;
   }

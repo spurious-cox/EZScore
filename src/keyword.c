@@ -1365,6 +1365,12 @@ int process_keyword(char *line)
       return (r_val);
       }
 
+    else if (++r_val && (!strncmp(lower, "terminal", MAX(strlen(lower), 4))))
+      { /* 2.0: the EZScore2 window handles TERMinal itself; here there is no window */
+      (void)printf("TERMinal moves the command field of the EZScore2 window; it has no effect here.\n");
+      return (r_val);
+      } /* terminal */
+
     else if (++r_val && (!strncmp(lower, "credits", MAX(strlen(lower), 4))))
       {
       credits();
