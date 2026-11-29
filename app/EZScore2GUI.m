@@ -67,6 +67,16 @@
   return v;
   }
 
+/* tab stops every 8 characters, as in a terminal, so tabbed engine output lines up */
+- (NSParagraphStyle *)tabStyle
+  {
+  NSMutableParagraphStyle *ps = [[NSMutableParagraphStyle alloc] init];
+  CGFloat w = [@"M" sizeWithAttributes:@{ NSFontAttributeName : [self mono] }].width;
+  ps.tabStops = @[];
+  ps.defaultTabInterval = 8.0 * w;
+  return ps;
+  }
+
 - (NSFont *)mono
   {
   if (self.fontSize < 9)
@@ -289,6 +299,8 @@
   self.output.font = f;
   [self.output.textStorage addAttribute:NSFontAttributeName value:f
                                   range:NSMakeRange(0, self.output.textStorage.length)];
+  [self.output.textStorage addAttribute:NSParagraphStyleAttributeName value:[self tabStyle]
+                                  range:NSMakeRange(0, self.output.textStorage.length)];
   /* the command field grows with the text; the output fills the rest */
   NSView *content = self.window.contentView;
   CGFloat h = ceil(self.fontSize * 1.25) + 13;
@@ -500,7 +512,8 @@
 - (void)appendOutput:(NSString *)s
   {
   NSAttributedString *a = [[NSAttributedString alloc]
-      initWithString:s attributes:@{ NSFontAttributeName : [self mono] }];
+      initWithString:s attributes:@{ NSFontAttributeName : [self mono],
+                                    NSParagraphStyleAttributeName : [self tabStyle] }];
   [self.output.textStorage appendAttributedString:a];
   [self.output scrollRangeToVisible:NSMakeRange(self.output.string.length, 0)];
   }
