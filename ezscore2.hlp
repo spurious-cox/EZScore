@@ -118,6 +118,8 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  shows the current setting.
 'CUSTOMno'
  CUSTOMno [comp# [custom#]]   set or audit custom numbers.
+ A custom number already given to another competitor is reported as a
+ warning; it is never refused, and loading a file does not stop to ask.
 '= scores and standings ='
 'ABout'
  ABout c|t|d <#>    display everything about competitor #, team #,

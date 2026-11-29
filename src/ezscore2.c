@@ -673,9 +673,12 @@ int check_for_duplicates(comp_ptr cmp)
     if ((c != cmp) && ISchar(c->customno) && ISchar(cmp->customno) &&
         atoi(cmp->customno) && (!strcmp(c->customno, cmp->customno)))
       {
+      int  was = pause_on_error;
       count++;
+      pause_on_error = 0;             /* a warning only; loading a file does not stop to ask */
       (void)wprintf("custom number %s is also assigned to  %03d '%s'.\n",
                     cmp->customno, c->comp_number, c->name);
+      pause_on_error = was;
       }
     c = c->next_comp;
     }
