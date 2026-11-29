@@ -1732,6 +1732,15 @@ int sort_team(int team, int subteam, int event, int all, int stat)
   /*        > 1 = (team members -1) found and sorted */
 
   /* (void)printf(" sort_team\n"); */
+  /* 2.0: places are a competitor's place within his or her division; they  */
+  /* are worked out division by division, so do every division first (this  */
+  /* reorders sort_ptr, which is built below), or only the last division    */
+  /* computed would show places in a team listing                           */
+  {
+  div_ptr  pd;
+  for (pd = first_div; ISdiv(pd); pd = pd->td_next)
+    (void)set_div_positions(pd->td_number, pd->td_subnumber);
+  }
   SETuteam(team, subteam);
   sort_ptr_len = 0;
   if ((ISteam(uteam)) && (uteam->td_members > 0))
