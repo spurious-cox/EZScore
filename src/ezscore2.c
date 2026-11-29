@@ -1802,6 +1802,67 @@ static int delete_template_file(char *name)
   return (1);
   } /* delete_template_file */
 
+/* 2.0: MATches lists every saved meet in ~/.EZScore2, the current one marked */
+static int compare_names(const void *a, const void *b)
+  {
+  return (strcmp(*(char * const *) a, *(char * const *) b));
+  } /* compare_names */
+
+static void list_matches(void)
+  {
+  char            dir[TLEN], path[TLEN * 2], title[80], *names[512];
+  char           *home = getenv("HOME");
+  DIR            *d;
+  struct dirent  *e;
+  int             n = 0, i, ncomp, sql;
+
+  (void)sprintf(dir, "%s/.EZScore2", (ISchar(home)) ? home : ".");
+  d = opendir(dir);
+  if (d)
+    {
+    while ((e = readdir(d)) != NULL && n < 512)
+      {
+      char *dot = strrchr(e->d_name, (int) '.');
+      if (e->d_name[0] != '.' && dot && (!strcmp(dot, ".ez2") || !strcmp(dot, ".ez")))
+        names[n++] = strdup(e->d_name);
+      }
+    (void)closedir(d);
+    }
+  if (!n)
+    {
+    (void)printf("No matches saved in %s.\n", dir);
+    return;
+    }
+  qsort(names, (size_t) n, sizeof(char *), compare_names);
+  (void)printf("Matches (in %s):\n", dir);
+  for (i = 0; i < n; i++)
+    {
+    char *dot = strrchr(names[i], (int) '.');
+    int   len = (int) (dot - names[i]);
+    int   current = 0;
+
+    (void)sprintf(path, "%s/%s", dir, names[i]);
+    if (ISchar(update_file) && strcmp(update_file, "ezscore2.dat"))
+      {
+      char *base = strrchr(update_file, (int) '/');
+      current = !strcmp(base ? base + 1 : update_file, names[i]);
+      }
+    title[0] = '\0';
+    ncomp = 0;
+    sql = meetdb_is_sqlite(path);
+    if (sql)
+      (void)meetdb_summary(path, title, (int) sizeof(title), &ncomp);
+    (void)printf("  %-16.*s", len, names[i]);
+    if (sql)
+      (void)printf(" %3d competitors  %s", ncomp, title);
+    else
+      (void)printf(" (text file)");
+    (void)printf("%s\n", current ? "  <- current" : "");
+    free(names[i]);
+    }
+  (void)printf("REAd <name> opens one.\n");
+  } /* list_matches */
+
 static int find_template(char *name, char *path)
   {
   char  *home = getenv("HOME");
@@ -2185,6 +2246,11 @@ static int meet_file_cmd(char *line)
       return (1);
       }
     (void)save_meet_file(mtoken);
+    return (1);
+    }
+  if (!strncmp(mtoken, "matches", MAX(strlen(mtoken), 3)))
+    {
+    list_matches();
     return (1);
     }
   if (!strncmp(mtoken, "template", MAX(strlen(mtoken), 3)))

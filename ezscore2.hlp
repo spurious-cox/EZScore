@@ -204,6 +204,10 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  HELP [topic|-all]  display help topics.
  Several commands can be typed on one line separated by ';' (a ';'
  inside quotes is part of the text); each runs as if typed on its own.
+'MATches'
+ MATches            list every saved meet in ~/.EZScore2 with its title and
+ competitor count; the one you are working in is marked <- current.  Use
+ REAd <name> to open one.
 'MAXimum'
  MAXimum            display name and report length information.
 'PURGE'

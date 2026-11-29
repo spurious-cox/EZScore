@@ -386,3 +386,37 @@ int meetdb_is_sqlite(char *path)
     }
   return (ok);
   } /* meetdb_is_sqlite */
+
+/* 2.0: the meet title and competitor count of a saved meet, for MATches */
+int meetdb_summary(char *filename, char *title, int tlen, int *ncomp)
+  {
+  sqlite3       *db = NULL;
+  sqlite3_stmt  *st;
+  int            ok = 0;
+
+  title[0] = '\0';
+  *ncomp = 0;
+  if (sqlite3_open_v2(filename, &db, SQLITE_OPEN_READONLY, NULL) != SQLITE_OK)
+    {
+    sqlite3_close(db);
+    return (0);
+    }
+  if (sqlite3_prepare_v2(db, "SELECT value FROM meta WHERE key='meet'", -1, &st, NULL) == SQLITE_OK)
+    {
+    if (sqlite3_step(st) == SQLITE_ROW && sqlite3_column_text(st, 0))
+      {
+      (void)strncpy(title, (const char *) sqlite3_column_text(st, 0), (size_t) (tlen - 1));
+      title[tlen - 1] = '\0';
+      ok = 1;
+      }
+    sqlite3_finalize(st);
+    }
+  if (sqlite3_prepare_v2(db, "SELECT count(*) FROM competitors", -1, &st, NULL) == SQLITE_OK)
+    {
+    if (sqlite3_step(st) == SQLITE_ROW)
+      *ncomp = sqlite3_column_int(st, 0);
+    sqlite3_finalize(st);
+    }
+  sqlite3_close(db);
+  return (ok);
+  } /* meetdb_summary */
