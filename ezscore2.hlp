@@ -246,7 +246,10 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  same name, and that database becomes the file SAVe, '>' and the quit
  prompt save into.
 'ROSter'
- ROSter [filename]  print a team by team roster.
+ ROSter [filename]  list a team by team roster: each team, then its
+ competitors by number.  With no file name the roster appears on the
+ screen (and on the printer or print file while PRInt is on); with a
+ name it is written to that file.
 'SAVe'
  SAVe [file]        save meet data.  With a name the meet is written to
  that file and, for a .ez2 database, that file becomes the one later

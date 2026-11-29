@@ -877,7 +877,7 @@ int process_keyword(char *line)
       if (gettoken(line, token, &j, 0))
         (void)print_roster(token);
       else
-        (void)print_roster(printer_name);
+        (void)print_roster((char *) NULL);
       return (r_val);
       } /* roster */
 

@@ -1510,6 +1510,22 @@ int print_roster(char *print_file)
   int  j;
   
   /* (void)printf(" print_roster\n"); */
+  if (!print_file)
+    { /* no file name: on the screen, and on the printer too while PRInt is on */
+    paged_count = 0;
+    uteam = first_team;
+    while (ISteam(uteam))
+      {
+      (void)presort_team_numbers(uteam);
+      if (!tprintf("\n%s %s\n", uteam->td_name, (uteam->td_info) ? uteam->td_info : ""))
+        return (1);
+      for (j = 0; j < sort_ptr_len; j++)
+        if (!tprintf(" %03d - %s\n", sort_ptr[j]->comp_number, sort_ptr[j]->name))
+          return (1);
+      uteam = uteam->td_next;
+      }
+    return (1);
+    }
   if (open_printer(print_file, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r))
     {
     uteam = first_team;
