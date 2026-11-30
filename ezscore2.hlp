@@ -220,9 +220,9 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  FINAL [-0|-1|-2] [filename]   write the final meet report: -0 one
  combined list, -1 one line per competitor (default), -2 two lines.
 'FOPen'
- FOPen <filename>   open a file and echo report output to it, as PRInt
- does for the printer; FCLose closes it.  An existing file is replaced
- only after you confirm.  FOPen never starts a print job: use PRInt on
+ FOPen [-APPend] <filename>   open a file and echo report output to it,
+ as PRInt does for the printer; FCLose closes it.  An existing file is
+ replaced only after you confirm; with -APPend it is added to instead.  FOPen never starts a print job: use PRInt on
  for the printer.  The d, t and e listings are echoed to the file too.
 'LABEL'
  LABEL <div#>[.sub] <places> [event#]   print award labels for a

@@ -809,7 +809,15 @@ int process_keyword(char *line)
     else if (++r_val && (!strncmp(lower, "fopen", MAX(strlen(lower), 3))))
       { /* 2.0: FOPen <filename> echoes output to a file (the printer is PRInt) */
       char  qn[96];
-      if (!gettoken(line, token, &j, 0))
+      extern int open_append;
+      int   app = 0, havename;
+      havename = gettoken(line, token, &j, 0);
+      if (havename && !strncasecmp(token, "-app", MAX(strlen(token), 4)))
+        {
+        app = 1;
+        havename = gettoken(line, token, &j, 0);
+        }
+      if (!havename)
         {
         (void)eprintf("File name required.\n");
         if (autohelp)
@@ -822,7 +830,10 @@ int process_keyword(char *line)
         (void)eprintf("'%s' is a printer; use PRInt on to print.  FOPen writes a file.\n", token);
         return (r_val);
         }
-      if (!open_printer(token, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r))
+      open_append = app;
+      k = open_printer(token, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r);
+      open_append = 0;
+      if (!k)
         return (r_val);
       dprint = 1;
       (void)printf(" file output == on (filename = '%s'); FCLose closes it.\n", p_fname);

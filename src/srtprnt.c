@@ -803,6 +803,8 @@ int printer_is_job(void)
   return (ISfile(printer) && printer_is_pipe);
   } /* printer_is_job */
 
+int open_append = 0;   /* 1 = FOPen -APPend: add to the file instead of replacing it */
+
 int open_printer(char *new_printer, int font, int size, int ncols, int nrows)
   {
   char  queue_name[96];
@@ -896,10 +898,10 @@ int open_printer(char *new_printer, int font, int size, int ncols, int nrows)
       }
     else
       { 
-      if (!check_overwrite(p_fname))
+      if (!open_append && !check_overwrite(p_fname))
         return(0);
-      if ((printer = fopen(p_fname, "w")) != NULL)
-        (void)printf("%s opened.\n", p_fname);
+      if ((printer = fopen(p_fname, open_append ? "a" : "w")) != NULL)
+        (void)printf("%s %s.\n", p_fname, open_append ? "opened for appending" : "opened");
       else
         printer = (FILE *) NULL;
       }
