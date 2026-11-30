@@ -1968,7 +1968,13 @@ int process_keyword(char *line)
             {
             (void)capture_sub(utoken, &i, &k);
             SETudiv(i,k);
-            if (ISdiv(udiv))
+            if (ISdiv(udiv) && (ucomp->div_info == udiv))
+              {
+              (void)printf("NOTE: competitor  %03d '%s' is already in division [%d.%d]; not moved.\n",
+                           ucomp->comp_number, ucomp->name, i, k);
+              return (r_val);
+              }
+            else if (ISdiv(udiv))
               {
               /* do the deed here */
               if (add_comp(i,k, ucomp->team_info->td_number, ucomp->team_info->td_subnumber, ucomp->name, ucomp->customno, line+j))
