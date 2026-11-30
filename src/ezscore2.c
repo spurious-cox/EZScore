@@ -370,6 +370,11 @@ int search_for(char *str)
     (void)eprintf("Search string required.\n");
     return (0);
     }
+  if ((strlen(str) < 2) && !isdigit((unsigned char) *str))
+    {
+    (void)wprintf("A search needs at least two letters.\n");
+    return (0);
+    }
   if (strspn(str, "0123456789") == strlen(str))
     { /* 2.0: digits alone are a competitor # first; names are searched only if none has it */
     num = atoi(str);

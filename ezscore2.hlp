@@ -10,9 +10,9 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  saving to the working file when no name is given).
 '/'
  [/] <text|comp#>   search competitor names.  The / is optional: text
- that is not a command is searched for.  Lists every competitor whose
- name contains the text, showing the competitor number, name, team, and
- division.  A number alone is looked up as a competitor number first;
+ that is not a command is searched for.  The text must be at least two
+ letters.  Lists every competitor whose name contains the text, showing
+ the competitor number, name, team, and division.  A number alone is looked up as a competitor number first;
  names are searched only if no competitor has it.  Reports 'No
  competitor name contains ...' when nothing matches.
  Examples:  / smith     smith     104
