@@ -655,7 +655,7 @@ int add_team(int teamno, int subteamno, char *teamname, char *info)
         (void)strcpy(uteam->td_info, info);
       }
     if (uteam->td_info && uteam->td_info[0])
-      (void)printf("NOTE: redefined team [%d] to '%s' coach \"%s\"\n", teamno, teamname, uteam->td_info);
+      (void)printf("NOTE: redefined team [%d] to '%s' coach '%s'\n", teamno, teamname, uteam->td_info);
     else
       (void)printf("NOTE: redefined team [%d] to '%s'\n", teamno, teamname);
     }
@@ -701,7 +701,7 @@ int add_team(int teamno, int subteamno, char *teamname, char *info)
       }
     teamcount++;
     if (ISchar(info) && info[0])
-      (void)printf("NOTE: team [%d] '%s' coach \"%s\" added.\n", teamno, teamname, info);
+      (void)printf("NOTE: team [%d] '%s' coach '%s' added.\n", teamno, teamname, info);
     else
       (void)printf("NOTE: team [%d] '%s' added.\n", teamno, teamname);
     }

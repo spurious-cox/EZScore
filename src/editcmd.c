@@ -84,9 +84,9 @@ void list_teams(void)
                  country_code(tm->td_name) ? " (" : "",
                  country_code(tm->td_name) ? country_code(tm->td_name) : "",
                  country_code(tm->td_name) ? ")" : "",
-                 (tm->td_info && tm->td_info[0]) ? "  coach: \"" : "",
+                 (tm->td_info && tm->td_info[0]) ? "  coach: '" : "",
                  (tm->td_info && tm->td_info[0]) ? tm->td_info : "",
-                 (tm->td_info && tm->td_info[0]) ? "\"" : "");
+                 (tm->td_info && tm->td_info[0]) ? "'" : "");
     if (list_echo)
       (void)tprintf("%s", tl);
     else
