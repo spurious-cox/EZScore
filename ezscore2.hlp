@@ -31,9 +31,15 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 '= meet setup ='
 'ALIAS'
  ALIAS [name [text]]   an alias is a short name you type in place of the
- first word of a command line.  ALIAS tt t 1 makes 'tt' run 't 1'.  With
- no arguments it lists the aliases defined.  Aliases are saved with the
- meet and in templates.
+ first word of a command line.  With no arguments it lists the aliases
+ defined; with only a name it shows that alias.  Aliases are saved with
+ the meet and in templates.
+ Quoting: when the text is a complete command, quotes are not needed:
+ ALIAS tt t 1 makes 'tt' run 't 1'.  When the text is only the start of
+ a command and more is typed after the alias, put it in double quotes,
+ keeping the trailing space: ALIAS h "help " lets 'h' show the help
+ topics and 'h alias' run 'help alias'.  Without the quotes the trailing
+ space is lost and 'h alias' becomes 'helpalias'.
 'DEFAULTfile'
  DEFAULTfile [filename]   set the file that SAVe and the quit prompt
  save into when no name is given.  With no name it shows the current
