@@ -361,7 +361,7 @@ char *my_strstr(char *source, char *part)
 /*****************************************************************************/
 int search_for(char *str)
   {
-  int   found = 0;
+  int   found = 0, num = 0;
 
   while (*str && isspace((unsigned char) *str))
     str++;
@@ -370,10 +370,12 @@ int search_for(char *str)
     (void)eprintf("Search string required.\n");
     return (0);
     }
+  if (strspn(str, "0123456789") == strlen(str))
+    num = atoi(str);                    /* 2.0: digits alone also match that exact competitor # */
   ucomp = first_comp;
   while (IScomp(ucomp))
     {
-    if (ISchar(my_strstr(ucomp->name, str)))
+    if (ISchar(my_strstr(ucomp->name, str)) || (num && ucomp->comp_number == num))
       {
       found++;
       if (!tprintf("  %03d %s of '%s' in division [%d.%d] '%s'\n",
@@ -388,7 +390,7 @@ int search_for(char *str)
     ucomp = ucomp->next_comp;
     }
   if (!found)
-    (void)printf("No competitor name contains '%s'.\n", str);
+    (void)printf("No competitor name contains '%s'%s.\n", str, num ? " and no competitor has that number" : "");
   return (found);
   } /* search_for */
 

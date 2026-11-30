@@ -9,10 +9,11 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  > [filename]       save meet data (same rules as SAVe, including
  saving to the working file when no name is given).
 '/'
- / <text>   search competitor names.  Lists every competitor whose name
- contains the text, showing the competitor number, name, team, and
- division.  Reports 'No competitor name contains ...' when nothing
- matches.  Example:  / smith
+ / <text|comp#>   search competitor names.  Lists every competitor whose
+ name contains the text, showing the competitor number, name, team, and
+ division.  A number also matches the competitor with exactly that
+ number.  Reports 'No competitor name contains ...' when nothing
+ matches.  Example:  / smith   or   / 104
 'c'
  c <custom#> <div#> <team#> <"name"> [comp#] [scores]   add a competitor.
 'd'
