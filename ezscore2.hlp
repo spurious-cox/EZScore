@@ -305,7 +305,13 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  you confirm.
 '= program ='
 'AUTOhelp'
- AUTOhelp [on|off]   show help automatically after a command error.
+ AUTOhelp [on|off]   when on (the default), a command given wrong or
+ missing arguments reports the error and then shows that command's help
+ topic, so you see the correct form at once.  When off only the error
+ message appears; HELP <topic> still shows the topic on request.  With no
+ argument AUTOhelp switches it: on becomes off, off becomes on.  The
+ setting lasts for the session and is not saved with the meet.
+ Example:  AUTOhelp off   stop the help text after errors.
 'BREak'
  BREak [on|off]   on (the default): tied competitors share a place and the
  next place is skipped (1,1,3).  off: the next place follows (1,1,2).  The

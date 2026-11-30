@@ -105,6 +105,7 @@ Try, inside the program:
   a name. A name ending `.ez` writes the old text format. `SAVe <name>`
   makes that database the one later saves go to.
 - `PRInt` with no argument switches printing on or off; `PRInt on|off [file]` sets it.
+- `AUTOhelp` with no argument switches the automatic help after command errors on or off; `AUTOhelp on|off` sets it.
 - `ROSter [-COLumns n] [-TOGether] [file]` lists a team by team roster on the screen (and the printer
   while `PRInt` is on), or into a file. `-COLumns n` sets 1 to 8 columns; on paper the
   default is as many as fit the page, and long rosters continue on more pages.

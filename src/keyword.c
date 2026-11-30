@@ -309,6 +309,8 @@ int process_keyword(char *line)
       {
       if (gettoken(line, token, &j, 0))
         autohelp = TURNONOFF(token, autohelp);
+      else
+        autohelp = !autohelp;   /* AUTOhelp alone toggles */
       (void)printf("NOTE: autohelp = %s\n", (autohelp) ? "on" : "off"); 
       return (r_val);
       } /* autohelp */
