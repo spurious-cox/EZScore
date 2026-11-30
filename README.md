@@ -111,6 +111,7 @@ Try, inside the program:
   `CLOse`; the printer is `PRInt`). The `d`, `t` and `e` listings are echoed to the file too.
 - The `t` listing shows each team's coach (the third item of `t <#> "name" "coach"`).
 - `CUSTOMno` is now `CUStom` (up to 6 letters and digits); `CATfile` is removed; `BREak` alone toggles.
+- `FINAL` prints every division that has any score, not only those with an all around.
 - `PURGE` and `QUIT` offer to save after any change to the meet: competitors, divisions, teams, events, scores or settings.
 - `PRInt` with no argument switches printing on or off; `PRInt on|off [file]` sets it.
 - `AUTOhelp` with no argument switches the automatic help after command errors on or off; `AUTOhelp on|off` sets it.

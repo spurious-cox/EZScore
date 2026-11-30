@@ -1053,6 +1053,7 @@ int print_final(char *print_file, int how_line)
   int              j, k;
   int              max_len;
   int              divisions_printed = 0;
+  int              scored;
   /* (void)printf(" print_final\n"); */
   if (!open_printer(final_print, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r))
     return (14);
@@ -1069,7 +1070,15 @@ int print_final(char *print_file, int how_line)
     if (udiv->td_members)
       {
       (void)set_div_positions(udiv->td_number, udiv->td_subnumber);
-      if ((sort_ptr_len) && (SCSCORE(0, eventcount) != 0.0)) /* avoid undone division report */
+      scored = 0;                       /* 2.0: a division prints once any competitor has any score */
+      for (j = 0; j < sort_ptr_len && !scored; j++)
+        for (k = 0; k <= eventcount; k++)
+          if (SCSCORE(j, k) != 0.0)
+            {
+            scored = 1;
+            break;
+            }
+      if ((sort_ptr_len) && (scored || how_line == ZEROLINE)) /* avoid undone division report */
         {
         switch (how_line)
           {
