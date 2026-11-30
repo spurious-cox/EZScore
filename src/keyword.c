@@ -827,7 +827,7 @@ int process_keyword(char *line)
       if (!open_printer(token, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r))
         return (r_val);
       dprint = 1;
-      (void)printf(" print == %s (filename = '%s')\n", (dprint) ? "on" : "off", p_fname); 
+      (void)printf(" file output == on (filename = '%s'); FCLose closes it.\n", p_fname);
       return (r_val);
       } /* fopen */
      
