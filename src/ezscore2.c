@@ -408,6 +408,19 @@ char *alias_get(char *input)
   return ((char *) 0);
   } /* alias_get */
 
+/* 2.0: an alias text as it would be typed: plain, or in double quotes when it   */
+/* starts or ends with a space (the quotes are then needed to keep the space)   */
+char *alias_shown(char *text)
+  {
+  static char  shown[ILEN + 4];
+  int          n = strlen(text);
+  if (n && (text[0] == ' ' || text[n - 1] == ' '))
+    (void)sprintf(shown, "\"%.*s\"", ILEN - 1, text);
+  else
+    (void)sprintf(shown, "%.*s", ILEN - 1, text);
+  return (shown);
+  } /* alias_shown */
+
 int alias_set(char *alias_text)
   {
   int        j = 0;
@@ -425,7 +438,7 @@ int alias_set(char *alias_text)
     { /* name only: display that alias if it exists */
     text = alias_get(aname);
     if (ISchar(text))
-      (void)tprintf("        alias %s '%s'\n", aname, text);
+      (void)tprintf("        alias %s %s\n", aname, alias_shown(text));
     else
       (void)eprintf("%s is not an alias.\n", aname);
     return (1);

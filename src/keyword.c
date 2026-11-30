@@ -437,7 +437,7 @@ int process_keyword(char *line)
         if (alias)  tprintf("The following alias' are defined:\n");
         while (alias)
           {
-          tprintf("        alias %s '%s'\n", alias->name, alias->text);
+          tprintf("        alias %s %s\n", alias->name, alias_shown(alias->text));
           alias = alias->next;
           }
         }
