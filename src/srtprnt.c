@@ -983,10 +983,11 @@ int presort_team_numbers(team_ptr team)
     (void)eprintf("Unable to allocate space for sorting team info.\n");
     return (0);
     }
-  sort_ptr_len = uteam->td_members;
+  sort_ptr_len = 0;
 
-  for (j = 0, ucomp = uteam->first_member; j < sort_ptr_len; j++, ucomp = ucomp->next_team)
-    sort_ptr[j] = ucomp;
+  for (j = 0, ucomp = uteam->first_member; j < uteam->td_members; j++, ucomp = ucomp->next_team)
+    if (C_VISIBLE(ucomp))               /* 2.0: hidden competitors, teams and divisions are skipped */
+      sort_ptr[sort_ptr_len++] = ucomp;
       
   if (sort_ptr_len)
     {     
@@ -1586,6 +1587,8 @@ int print_roster(char *print_file, int columns, int together)
     {
     uteam = tm;
     (void)presort_team_numbers(uteam);
+    if (!sort_ptr_len)
+      continue;                         /* a hidden team, or one with no visible competitors */
     (void)sprintf(head, "%s %s", tm->td_name, (tm->td_info) ? tm->td_info : "");
     if ((int) strlen(head) + 3 > cw)
       cw = (int) strlen(head) + 3;
