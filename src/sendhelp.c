@@ -254,6 +254,34 @@ int print_help_item(help_ptr helpitem)
   return ((helpitem != HELPNIL) ? 1 : 0);
   } /* print_help_item */
 
+/* 2.0: sort key for 'help -all': alphabetical, but a command and its opposite  */
+/* (FOPen/FCLose, ALIAS/UNALIAS, LABEL/ALABEL) are kept side by side              */
+static void help_key(help_ptr h, char *key)
+  {
+  static const char *pairs[][2] = { {"fclose", "fopen1"}, {"fopen", "fopen0"},
+                                    {"unalias", "alias1"}, {"alias", "alias0"},
+                                    {"alabel", "label1"}, {"label", "label0"} };
+  int  i;
+  strncpy(key, h->kword, 63);
+  key[63] = '\0';
+  for (i = 0; key[i]; i++)
+    key[i] = tolower((unsigned char) key[i]);
+  for (i = 0; i < 6; i++)
+    if (!strcmp(key, pairs[i][0]))
+      {
+      strcpy(key, pairs[i][1]);
+      break;
+      }
+  } /* help_key */
+
+static int help_cmp(const void *a, const void *b)
+  {
+  char  ka[64], kb[64];
+  help_key(*(help_ptr *) a, ka);
+  help_key(*(help_ptr *) b, kb);
+  return (strcmp(ka, kb));
+  } /* help_cmp */
+
 /*****************************************************************************
 /*            P R I N T _ H E L P _ T O P I C S
 /*****************************************************************************/
@@ -439,15 +467,36 @@ int send_help(char *line)
         if (!tprintf("\n"))
           return(0);
     
-        for (helper = current_help = first_help, k = 0; k < 2 ;)
+        { /* 2.0: keyword topics in alphabetical order; opposites stay together */
+        help_ptr  *sorted;
+        int        nh = 0, q;
+        helper = first_help;
+        do
           {
-          /* printf("helper->kword='%s' [%ld] len = %d \n", helper->kword, helper, helper->forlen); */
-          if (helper == first_help) k++;
-          if ((helper->forlen > 0) && (k < 2))
-            if (!print_help_item(helper))
-              return (0);
+          if (helper->forlen > 0)
+            nh++;
           helper = helper->next_help;
-          }
+          } while (helper != first_help);
+        sorted = (help_ptr *) malloc((nh + 1) * sizeof(help_ptr));
+        if (!sorted)
+          return (0);
+        nh = 0;
+        helper = first_help;
+        do
+          {
+          if (helper->forlen > 0)
+            sorted[nh++] = helper;
+          helper = helper->next_help;
+          } while (helper != first_help);
+        qsort(sorted, nh, sizeof(help_ptr), help_cmp);
+        for (q = 0; q < nh; q++)
+          if (!print_help_item(sorted[q]))
+            {
+            free(sorted);
+            return (0);
+            }
+        free(sorted);
+        }
         }
       else
         if (!print_help_item(find_help_item(htoken)))
