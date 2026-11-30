@@ -68,11 +68,13 @@ void list_teams(void)
   team_ptr tm;
   for (tm = first_team; ISteam(tm); tm = tm->td_next)
     {
-    char  tl[TLEN];
-    (void)sprintf(tl, "Team [%d] = '%s'%s%s%s\n", tm->td_number, tm->td_name,
+    char  tl[TLEN + ILEN];
+    (void)sprintf(tl, "Team [%d] = '%s'%s%s%s%s%s%s\n", tm->td_number, tm->td_name,
                  country_code(tm->td_name) ? " (" : "",
                  country_code(tm->td_name) ? country_code(tm->td_name) : "",
-                 country_code(tm->td_name) ? ")" : "");
+                 country_code(tm->td_name) ? ")" : "",
+                 (tm->td_info && tm->td_info[0]) ? "  coach: " : "",
+                 (tm->td_info && tm->td_info[0]) ? tm->td_info : "", "");
     if (list_echo)
       (void)tprintf("%s", tl);
     else
