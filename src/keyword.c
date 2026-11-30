@@ -812,7 +812,7 @@ int process_keyword(char *line)
       extern int open_append;
       int   app = 0, havename;
       havename = gettoken(line, token, &j, 0);
-      if (havename && !strncasecmp(token, "-app", MAX(strlen(token), 4)))
+      if (havename && strlen(token) >= 4 && !strncasecmp(token, "-append", strlen(token)))
         {
         app = 1;
         havename = gettoken(line, token, &j, 0);
