@@ -116,10 +116,12 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  the number to reproduce a printed rotation later; a new number gives a
  different mix.  0 or less means the number of events.  With no number it
  shows the current setting.
-'CUSTOMno'
- CUSTOMno [comp# [custom#]]   set or audit custom numbers.
- A custom number already given to another competitor is reported as a
- warning; it is never refused, and loading a file does not stop to ask.
+'CUStom'
+ CUStom [comp# [custom]]   set or audit custom IDs.  A custom ID is up
+ to 6 letters and digits; anything longer is cut off on the right and
+ reports pad shorter ones with spaces.  CUStom alone lists competitors
+ that have none.  An ID already given to another competitor is reported
+ as a warning; it is never refused.
 '= scores and standings ='
 'ABout'
  ABout c|t|d <#>    display everything about competitor #, team #,
@@ -192,9 +194,6 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  file does not change.  Without a path the file is written to ~/.EZScore2;
  without an extension .bak is appended.  With no name the working file's
  name is used with .bak.  To restore, rename the .bak to .ez2.
-'CATfile'
- CATfile <file>     show a stored file's contents (names as shown
- by LISt; ~/.EZScore2 is searched, .ez assumed without an extension).
 'DELfile'
  DELfile <file>     delete a file from ~/.EZScore2.  You are asked to
  confirm before anything is removed.
@@ -247,7 +246,7 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  LISt               list the meet files (.ez2 databases and old .ez text
  files) stored in ~/.EZScore2 that REAd and < can load.
 'PRInt'
- PRInt [on|off [filename]]   turn print echoing on or off.  With no
+ PRInt [on|off [filename]]   toggle print echoing.  With no
  argument PRInt switches it: off becomes on, on becomes off.
 'PRINTERNAME'
  PRINTERNAME [name|-list]   set where print output goes.  A name the
@@ -306,7 +305,7 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  the file's setup overrules the template's.
 '= program ='
 'AUTOhelp'
- AUTOhelp [on|off]   when on (the default), a command given wrong or
+ AUTOhelp [on|off]   toggle: when on (the default), a command given wrong or
  missing arguments reports the error and then shows that command's help
  topic, so you see the correct form at once.  When off only the error
  message appears; HELP <topic> still shows the topic on request.  With no
@@ -314,16 +313,23 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  setting lasts for the session and is not saved with the meet.
  Example:  AUTOhelp off   stop the help text after errors.
 'BREak'
- BREak [on|off]   on (the default): tied competitors share a place and the
- next place is skipped (1,1,3).  off: the next place follows (1,1,2).  The
- setting is saved with the meet and in templates.
+ BREak [on|off]   toggle how ties are numbered; BREak alone switches it.
+ on (the default): tied competitors share a place and the next place is
+ skipped.  Scores 9.5 9.5 9.0 place 1st, 1st, 3rd.
+ off: the next place follows.  The same scores place 1st, 1st, 2nd.
+ Saved with the meet and in templates.
 'CREDits'
  CREDits            display the program credits:
  EZScore2 (Competition event scoring on macOS, iOS) Version 2.0
  Tim McCoy, Mission Viejo, CA
  Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
 'CURRent'
- CURRent            display the current program states.
+ CURRent   display the current state of every setting, one per line:
+ autohelp, break, console, format, defaultfile (the working file),
+ helpfile, highscore, host, labelstyle, meet, method, password (defined
+ or not), print (on or off and the file), printername, rotate, seed,
+ screen, setup, skip, update and alias.  Nothing is changed; use it to
+ see what BREak, PRInt, AUTOhelp and the other settings are now.
 'HELP'
  HELP [topic|-all]  display help topics.
  Several commands can be typed on one line separated by ';' (a ';'

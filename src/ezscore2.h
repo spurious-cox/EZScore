@@ -51,7 +51,7 @@ EZScore (Gymnastics scoring for Personal Computers) Version 2.4
 #define MAX_TEAM_LEN    20
 #define MAX_DIV_LEN     25
 #define MAX_EVENT_LEN   13
-#define MAX_CUSTOM_LEN     8
+#define MAX_CUSTOM_LEN     6
 #define POS_LEN          8
 #define TD_BASE          0
 #define TD_LIMIT         1

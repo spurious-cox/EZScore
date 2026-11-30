@@ -671,7 +671,7 @@ int check_for_duplicates(comp_ptr cmp)
   while (IScomp(c))
     {
     if ((c != cmp) && ISchar(c->customno) && ISchar(cmp->customno) &&
-        atoi(cmp->customno) && (!strcmp(c->customno, cmp->customno)))
+        cmp->customno[0] && strcmp(cmp->customno, "0") && (!strcmp(c->customno, cmp->customno)))
       {
       int  was = pause_on_error;
       count++;
@@ -795,7 +795,7 @@ int add_comp(int div, int subdiv, int team, int subteam,
     return (0);
     }
   nc->name   = (char *) malloc(strlen(compname) + 1);
-  nc->customno = (char *) malloc(strlen(custom) + 1);
+  nc->customno = (char *) malloc(MAX_CUSTOM_LEN + 1);
   nc->scores = (double *) calloc((size_t) ((eventcount + 1) * 2),
                                  (size_t) sizeof(double));
   nc->epos   = (pos *) calloc((size_t) (eventcount + 1), (size_t) sizeof(pos));
@@ -811,7 +811,8 @@ int add_comp(int div, int subdiv, int team, int subteam,
     return (0);
     }
   (void)strcpy(nc->name, compname);
-  (void)strcpy(nc->customno, custom);
+  (void)strncpy(nc->customno, custom, MAX_CUSTOM_LEN);   /* 2.0: at most 6 characters; reports pad it */
+  nc->customno[MAX_CUSTOM_LEN] = '\0';
   nc->div_info    = newdiv;
   nc->team_info   = newteam;
   nc->mark        = 1;
@@ -2260,26 +2261,6 @@ int show_division_members(int div, int sub)
   return (about_cmd(dline, 0));
   } /* show_division_members */
 
-/* 2.4-r25: CAT shows a stored file just as unix cat would */
-static int cat_meet_file(char *name)
-  {
-  char        *path = resolve_meet_path(name, 0);
-  FILE        *f = fopen(path, "r");
-  static char  cbuf[TLEN];
-
-  if (!ISfile(f))
-    {
-    (void)eprintf("File '%s' not found.\n", path);
-    return (0);
-    }
-  paged_count = 0;
-  while (ISchar(fget_data(f, cbuf)))
-    if (!tprintf("%s\n", cbuf))
-      break;
-  (void)fclose(f);
-  return (1);
-  } /* cat_meet_file */
-
 /* 2.4-r25: DELete removes a stored file, after asking */
 static int del_meet_file(char *name)
   {
@@ -2513,14 +2494,6 @@ static int dispatch(char *line)
         (void)statistics_cmd(b, j);
       else if (!strncmp(utoken, "list", MAX(strlen(utoken), 3)))
         (void)list_meet_files();
-      else if (!strncmp(utoken, "catfile", MAX(strlen(utoken), 3)))
-        { /* checked before editcmd or the leading 'c' would be taken */
-          /* as a competitor entry                                    */
-        if (gettoken(b, utoken, &j, 0))
-          (void)cat_meet_file(utoken);
-        else
-          (void)eprintf("File name required.\n");
-        }
       else if (!strncmp(utoken, "delfile", MAX(strlen(utoken), 3)))
         {
         if (gettoken(b, utoken, &j, 0))

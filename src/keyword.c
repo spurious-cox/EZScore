@@ -210,7 +210,7 @@ int process_keyword(char *line)
       return (r_val);
       } /* purge */
 
-    else if (++r_val && (!strncmp(lower, "customno", MAX(strlen(lower), 4))))
+    else if (++r_val && (!strncmp(lower, "custom", MAX(strlen(lower), 3))))
       {
       if (gettoken(line, utoken, &j, 0))
         {
@@ -224,8 +224,8 @@ int process_keyword(char *line)
             if (ucomp->customno)
               free(ucomp->customno);
             if (strlen(utoken) > MAX_CUSTOM_LEN)
-              utoken[MAX_CUSTOM_LEN] = '\0';
-            ucomp->customno = (char *) malloc((strlen(utoken) + 1));
+              utoken[MAX_CUSTOM_LEN] = '\0';          /* truncated on the right; reports pad it */
+            ucomp->customno = (char *) malloc(MAX_CUSTOM_LEN + 1);
             if (ucomp->customno)
               (void)strcpy(ucomp->customno, utoken);
             else
@@ -246,11 +246,11 @@ int process_keyword(char *line)
         ucomp = first_comp;
         while IScomp(ucomp) 
           {                        
-          if (!atoi(ucomp->customno))
+          if (!ucomp->customno[0] || !strcmp(ucomp->customno, "0"))
             {
             if (!tvar)
               {
-              if (!tprintf("\n%20s  #      CUSTOMNO     %s\n", "Team Name", "Competitor"))
+              if (!tprintf("\n%20s  #      CUSTOM       %s\n", "Team Name", "Competitor"))
                 return(r_val);
               if (!tprintf("%20s ---     ------     %s\n", "---------", "----------"))
                 return(r_val);
@@ -263,7 +263,7 @@ int process_keyword(char *line)
           }
         }
       return (r_val);
-      } /* customno */
+      } /* custom */
 
     else if (++r_val && (!strncmp(lower, "range", MAX(strlen(lower), 4))))
       {
@@ -291,6 +291,8 @@ int process_keyword(char *line)
       {
       if (gettoken(line, token, &j, 0))
         breakit = TURNONOFF(token, breakit);
+      else
+        breakit = !breakit;     /* BREak alone toggles */
       (void)printf("NOTE: break    = %s\n", (breakit) ? "on" : "off"); 
       return (r_val);
       } /* break */
