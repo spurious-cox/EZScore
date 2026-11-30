@@ -220,6 +220,7 @@ int process_keyword(char *line)
           {
           if (gettoken(line, utoken, &j, 0))
             {
+            needs_to_update = 1;
             if (ucomp->customno)
               free(ucomp->customno);
             if (strlen(utoken) > MAX_CUSTOM_LEN)
@@ -329,6 +330,7 @@ int process_keyword(char *line)
       if (gettoken(line, token, &j, 0))
         {
         method_given = 1;
+        needs_to_update = 1;
         k = atoi(token);
         method = (k == AMETHOD) ? AMETHOD : 
           (k == EMETHOD) ? EMETHOD :
@@ -700,6 +702,7 @@ int process_keyword(char *line)
       {
       if (gettoken(line, token, &j, 0))
         {
+        needs_to_update = 1;
         if (host_location)
           free(host_location);
         host_location = (char *) malloc((strlen(token) + 1));
@@ -716,6 +719,7 @@ int process_keyword(char *line)
       {
       if (gettoken(line, token, &j, 0))
         {
+        needs_to_update = 1;
         if (meet_title)
           free(meet_title);
         meet_title = (char *) malloc((strlen(token) + 1));
@@ -731,7 +735,10 @@ int process_keyword(char *line)
     else if (++r_val && (!strncmp(lower, "highscore", MAX(strlen(lower), 4))))
       {
       if (gettoken(line, token, &j, 0))
+        {
         highscore = (double) atof(token);
+        needs_to_update = 1;
+        }
       (void)printf("NOTE: highscore = '%f'\n", highscore);
       return (r_val);
       } /* highscore */
@@ -857,7 +864,10 @@ int process_keyword(char *line)
     else if (++r_val && (!strncmp(lower, "seed", MAX(strlen(lower), 4))))
       {
       if (gettoken(line, token, &j, 0))
+        {
         seed_value = atoi(token);
+        needs_to_update = 1;
+        }
       seed_value = (seed_value <= 0) ? eventcount : seed_value ;
       (void)printf("NOTE: seed == %d\n", seed_value); 
       return (r_val);
@@ -866,7 +876,10 @@ int process_keyword(char *line)
     else if (++r_val && (!strncmp(lower, "rotate", MAX(strlen(lower), 6))))
       {
       if (gettoken(line, token, &j, 0))
+        {
         rotate_count = atoi(token);
+        needs_to_update = 1;
+        }
       rotate_count = (rotate_count <= 0) ? eventcount : rotate_count ;
       (void)printf("NOTE: rotate == %d\n", rotate_count); 
       return (r_val);
@@ -1957,7 +1970,7 @@ int process_keyword(char *line)
               {
               /* do the deed here */
               if (add_comp(i,k, ucomp->team_info->td_number, ucomp->team_info->td_subnumber, ucomp->name, ucomp->customno, line+j))
-                {}
+                needs_to_update = 1;
               else
                 {}
               }
@@ -2002,7 +2015,10 @@ int process_keyword(char *line)
              (void)send_help("nonzeros");
            }
         else
+           {
            scan_for_non_zeros(non_zeros);
+           needs_to_update = 1;
+           }
         }
       return (r_val);
       } /* break */

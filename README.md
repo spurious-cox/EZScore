@@ -109,6 +109,7 @@ Try, inside the program:
   that could be saved as one.
 - `FOPen [-APPend] <file>` echoes (`-APPend` adds to an existing file instead of replacing it) report output to a file and `FCLose` closes it (they replace `OPEn` and
   `CLOse`; the printer is `PRInt`). The `d`, `t` and `e` listings are echoed to the file too.
+- `PURGE` and `QUIT` offer to save after any change to the meet: competitors, divisions, teams, events, scores or settings.
 - `PRInt` with no argument switches printing on or off; `PRInt on|off [file]` sets it.
 - `AUTOhelp` with no argument switches the automatic help after command errors on or off; `AUTOhelp on|off` sets it.
 - `ROSter [-COLumns n] [-TOGether] [file]` lists a team by team roster on the screen (and the printer

@@ -133,6 +133,7 @@ int editcmd(char *input)
         (void)delete_team_member(ucomp);
         (void)printf("Competitor  %03d '%s' is scratched.\n", j, ucomp->name) ;
         (void)delete_comp_member(ucomp);
+        needs_to_update = 1;
         }  
       else 
         (void)eprintf("Competitor  %03d is not found.\n", j) ;
@@ -218,6 +219,7 @@ int editcmd(char *input)
         if (m > 0) 
           {
           comps_noted++;
+          needs_to_update = 1;
           (void)printf("NOTE: Added  [c %03d] [d %d.%d] [t %d] '%s'\n",
                        m, k, subk, l, comp_name);
           }
@@ -276,6 +278,7 @@ int editcmd(char *input)
           continu = eprintf("Event title > %d characters.\n", MAX_EVENT_LEN);
         else
           {
+          needs_to_update = 1;
           if (t_int > eventcount)
             {
             eventcount = t_int;
@@ -361,6 +364,8 @@ int editcmd(char *input)
           {
           if (!add_div(t_int, t_intsub, buffer, trange))
             continu = 0;
+          else
+            needs_to_update = 1;
           }
         }
       else
@@ -423,6 +428,8 @@ int editcmd(char *input)
             team_len = m;
           if (!add_team(t_int, t_intsub, buffer, utoken))
             continu = 0;
+          else
+            needs_to_update = 1;
           }
         }
       else
