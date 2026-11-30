@@ -371,11 +371,22 @@ int search_for(char *str)
     return (0);
     }
   if (strspn(str, "0123456789") == strlen(str))
-    num = atoi(str);                    /* 2.0: digits alone also match that exact competitor # */
+    { /* 2.0: digits alone are a competitor # first; names are searched only if none has it */
+    num = atoi(str);
+    SETucomp(num);
+    if (num && IScomp(ucomp))
+      {
+      (void)tprintf("  %03d %s of '%s' in division [%d.%d] '%s'\n",
+                    ucomp->comp_number, ucomp->name, ucomp->team_info->td_name,
+                    ucomp->div_info->td_number, ucomp->div_info->td_subnumber,
+                    ucomp->div_info->td_name);
+      return (1);
+      }
+    }
   ucomp = first_comp;
   while (IScomp(ucomp))
     {
-    if (ISchar(my_strstr(ucomp->name, str)) || (num && ucomp->comp_number == num))
+    if (ISchar(my_strstr(ucomp->name, str)))
       {
       found++;
       if (!tprintf("  %03d %s of '%s' in division [%d.%d] '%s'\n",
