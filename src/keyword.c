@@ -822,8 +822,6 @@ int process_keyword(char *line)
         (void)eprintf("'%s' is a printer; use PRInt on to print.  FOPen writes a file.\n", token);
         return (r_val);
         }
-      if (!check_overwrite(token))
-        return (r_val);
       if (!open_printer(token, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r))
         return (r_val);
       dprint = 1;
