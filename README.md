@@ -135,7 +135,7 @@ Try, inside the program:
   meet's setup as a plain text file with the `.ez2` extension that any text
   editor can change (never its competitors or scores); with no name it
   updates the template in use, after confirmation. `TEMplate -forget`
-  (or `-none`) releases the template in use, so none is defined; `TEMplate -delete <name>` deletes a template file after
+  releases the template in use, so none is defined; `TEMplate -delete <name>` deletes a template file after
   confirmation. The saved meet records the template's name. While a
   template is in use, `REAd` and `<` load a file normally: its setup
   overrules the template's where they differ, and `TEMplate -save` then

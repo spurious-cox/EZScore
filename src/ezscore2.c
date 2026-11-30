@@ -2364,7 +2364,7 @@ static int meet_file_cmd(char *line)
         else
           (void)eprintf("Template name required: TEMplate -delete <name>.\n");
         }
-      else if (!strcmp(mtoken, "-none") || !strcmp(mtoken, "-forget"))
+      else if (!strcmp(mtoken, "-forget"))
         { /* release the template: the meet no longer records one */
         if (!current_template[0])
           (void)printf("No template is defined.\n");

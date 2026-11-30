@@ -288,27 +288,21 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 'SKIp'
  SKIp [n]           labels to skip on the first label page.
 'TEMplate'
- TEMplate [file|-list|-show|-forget|-none|-save [name]|-delete <name>]   with no name: print
- the template in use, or, if none is in use, list the templates
- available.  With a name, start a new meet from that template.  -list
- always lists the templates (the one in use is marked); -show prints the
- template in use; -forget (or -none) releases the template in use, so TEMplate then
- reports that no template is defined; -delete <name> deletes a
- template file after you confirm; -save <name> writes
- the current meet's setup (events, divisions, teams, title, scoring,
- high score, competitor format, aliases; never competitors or scores) as
- a template saved as plain text with the .ez2 extension, which any text
- editor can change; -save with no name updates the template in use.  An
- existing template is replaced only after you confirm.  A bare name is
- looked up in ~/.EZScore2/templates first.  A template is any meet file
- (.ez2 or .ez; a .ez2 may be a SQLite database or plain text), normally
- without competitors.  Its setup comes with it and the template file is
- never changed by using it.  The first SAVe asks for a new name; the
- saved meet records the template's name.  While a template is in use,
- REAd and < load a file normally: the file's setup overrules the
- template's where they differ, and TEMplate -save then updates the
- template from the current setup.  Unsaved changes are discarded after
- you confirm.
+ TEMplate [name|-list|-show|-forget|-save [name]|-delete <name>]
+ A template is a meet's setup (events, divisions, teams, title, scoring,
+ aliases) with no competitors, kept as plain text in ~/.EZScore2/templates.
+ TEMplate <name>    start a new meet from a template.
+ TEMplate           show the template in use, or say none is defined and
+                    list the ones available.
+ -list              list the templates (the one in use is marked).
+ -show              print the template in use.
+ -forget            release the template in use.
+ -save [name]       write the current setup as a template; with no name
+                    update the template in use.
+ -delete <name>     delete a template file.
+ Replacing or deleting a template asks first.  A saved meet records its
+ template; while one is in use REAd and < still load files normally and
+ the file's setup overrules the template's.
 '= program ='
 'AUTOhelp'
  AUTOhelp [on|off]   when on (the default), a command given wrong or
