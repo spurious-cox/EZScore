@@ -56,7 +56,7 @@ void list_divisions(void)
   div_ptr dv;
   if (!ISdiv(first_div))
     {
-    (void)printf("No division is currently defined.  Define one with: d <#> \"title\", or load a meet with REAd <file> or < <file>.\n");
+    (void)printf("Divisions are undefined ( REAd <ez2 file> or < <ez2 file>)\n");
     return;
     }
   for (dv = first_div; ISdiv(dv); dv = dv->td_next)
@@ -73,7 +73,7 @@ void list_teams(void)
   team_ptr tm;
   if (!ISteam(first_team))
     {
-    (void)printf("No team is currently defined.  Define one with: t <#> \"title\", or load a meet with REAd <file> or < <file>.\n");
+    (void)printf("Teams are undefined ( REAd <ez2 file> or < <ez2 file>)\n");
     return;
     }
   for (tm = first_team; ISteam(tm); tm = tm->td_next)
