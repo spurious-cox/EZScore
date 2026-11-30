@@ -381,8 +381,8 @@ int search_for(char *str)
     SETucomp(num);
     if (num && IScomp(ucomp))
       {
-      (void)tprintf("  %03d %s of '%s' in division [%d.%d] '%s'\n",
-                    ucomp->comp_number, ucomp->name, ucomp->team_info->td_name,
+      (void)tprintf("  %03d %s of t[%d] '%s' in d[%d.%d] '%s'\n",
+                    ucomp->comp_number, ucomp->name, ucomp->team_info->td_number, ucomp->team_info->td_name,
                     ucomp->div_info->td_number, ucomp->div_info->td_subnumber,
                     ucomp->div_info->td_name);
       return (1);
@@ -394,9 +394,10 @@ int search_for(char *str)
     if (ISchar(my_strstr(ucomp->name, str)))
       {
       found++;
-      if (!tprintf("  %03d %s of '%s' in division [%d.%d] '%s'\n",
+      if (!tprintf("  %03d %s of t[%d] '%s' in d[%d.%d] '%s'\n",
                    ucomp->comp_number,
                    ucomp->name,
+                   ucomp->team_info->td_number,
                    ucomp->team_info->td_name,
                    ucomp->div_info->td_number,
                    ucomp->div_info->td_subnumber,
