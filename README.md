@@ -113,6 +113,7 @@ Try, inside the program:
 - `CUSTOMno` is now `CUStom` (up to 6 letters and digits); `CATfile` is removed; `BREak` alone toggles.
 - `FINAL` prints every division that has any score, not only those with an all around.
 - `VISible` is replaced by `HIDe` and `UNHIDe` (each takes `-all`, `d`, `t` or competitor numbers; `HIDe ?` lists what is hidden).
+- Text that is not a command (`Cora`) or a lone number (`111`) is searched for, as `/ Cora`.
 - `PURGE` and `QUIT` offer to save after any change to the meet: competitors, divisions, teams, events, scores or settings.
 - `PRInt` with no argument switches printing on or off; `PRInt on|off [file]` sets it.
 - `AUTOhelp` with no argument switches the automatic help after command errors on or off; `AUTOhelp on|off` sets it.

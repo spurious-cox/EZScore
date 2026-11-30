@@ -2524,6 +2524,16 @@ static int dispatch(char *line)
       { /* score entry for a competitor */
       j = 0;
       (void)gettoken(b, utoken, &j, 0);
+      { /* 2.0: a lone number (no scores after it) is a search, as '/ <number>' */
+      char  *rest = b + j;
+      while (*rest && isspace((unsigned char) *rest))
+        rest++;
+      if (!*rest)
+        {
+        (void)search_for(b);
+        break;
+        }
+      }
       SETucomp(atoi(utoken));
       if (IScomp(ucomp))
         (void)set_score(ucomp, b + j);
@@ -2555,6 +2565,9 @@ static int dispatch(char *line)
         (void)sprintf(ebuf, "e %s", b + j);
         (void)editcmd(ebuf);
         }
+      else if ((strlen(utoken) > 1) && (utoken[0] != '#') && (utoken[0] != '?') &&
+               !(strlen(utoken) >= 4 && !strncmp("fields", utoken, strlen(utoken))))
+        (void)search_for(b);    /* 2.0: not a command: search for it, as '/ <text>' */
       else
         (void)editcmd(b); /* handles ? # c d e t x and reports the rest */
       }
