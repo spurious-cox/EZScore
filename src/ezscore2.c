@@ -1757,7 +1757,7 @@ static void show_template(void)
 
   if (!current_template[0])
     {
-    (void)printf("No template in use.  TEMplate -list shows the templates available; TEMplate <name> starts a new meet from one.\n");
+    (void)printf("No template is defined.  TEMplate -list shows the templates available; TEMplate <name> starts a new meet from one.\n");
     return;
     }
   (void)strcpy(tpath, current_template);
@@ -2364,11 +2364,16 @@ static int meet_file_cmd(char *line)
         else
           (void)eprintf("Template name required: TEMplate -delete <name>.\n");
         }
-      else if (!strcmp(mtoken, "-none"))
-        {
-        current_template[0] = '\0';
-        needs_to_update = 1;
-        (void)printf("Template link removed; reading a file now loads its setup as well.\n");
+      else if (!strcmp(mtoken, "-none") || !strcmp(mtoken, "-forget"))
+        { /* release the template: the meet no longer records one */
+        if (!current_template[0])
+          (void)printf("No template is defined.\n");
+        else
+          {
+          current_template[0] = '\0';
+          needs_to_update = 1;
+          (void)printf("Template forgotten: no template is defined now; reading a file loads its setup as well.\n");
+          }
         }
       else
         (void)template_meet_file(mtoken);
@@ -2379,7 +2384,10 @@ static int meet_file_cmd(char *line)
       (void)printf("TEMplate -list shows the templates available.\n");
       }
     else
+      {
+      (void)printf("No template is defined.\n");
       list_templates();
+      }
     return (1);
     }
   if (!strncmp(mtoken, "read", MAX(strlen(mtoken), 3)))

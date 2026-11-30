@@ -129,13 +129,13 @@ Try, inside the program:
   `~/.EZScore2/templates` first. Its events, divisions, teams, competitor
   format, aliases, title and high score come with it, the template file is
   never changed by using it, and the first `save` asks for a new name.
-  `TEMplate` alone prints the template in use or, if none, lists the
+  `TEMplate` alone prints the template in use or, if none is defined, says so and lists the
   templates available; `TEMplate -list` always lists them (marking the one
   in use). `TEMplate -save <name>` makes a template from the current
   meet's setup as a plain text file with the `.ez2` extension that any text
   editor can change (never its competitors or scores); with no name it
-  updates the template in use, after confirmation. `TEMplate -none`
-  removes the link; `TEMplate -delete <name>` deletes a template file after
+  updates the template in use, after confirmation. `TEMplate -forget`
+  (or `-none`) releases the template in use, so none is defined; `TEMplate -delete <name>` deletes a template file after
   confirmation. The saved meet records the template's name. While a
   template is in use, `REAd` and `<` load a file normally: its setup
   overrules the template's where they differ, and `TEMplate -save` then
