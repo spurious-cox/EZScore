@@ -565,12 +565,14 @@
   [self.window setFrameAutosaveName:@"EZScore2Main"];
 
   [self.window makeKeyAndOrderFront:nil];
+  { /* where the command field was last time; read before anything re-places it */
+  NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
+  NSString *savedTerm = [ud stringForKey:@"termMode"] ?: @"top";
+  self.dockMode = [[ud stringForKey:@"dockMode"] isEqualToString:@"bottom"] ? @"bottom" : @"top";
+  self.termMode = savedTerm;
   if ([self mono] && self.fontSize != 13.0)
     [self setTextSize:self.fontSize];             /* the size used last time */
-  { /* where the command field was last time */
-  NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
-  self.dockMode = [[ud stringForKey:@"dockMode"] isEqualToString:@"bottom"] ? @"bottom" : @"top";
-  [self placeEntry:[ud stringForKey:@"termMode"] ?: @"top"];
+  [self placeEntry:savedTerm];
   }
   [self addTitleBarMarks];
   [self.window makeFirstResponder:self.input];
