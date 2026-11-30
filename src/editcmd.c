@@ -54,6 +54,11 @@ static int list_echo = 0;   /* 1 = d and t commands also write to the print file
 void list_divisions(void)
   {
   div_ptr dv;
+  if (!ISdiv(first_div))
+    {
+    (void)printf("No division is currently defined.  Define one with: d <#> \"title\", or load a meet with REAd <file> or < <file>.\n");
+    return;
+    }
   for (dv = first_div; ISdiv(dv); dv = dv->td_next)
     {
     if (list_echo)
@@ -66,6 +71,11 @@ void list_divisions(void)
 void list_teams(void)
   {
   team_ptr tm;
+  if (!ISteam(first_team))
+    {
+    (void)printf("No team is currently defined.  Define one with: t <#> \"title\", or load a meet with REAd <file> or < <file>.\n");
+    return;
+    }
   for (tm = first_team; ISteam(tm); tm = tm->td_next)
     {
     char  tl[TLEN + ILEN];
