@@ -195,9 +195,6 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 'CATfile'
  CATfile <file>     show a stored file's contents (names as shown
  by LISt; ~/.EZScore2 is searched, .ez assumed without an extension).
-'CLOse'
- CLOse [printer]    close the print file; a print job started with
- 'open printer' prints its pages now.
 'DELfile'
  DELfile <file>     delete a file from ~/.EZScore2.  You are asked to
  confirm before anything is removed.
@@ -216,9 +213,17 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  named file as plain text.  With no file name the template in use is shown
  on the screen; if no template is defined, the setup that could be saved as
  a template is shown instead.
+'FCLose'
+ FCLose   close the print file opened by FOPen.  Output is no longer
+ echoed to it.  To end a print job to the printer use PRInt off.
 'FINAL'
  FINAL [-0|-1|-2] [filename]   write the final meet report: -0 one
  combined list, -1 one line per competitor (default), -2 two lines.
+'FOPen'
+ FOPen <filename>   open a file and echo report output to it, as PRInt
+ does for the printer; FCLose closes it.  An existing file is replaced
+ only after you confirm.  FOPen never starts a print job: use PRInt on
+ for the printer.
 'LABEL'
  LABEL <div#>[.sub] <places> [event#]   print award labels for a
  division: one label for each competitor placing in the top <places>.
@@ -241,10 +246,6 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
 'LISt'
  LISt               list the meet files (.ez2 databases and old .ez text
  files) stored in ~/.EZScore2 that REAd and < can load.
-'OPEn'
- OPEn [filename]    open a print file; output is echoed to it.
- OPEn printer       start a print job; output is captured and the
- pages (8.5 x 11 portrait) print when the job is closed.
 'PRInt'
  PRInt [on|off [filename]]   turn print echoing on or off.  With no
  argument PRInt switches it: off becomes on, on becomes off.

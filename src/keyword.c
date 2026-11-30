@@ -806,27 +806,44 @@ int process_keyword(char *line)
       return (r_val);
       } /* print */
 
-    else if (++r_val && (!strncmp(lower, "open", MAX(strlen(lower), 3))))
-      {
-      dprint = 1;
-      if (gettoken(line, token, &j, 0))
+    else if (++r_val && (!strncmp(lower, "fopen", MAX(strlen(lower), 3))))
+      { /* 2.0: FOPen <filename> echoes output to a file (the printer is PRInt) */
+      char  qn[96];
+      if (!gettoken(line, token, &j, 0))
         {
-        if (!open_printer(token, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r))
-          return(r_val);
+        (void)eprintf("File name required.\n");
+        if (autohelp)
+          (void)send_help("fopen");
+        return (r_val);
         }
-      else
-        (void)open_printer(printer_name, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r);
+      if (!strcmp(token, "printer") || !strcmp(token, "lpr") ||
+          (cups_resolve(token, qn, 0) && !strcmp(qn, token)))
+        {
+        (void)eprintf("'%s' is a printer; use PRInt on to print.  FOPen writes a file.\n", token);
+        return (r_val);
+        }
+      if (!check_overwrite(token))
+        return (r_val);
+      if (!open_printer(token, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r))
+        return (r_val);
+      dprint = 1;
       (void)printf(" print == %s (filename = '%s')\n", (dprint) ? "on" : "off", p_fname); 
       return (r_val);
-      }
+      } /* fopen */
      
-    else if (++r_val && (!strncmp(lower, "close", MAX(strlen(lower), 3))))
-      {
-      dprint = 0;
-      (void)open_printer((char *) NULL, 0, 0, 0, 0);
-      (void)printf(" print == %s (filename = '%s')\n", (dprint) ? "on" : "off", p_fname); 
+    else if (++r_val && (!strncmp(lower, "fclose", MAX(strlen(lower), 3))))
+      { /* 2.0: FCLose closes the file FOPen opened */
+      if (printer_is_job())
+        (void)printf("Output is going to the printer; PRInt off ends the job.\n");
+      else if (!p_fname[0])
+        (void)printf("No print file is open.\n");
+      else
+        {
+        dprint = 0;
+        (void)open_printer((char *) NULL, 0, 0, 0, 0);
+        }
       return (r_val);
-      } /* close */
+      } /* fclose */
 
     else if (++r_val && (!strncmp(lower, "seed", MAX(strlen(lower), 4))))
       {

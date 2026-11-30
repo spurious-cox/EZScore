@@ -45,6 +45,7 @@ int write_template_text (char *filename);
 int show_template_setup (void);
 int export_meet_text    (char *filename, int setup, int scores);
 int  cups_resolve (char *name, char *queue, int say);
+int  printer_is_job (void);
 void cups_list (void);
 void save_printer_name (void);
 void load_printer_name (void);

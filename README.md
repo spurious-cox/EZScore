@@ -88,10 +88,10 @@ Try, inside the program:
   than values (an original 1993 bug), making the mode/median statistics
   unreliable; fixed in r2.
 - Default printer name remains `lpt1` (output simply goes to a file of
-  that name on macOS).  The name `printer` is special: `open printer`
+  that name on macOS).  The name `printer` is special: `PRInt on`
   (or `printername printer` to make it the default) pipes print output
   to the macOS print spooler formatted for 8.5 x 11 portrait pages --
-  e.g. `open printer` / `coach 1` / `close printer`, or
+  e.g. `PRInt on` / `coach 1` / `PRInt off`, or
   `final printer`, `roster printer`.  Pages print when the job closes.
   `printername <queue>` selects a system print queue by name, spelled loosely
   (`printername ET-3850`); `printername -list` shows the queues. Then
@@ -107,6 +107,8 @@ Try, inside the program:
 - `EXPort -template [file]` writes the setup a template holds (no competitors or scores) to
   the named file; with no name it shows the template in use, or, if none is defined, the setup
   that could be saved as one.
+- `FOPen <file>` echoes report output to a file and `FCLose` closes it (they replace `OPEn` and
+  `CLOse`; the printer is `PRInt`).
 - `PRInt` with no argument switches printing on or off; `PRInt on|off [file]` sets it.
 - `AUTOhelp` with no argument switches the automatic help after command errors on or off; `AUTOhelp on|off` sets it.
 - `ROSter [-COLumns n] [-TOGether] [file]` lists a team by team roster on the screen (and the printer

@@ -797,6 +797,12 @@ static int finish_print_job(FILE *f)
   return (sent);
   } /* finish_print_job */
 
+/* 2.0: true while output goes to a print job (printer) rather than a file */
+int printer_is_job(void)
+  {
+  return (ISfile(printer) && printer_is_pipe);
+  } /* printer_is_job */
+
 int open_printer(char *new_printer, int font, int size, int ncols, int nrows)
   {
   char  queue_name[96];
