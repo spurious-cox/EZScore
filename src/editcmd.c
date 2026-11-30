@@ -49,21 +49,35 @@
 /* 2.0: the d and t listings; also shown before the first competitor is added */
 int comps_noted = 0;     /* competitors announced since a file load began */
 
+static int list_echo = 0;   /* 1 = d and t commands also write to the print file */
+
 void list_divisions(void)
   {
   div_ptr dv;
   for (dv = first_div; ISdiv(dv); dv = dv->td_next)
-    (void)printf("Division [%d.%d] = '%s'\n", dv->td_number, dv->td_subnumber, dv->td_name);
+    {
+    if (list_echo)
+      (void)tprintf("Division [%d.%d] = '%s'\n", dv->td_number, dv->td_subnumber, dv->td_name);
+    else
+      (void)printf("Division [%d.%d] = '%s'\n", dv->td_number, dv->td_subnumber, dv->td_name);
+    }
   } /* list_divisions */
 
 void list_teams(void)
   {
   team_ptr tm;
   for (tm = first_team; ISteam(tm); tm = tm->td_next)
-    (void)printf("Team [%d] = '%s'%s%s%s\n", tm->td_number, tm->td_name,
+    {
+    char  tl[TLEN];
+    (void)sprintf(tl, "Team [%d] = '%s'%s%s%s\n", tm->td_number, tm->td_name,
                  country_code(tm->td_name) ? " (" : "",
                  country_code(tm->td_name) ? country_code(tm->td_name) : "",
                  country_code(tm->td_name) ? ")" : "");
+    if (list_echo)
+      (void)tprintf("%s", tl);
+    else
+      (void)printf("%s", tl);
+    }
   } /* list_teams */
 
 int editcmd(char *input)
@@ -331,7 +345,9 @@ int editcmd(char *input)
       }
     else
       {
+      list_echo = 1;
       list_divisions();
+      list_echo = 0;
       break;
       }
     if (t_int > 0)
@@ -389,7 +405,9 @@ int editcmd(char *input)
       }
     else
       {
+      list_echo = 1;
       list_teams();
+      list_echo = 0;
       break;
       }
     if (t_int > 0)
