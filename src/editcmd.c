@@ -294,6 +294,8 @@ int editcmd(char *input)
           continu = eprintf("Event title > %d characters.\n", MAX_EVENT_LEN);
         else
           {
+          if (t_int <= eventcount && !strcmp(e_names[t_int - 1], buffer))
+            break;                      /* unchanged: nothing to report */
           needs_to_update = 1;
           if (t_int > eventcount)
             {
@@ -380,7 +382,7 @@ int editcmd(char *input)
           {
           if (!add_div(t_int, t_intsub, buffer, trange))
             continu = 0;
-          else
+          else if (comp_action != 2)
             needs_to_update = 1;
           }
         }
@@ -444,7 +446,7 @@ int editcmd(char *input)
             team_len = m;
           if (!add_team(t_int, t_intsub, buffer, utoken))
             continu = 0;
-          else
+          else if (comp_action != 2)
             needs_to_update = 1;
           }
         }

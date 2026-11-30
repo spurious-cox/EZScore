@@ -290,7 +290,12 @@ int process_keyword(char *line)
     else if (++r_val && (!strncmp(lower, "break", MAX(strlen(lower), 3))))
       {
       if (gettoken(line, token, &j, 0))
+        {
+        k = breakit;
         breakit = TURNONOFF(token, breakit);
+        if (k == breakit)
+          return (r_val);               /* unchanged: nothing to report */
+        }
       else
         breakit = !breakit;     /* BREak alone toggles */
       (void)printf("NOTE: break    = %s\n", (breakit) ? "on" : "off"); 
@@ -331,14 +336,17 @@ int process_keyword(char *line)
       int  method_given = 0;
       if (gettoken(line, token, &j, 0))
         {
+        int  old_method = method, old_count = team_scores_count;
         method_given = 1;
-        needs_to_update = 1;
         k = atoi(token);
         method = (k == AMETHOD) ? AMETHOD : 
           (k == EMETHOD) ? EMETHOD :
           (k == MMETHOD) ? MMETHOD : method;
         if (gettoken(line, token, &j, 0))
           team_scores_count = atoi(token);
+        if ((method == old_method) && (team_scores_count == old_count))
+          return (r_val);               /* unchanged: nothing to report */
+        needs_to_update = 1;
         }
       (void)printf("NOTE: Team scoring is based on the %s method.\n", 
         (method == AMETHOD) ? "all around" :
@@ -704,6 +712,8 @@ int process_keyword(char *line)
       {
       if (gettoken(line, token, &j, 0))
         {
+        if (host_location && !strcmp(host_location, token))
+          return (r_val);               /* unchanged: nothing to report */
         needs_to_update = 1;
         if (host_location)
           free(host_location);
@@ -721,6 +731,8 @@ int process_keyword(char *line)
       {
       if (gettoken(line, token, &j, 0))
         {
+        if (meet_title && !strcmp(meet_title, token))
+          return (r_val);               /* unchanged: nothing to report */
         needs_to_update = 1;
         if (meet_title)
           free(meet_title);
@@ -738,6 +750,8 @@ int process_keyword(char *line)
       {
       if (gettoken(line, token, &j, 0))
         {
+        if (highscore == (double) atof(token))
+          return (r_val);               /* unchanged: nothing to report */
         highscore = (double) atof(token);
         needs_to_update = 1;
         }
@@ -867,6 +881,8 @@ int process_keyword(char *line)
       {
       if (gettoken(line, token, &j, 0))
         {
+        if (seed_value == atoi(token))
+          return (r_val);               /* unchanged: nothing to report */
         seed_value = atoi(token);
         needs_to_update = 1;
         }
@@ -879,6 +895,8 @@ int process_keyword(char *line)
       {
       if (gettoken(line, token, &j, 0))
         {
+        if (rotate_count == atoi(token))
+          return (r_val);               /* unchanged: nothing to report */
         rotate_count = atoi(token);
         needs_to_update = 1;
         }

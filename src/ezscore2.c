@@ -521,8 +521,14 @@ int add_div(int divno, int subdivno, char *divname, int range)
   div_ptr  nd;
 
   SETudiv(divno, subdivno);
+  comp_action = 0;
   if (ISdiv(udiv))
     { /* redefine title (and range when given) */
+    if (!strcmp(udiv->td_name, divname) && (range <= 0 || range == udiv->td_range[TD_LIMIT]))
+      {
+      comp_action = 2;                  /* identical: nothing to change or report */
+      return (1);
+      }
     free(udiv->td_name);
     udiv->td_name = (char *) malloc(strlen(divname) + 1);
     if (!udiv->td_name)
@@ -592,8 +598,15 @@ int add_team(int teamno, int subteamno, char *teamname, char *info)
   team_ptr  nt;
 
   SETuteam(teamno, subteamno);
+  comp_action = 0;
   if (ISteam(uteam))
     { /* redefine title and info */
+    if (!strcmp(uteam->td_name, teamname) &&
+        (!ISchar(info) || !info[0] || (uteam->td_info && !strcmp(uteam->td_info, info))))
+      {
+      comp_action = 2;                  /* identical: nothing to change or report */
+      return (1);
+      }
     free(uteam->td_name);
     uteam->td_name = (char *) malloc(strlen(teamname) + 1);
     if (!uteam->td_name)
