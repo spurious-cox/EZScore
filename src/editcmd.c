@@ -46,6 +46,24 @@
 /*****************************************************************************
 /*            E D I T C M D
 /*****************************************************************************/
+/* 2.0: the d and t listings; also shown before the first competitor is added */
+static void list_divisions(void)
+  {
+  div_ptr dv;
+  for (dv = first_div; ISdiv(dv); dv = dv->td_next)
+    (void)printf("Division [%d.%d] = '%s'\n", dv->td_number, dv->td_subnumber, dv->td_name);
+  } /* list_divisions */
+
+static void list_teams(void)
+  {
+  team_ptr tm;
+  for (tm = first_team; ISteam(tm); tm = tm->td_next)
+    (void)printf("Team [%d] = '%s'%s%s%s\n", tm->td_number, tm->td_name,
+                 country_code(tm->td_name) ? " (" : "",
+                 country_code(tm->td_name) ? country_code(tm->td_name) : "",
+                 country_code(tm->td_name) ? ")" : "");
+  } /* list_teams */
+
 int editcmd(char *input)
   {
   static int          j, k, l, m, subk, subl, trange ;
@@ -175,6 +193,11 @@ int editcmd(char *input)
         m = strlen((b) ? b + 1 : comp_name);
         if (m > last_name_len)
           last_name_len = m;
+        if (!IScomp(first_comp))        /* first competitor: show the d and t listings first */
+          {
+          list_divisions();
+          list_teams();
+          }
         m = add_comp(k, subk, l, subl, comp_name, custom_num, sarray+j); /* pass remainder too */
         if (m > 0) 
           (void)printf("NOTE: Added  [c %03d] [d %d.%d] [t %d] '%s'\n",
@@ -303,12 +326,7 @@ int editcmd(char *input)
       }
     else
       {
-      udiv = first_div;
-      while (ISdiv(udiv))
-        {
-        (void)printf("Division [%d.%d] = '%s'\n", udiv->td_number, udiv->td_subnumber, udiv->td_name);
-        udiv = udiv->td_next;
-        }
+      list_divisions();
       break;
       }
     if (t_int > 0)
@@ -366,15 +384,7 @@ int editcmd(char *input)
       }
     else
       {
-      uteam = first_team;
-      while (ISteam(uteam))
-        {
-        (void)printf("Team [%d] = '%s'%s%s%s\n", uteam->td_number, uteam->td_name,
-                     country_code(uteam->td_name) ? " (" : "",
-                     country_code(uteam->td_name) ? country_code(uteam->td_name) : "",
-                     country_code(uteam->td_name) ? ")" : "");
-        uteam = uteam->td_next;
-        }
+      list_teams();
       break;
       }
     if (t_int > 0)
