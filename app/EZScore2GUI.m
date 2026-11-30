@@ -486,13 +486,13 @@
 - (void)applicationDidFinishLaunching:(NSNotification *)note
   {
   self.history = [NSMutableArray array];
-  { /* the last 25 commands persist between launches (~/.EZScore2/.history) */
+  { /* the last 100 commands persist between launches (~/.EZScore2/.history) */
   NSString *saved = [NSString stringWithContentsOfFile:[self historyPath]
                                               encoding:NSUTF8StringEncoding error:nil];
   for (NSString *l in [saved componentsSeparatedByString:@"\n"])
     if (l.length)
       [self.history addObject:l];
-  while (self.history.count > 25)
+  while (self.history.count > 100)
     [self.history removeObjectAtIndex:0];
   }
   self.historyPos = (NSInteger) self.history.count;
@@ -692,7 +692,7 @@
   if (line.length)
     { /* the last 25 commands are remembered */
     [self.history addObject:line];
-    if (self.history.count > 25)
+    if (self.history.count > 100)
       [self.history removeObjectAtIndex:0];
     [[self.history componentsJoinedByString:@"\n"] writeToFile:[self historyPath]
         atomically:YES encoding:NSUTF8StringEncoding error:nil];
