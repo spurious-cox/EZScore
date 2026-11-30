@@ -47,6 +47,7 @@
 /*            E D I T C M D
 /*****************************************************************************/
 /* 2.0: the d and t listings; also shown before the first competitor is added */
+extern int comp_action;
 int comps_noted = 0;     /* competitors announced since a file load began */
 
 static int list_echo = 0;   /* 1 = d and t commands also write to the print file */
@@ -230,10 +231,13 @@ int editcmd(char *input)
         m = add_comp(k, subk, l, subl, comp_name, custom_num, sarray+j); /* pass remainder too */
         if (m > 0) 
           {
-          comps_noted++;
-          needs_to_update = 1;
-          (void)printf("NOTE: Added  [c %03d] [d %d.%d] [t %d] '%s'\n",
-                       m, k, subk, l, comp_name);
+          if (comp_action != 2)         /* a name already in this division and team is ignored */
+            {
+            comps_noted++;
+            needs_to_update = 1;
+            (void)printf("NOTE: %s  [c %03d] [d %d.%d] [t %d] '%s'\n",
+                         (comp_action == 1) ? "Moved" : "Added", m, k, subk, l, comp_name);
+            }
           }
         else
           {

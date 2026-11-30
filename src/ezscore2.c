@@ -190,6 +190,7 @@ int                 mac_nrows_l    = 24;
 int                 mac_nrows_r    = 24;
 int                 method         = AMETHOD;
 int                 needs_to_update = 0;
+int                 comp_action     = 0;   /* add_comp: 0 added, 1 moved, 2 already there */
 int                 nonblanks      = 0;
 int                 nrows          = 24;
 int                 num_errors     = 0;
@@ -769,11 +770,18 @@ int add_comp(int div, int subdiv, int team, int subteam,
   newteam = uteam;
 
   /* an existing competitor of the same name is moved, not duplicated */
+  comp_action = 0;
   nc = first_comp;
   while (IScomp(nc) && strcmp(nc->name, compname))
     nc = nc->next_comp;
   if (IScomp(nc))
     {
+    if ((nc->div_info == newdiv) && (nc->team_info == newteam))
+      {
+      comp_action = 2;                  /* already there: nothing to do */
+      return (nc->comp_number);
+      }
+    comp_action = 1;
     (void)delete_div_member(nc);
     (void)delete_team_member(nc);
     nc->div_info  = newdiv;
@@ -782,8 +790,6 @@ int add_comp(int div, int subdiv, int team, int subteam,
     if (!insert_div_member(nc))
       return (0);
     (void)insert_team_member(nc);
-    (void)printf("NOTE: competitor  %03d '%s' moved to division [%d.%d] team [%d].\n",
-                 nc->comp_number, nc->name, div, subdiv, team);
     needs_to_update = 1;
     return (nc->comp_number);
     }

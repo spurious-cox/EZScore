@@ -1978,7 +1978,11 @@ int process_keyword(char *line)
               {
               /* do the deed here */
               if (add_comp(i,k, ucomp->team_info->td_number, ucomp->team_info->td_subnumber, ucomp->name, ucomp->customno, line+j))
+                {
                 needs_to_update = 1;
+                (void)printf("NOTE: competitor  %03d '%s' moved to division [%d.%d] team [%d].\n",
+                             ucomp->comp_number, ucomp->name, i, k, ucomp->team_info->td_number);
+                }
               else
                 {}
               }
