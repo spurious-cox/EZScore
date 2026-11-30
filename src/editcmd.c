@@ -177,8 +177,8 @@ int editcmd(char *input)
           last_name_len = m;
         m = add_comp(k, subk, l, subl, comp_name, custom_num, sarray+j); /* pass remainder too */
         if (m > 0) 
-          (void)printf("NOTE: competitor  %03d '%s' added to division [%d.%d] team [%d].\n",
-                       m, comp_name, k, subk, l);
+          (void)printf("NOTE: competitor  [c %03d] [d %d.%d] [t %d] '%s'\n",
+                       m, k, subk, l, comp_name);
         else
           {
           (void)printf("NOTE: competitor '%s' NOT added.\n", comp_name);
