@@ -1731,6 +1731,7 @@ int process_file(char *fname)
       pause_on_error = 1;
       cformat_suspend(1);               /* meet files hold canonical c lines */
       loop_on_infile = 1;
+      comps_noted = 0;
       while (loop_on_infile && (fname = fget_data(data, buffer)) != NULL)
         {
         if (*fname)
@@ -1745,6 +1746,12 @@ int process_file(char *fname)
         }
       (void) fclose(data);
       cformat_suspend(0);
+      if (comps_noted)                  /* repeat the d and t listings after the competitor notes */
+        {
+        list_divisions();
+        list_teams();
+        comps_noted = 0;
+        }
       if (err_save != num_errors)
         (void)printf("*** %d ERRORS ENCOUNTERED DURING '<' COMMAND ***\n",
                      num_errors - err_save);

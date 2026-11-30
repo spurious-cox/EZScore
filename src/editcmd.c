@@ -47,14 +47,16 @@
 /*            E D I T C M D
 /*****************************************************************************/
 /* 2.0: the d and t listings; also shown before the first competitor is added */
-static void list_divisions(void)
+int comps_noted = 0;     /* competitors announced since a file load began */
+
+void list_divisions(void)
   {
   div_ptr dv;
   for (dv = first_div; ISdiv(dv); dv = dv->td_next)
     (void)printf("Division [%d.%d] = '%s'\n", dv->td_number, dv->td_subnumber, dv->td_name);
   } /* list_divisions */
 
-static void list_teams(void)
+void list_teams(void)
   {
   team_ptr tm;
   for (tm = first_team; ISteam(tm); tm = tm->td_next)
@@ -200,8 +202,11 @@ int editcmd(char *input)
           }
         m = add_comp(k, subk, l, subl, comp_name, custom_num, sarray+j); /* pass remainder too */
         if (m > 0) 
+          {
+          comps_noted++;
           (void)printf("NOTE: Added  [c %03d] [d %d.%d] [t %d] '%s'\n",
                        m, k, subk, l, comp_name);
+          }
         else
           {
           (void)printf("NOTE: competitor '%s' NOT added.\n", comp_name);

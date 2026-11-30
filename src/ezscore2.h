@@ -260,6 +260,9 @@ typedef struct aliasinfo
   int   print_label_column   (int div, int subdiv, int places, int event);
   int   print_labels         (int div, int subdiv, int places);
   int   export_template      (char *name);
+  extern int comps_noted;
+  void  list_divisions       (void);
+  void  list_teams           (void);
   int   print_roster         (char *roster_file, int columns, int together);
   int   process_input        (double stdata);
   int   recalc_aa            (comp_ptr comp);
