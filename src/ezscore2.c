@@ -1790,6 +1790,32 @@ static void show_template(void)
   (void)fclose(f);
   } /* show_template */
 
+/* 2.0: EXPort -template [file].  With a file name the meet's setup (what a   */
+/* template holds: events, divisions, teams, title, scoring, aliases; no      */
+/* competitors or scores) is written there as plain text.  With no name the   */
+/* template in use is shown, or, when none is defined, the setup that could   */
+/* be saved as a template.                                                    */
+int export_template(char *name)
+  {
+  if (name)
+    {
+    if (!eventcount && !divcount)
+      return (eprintf("The meet has no events or divisions to write as a template.\n"));
+    if (!write_template_text(name))
+      return (0);
+    (void)printf("Template written to %s  (%d events, %d divisions, %d teams; no competitors)\n",
+                 name, eventcount, divcount, teamcount);
+    return (1);
+    }
+  if (current_template[0])
+    {
+    show_template();
+    return (1);
+    }
+  (void)tprintf("No template is defined.  This setup could be saved as one (TEMplate -save <name>\nor EXPort -template <file>):\n");
+  return (show_template_setup());
+  } /* export_template */
+
 /* 2.0: a new meet starts empty: no competitors, divisions, teams or     */
 /* events; no title, aliases or competitor format; high score back to 10; */
 /* and no working file, so the first save asks for a name.                */

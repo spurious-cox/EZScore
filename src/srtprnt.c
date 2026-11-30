@@ -2188,6 +2188,24 @@ int write_template_text(char *filename)
   return (1);
   } /* write_template_text */
 
+/* 2.0: the setup lines a template could hold, shown on the screen (and the */
+/* printer while PRInt is on)                                                 */
+int show_template_setup(void)
+  {
+  FILE *f = tmpfile();
+  char  line[TLEN];
+
+  if (!f)
+    return (0);
+  write_setup_lines(f);
+  rewind(f);
+  while (fgets(line, sizeof(line), f))
+    if (!tprintf("  %s", line))
+      break;
+  (void)fclose(f);
+  return (1);
+  } /* show_template_setup */
+
 /* 2.0: EXPort -text: the meet as plain editable text.  setup = the events, */
 /* divisions, teams and settings; scores = each competitor's scores.  The   */
 /* competitor lines are always classic order, so they read the same under   */

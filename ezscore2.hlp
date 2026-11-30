@@ -211,6 +211,11 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  load with '<' on top of a template meet (TEMplate <name>, then
  < <roster>).  The competitor lines are always in the classic order, so they
  read the same under any template.  The meet in use is not changed.
+ EXPort -template [filename]   write the setup a template holds (events,
+ divisions, teams, title, scoring, aliases; no competitors or scores) to the
+ named file as plain text.  With no file name the template in use is shown
+ on the screen; if no template is defined, the setup that could be saved as
+ a template is shown instead.
 'FINAL'
  FINAL [-0|-1|-2] [filename]   write the final meet report: -0 one
  combined list, -1 one line per competitor (default), -2 two lines.

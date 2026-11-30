@@ -1506,8 +1506,9 @@ int process_keyword(char *line)
 
     else if (++r_val && (!strncmp(lower, "export", MAX(strlen(lower), 3))))
       {
-      { /* 2.0: EXPort -text [-NOSCores] [-NOSEtup] <file> writes plain editable meet text */
-      int   text = 0, noscores = 0, nosetup = 0, bad = 0;
+      { /* 2.0: EXPort -text [-NOSCores] [-NOSEtup] <file> writes plain editable meet text; */
+      /* EXPort -template [file] writes or shows the setup a template holds             */
+      int   text = 0, noscores = 0, nosetup = 0, bad = 0, tmpl = 0;
       char  name[ILEN];
       name[0] = '\0';
       while (gettoken(line, token, &j, 0))
@@ -1516,6 +1517,8 @@ int process_keyword(char *line)
         (void)lowercase(utoken);
         if (utoken[0] != '-')
           (void)strcpy(name, token);
+        else if (strlen(utoken) >= 4 && !strncmp(utoken, "-template", strlen(utoken)))
+          tmpl = 1;
         else if (strlen(utoken) >= 2 && !strncmp(utoken, "-text", strlen(utoken)))
           text = 1;
         else if (strlen(utoken) >= 5 && !strncmp(utoken, "-noscores", strlen(utoken)))
@@ -1527,6 +1530,18 @@ int process_keyword(char *line)
         }
       if (bad)
         return (r_val);
+      if (tmpl)
+        { /* 2.0: EXPort -template [file]: the setup a template holds, to a file or the screen */
+        if (text || noscores || nosetup)
+          {
+          (void)eprintf("-template stands alone (no -text, -NOSCores or -NOSEtup).\n");
+          return (r_val);
+          }
+        if (name[0] && !check_overwrite(name))
+          return (r_val);
+        (void)export_template((name[0]) ? name : (char *) NULL);
+        return (r_val);
+        }
       if ((noscores || nosetup) && !text)
         {
         (void)eprintf("-NOSCores and -NOSEtup go with -text.\n");

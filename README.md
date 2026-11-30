@@ -104,6 +104,9 @@ Try, inside the program:
   the quit prompt) saves into that database; with none, `save` asks for
   a name. A name ending `.ez` writes the old text format. `SAVe <name>`
   makes that database the one later saves go to.
+- `EXPort -template [file]` writes the setup a template holds (no competitors or scores) to
+  the named file; with no name it shows the template in use, or, if none is defined, the setup
+  that could be saved as one.
 - `PRInt` with no argument switches printing on or off; `PRInt on|off [file]` sets it.
 - `AUTOhelp` with no argument switches the automatic help after command errors on or off; `AUTOhelp on|off` sets it.
 - `ROSter [-COLumns n] [-TOGether] [file]` lists a team by team roster on the screen (and the printer
