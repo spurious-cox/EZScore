@@ -172,18 +172,18 @@ EZScore2 2.4 help file (reconstructed June 2026; the original was lost).
  whose most recent score entry was for that event, with their scores,
  so you can proof-read a batch of entries against the score sheets.
  -initialize resets the markers so the next entries start a fresh list.
-'VISible'
- VISible ?|-all|-visible|-invisible|d ...|t ...|comp# ...   show or hide
- competitors, teams and divisions in reports and listings (hidden ones
- are skipped, for example to print one team at a time).  Each name or
- number you give is toggled.
-   ?           list the competitors that are hidden, with v (visible) or
-               i (invisible) for the competitor, team and division
-   -visible    make everything visible
-   -invisible  hide everything
-   -all        toggle every competitor
-   d <div#>... toggle divisions;  t <team#>... toggle teams
-   <comp#>...  toggle individual competitors
+'HIDe'
+ HIDe ?|-all|d <div#>...|t <team#>...|<comp#>...   hide competitors,
+ teams or divisions from reports and listings, for example to print one
+ team at a time.
+   ?           list what is hidden: v (visible) or i (hidden) for the
+               competitor, team and division
+   -all        hide everything
+   d <div#>... hide divisions;  t <team#>... hide teams
+   <comp#>...  hide individual competitors
+'UNHIDe'
+ UNHIDe -all|d <div#>...|t <team#>...|<comp#>...   show what HIDe
+ hid.  -all shows everything; the other forms are the same as HIDe.
 '= files and printing ='
 'ALABEL'
  ALABEL <comp#> [event#]   print award label(s) for one competitor.

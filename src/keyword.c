@@ -72,9 +72,11 @@ int smallest_event(void)
   return (whch);
   }
 
+static int vis_want = 0;   /* 2.0: HIDe sets 0, UNHIDe sets 1 */
+
 int toggle_comp_visibility(comp_ptr comp)
   {
-  comp->mark = (!(comp->mark));
+  comp->mark = vis_want;
   (void)printf(" %03d %s of team #%d in division [%d.%d] is now %sVisible.\n",
                 comp->comp_number, comp->name, comp->team_info->td_number, 
                 comp->div_info->td_number, comp->div_info->td_subnumber, (comp->mark) ? "" : "IN");
@@ -85,7 +87,7 @@ int toggle_comp_visibility(comp_ptr comp)
      
 int toggle_div_visibility(div_ptr div)
   {
-  div->td_mark = (!(div->td_mark));
+  div->td_mark = vis_want;
   (void)printf("Division [%d.%d] %s is now %sVisible.\n", div->td_number, div->td_subnumber, div->td_name, 
      (div->td_mark) ? "" : "IN");
   ucomp = div->first_member;
@@ -102,7 +104,7 @@ int toggle_div_visibility(div_ptr div)
   
 int toggle_team_visibility(team_ptr team)
   {
-  team->td_mark = (!(team->td_mark));
+  team->td_mark = vis_want;
   (void)printf("Team '%s' [%d] is now %sVisible.\n",team->td_name,  team->td_number, (team->td_mark) ? "" : "IN");
   ucomp = team->first_member;
   if (team->td_mark)
@@ -1791,8 +1793,10 @@ int process_keyword(char *line)
         }
       return (r_val);
       } /* manual */
-    else if (++r_val && (!strncmp(lower, "visible", MAX(strlen(lower), 3))))
-      {
+    else if (++r_val && (!strncmp(lower, "hide", MAX(strlen(lower), 3)) ||
+                         !strncmp(lower, "unhide", MAX(strlen(lower), 3))))
+      { /* 2.0: HIDe and UNHIDe replace the VISible toggle */
+      vis_want = (lower[0] == 'u');
       k = j;
       if (gettoken(line, utoken, &j, 0))
         {
@@ -1819,9 +1823,9 @@ int process_keyword(char *line)
             }
           break;
         case '-':
-          if ((!strcmp(utoken,"-visible")) || (!strcmp(utoken,"-invisible")))
-            {
-            l = (!strcmp(utoken,"-visible"));
+          if (!strcmp(utoken, "-all"))
+            { /* every team, division and competitor */
+            l = vis_want;
             uteam = first_team;
             while ISteam(uteam) 
               {
@@ -1843,15 +1847,7 @@ int process_keyword(char *line)
             (void)printf("NOTE: ALL teams, divisions, and competitors are %sVISIBLE.\n", (l) ? "" : "IN");
             }
           else
-          if (!strcmp(utoken,"-all")) /* just toggle competitors */
-            {
-            ucomp = first_comp;
-            while IScomp(ucomp) 
-              {
-              (void) toggle_comp_visibility(ucomp);
-              ucomp = ucomp->next_comp;
-              }
-            }
+            (void)eprintf("Invalid request in '%s'. (ignored)\n", utoken);
           break;
         case 'd':
           l = 0;
@@ -1896,7 +1892,7 @@ int process_keyword(char *line)
             {
             (void)eprintf("Division information expected and not found in '%s'.\n", line);
             if (autohelp)
-              (void)send_help("visible");
+              (void)send_help(vis_want ? "unhide" : "hide");
             }
           break;
         case 't':
@@ -1941,7 +1937,7 @@ int process_keyword(char *line)
             {
             (void)eprintf("Team information expected and not found in '%s'.\n", line);
             if (autohelp)
-              (void)send_help("visible");
+              (void)send_help(vis_want ? "unhide" : "hide");
             }
           break;
         default:
@@ -1966,7 +1962,7 @@ int process_keyword(char *line)
         {
         (void)eprintf("Token expected following '%s'.\n", line);
         if (autohelp)
-          (void)send_help("visible");
+          (void)send_help(vis_want ? "unhide" : "hide");
         }
       return (r_val);
       }

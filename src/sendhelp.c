@@ -260,13 +260,14 @@ static void help_key(help_ptr h, char *key)
   {
   static const char *pairs[][2] = { {"fclose", "fopen1"}, {"fopen", "fopen0"},
                                     {"unalias", "alias1"}, {"alias", "alias0"},
-                                    {"alabel", "label1"}, {"label", "label0"} };
+                                    {"alabel", "label1"}, {"label", "label0"},
+                                    {"unhide", "hide1"}, {"hide", "hide0"} };
   int  i;
   strncpy(key, h->kword, 63);
   key[63] = '\0';
   for (i = 0; key[i]; i++)
     key[i] = tolower((unsigned char) key[i]);
-  for (i = 0; i < 6; i++)
+  for (i = 0; i < 8; i++)
     if (!strcmp(key, pairs[i][0]))
       {
       strcpy(key, pairs[i][1]);
