@@ -1,5 +1,5 @@
 /*****************************************************************************
-/*   meetdb.c -- EZScore2 2.0: a meet is a SQLite database.
+/*   meetdb.c -- EZScore 2.0: a meet is a SQLite database.
 /*
 /*   meetdb_save() writes the engine's meet (events, divisions, teams,
 /*   competitors, scores, meet settings, aliases) into one SQLite file.
@@ -14,7 +14,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <sqlite3.h>
-#include "ezscore2.h"
+#include "ezscore.h"
 #include "editcmd.h"
 #include "sendhelp.h"
 #include "keyword.h"
@@ -22,7 +22,7 @@
 #include "srtprnt.h"
 #include "meetdb.h"
 #include "cformat.h"
-#include "ezscore2.ext"
+#include "ezscore.ext"
 
 #define SCHEMA_VERSION "1"
 
@@ -220,7 +220,7 @@ int meetdb_load(char *filename)
   sqlite3       *db = NULL;
   sqlite3_stmt  *st;
   FILE          *f;
-  char           script[] = "/tmp/ezscore2_load_XXXXXX";
+  char           script[] = "/tmp/ezscore_load_XXXXXX";
   char           cmd[TLEN * 2];
   int            fd, rc;
 
@@ -228,7 +228,7 @@ int meetdb_load(char *filename)
       sqlite3_prepare_v2(db, "SELECT value FROM meta WHERE key='schema_version'", -1, &st, NULL) != SQLITE_OK ||
       sqlite3_step(st) != SQLITE_ROW)
     {
-    (void)eprintf("'%s' is not an EZScore2 meet file.\n", filename);
+    (void)eprintf("'%s' is not an EZScore meet file.\n", filename);
     sqlite3_close(db);
     return (0);
     }
