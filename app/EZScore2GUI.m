@@ -656,6 +656,23 @@
 
 - (void)appendOutput:(NSString *)s
   {
+  /* the engine offers a corrected command as a line "\001EDIT <text>": it goes   */
+  /* into the command field for resubmitting and is not shown in the output     */
+  NSRange er = [s rangeOfString:@"\001EDIT "];
+  if (er.location != NSNotFound)
+    {
+    NSRange nl = [s rangeOfString:@"\n" options:0
+                            range:NSMakeRange(er.location, s.length - er.location)];
+    NSUInteger textEnd = (nl.location == NSNotFound) ? s.length : nl.location;
+    NSUInteger lineEnd = (nl.location == NSNotFound) ? s.length : nl.location + 1;
+    NSString *fix = [s substringWithRange:NSMakeRange(er.location + 6, textEnd - (er.location + 6))];
+    s = [s stringByReplacingCharactersInRange:NSMakeRange(er.location, lineEnd - er.location)
+                                   withString:@""];
+    self.input.stringValue = fix;
+    [self.window makeFirstResponder:self.input];
+    NSText *ed = [self.input currentEditor];
+    ed.selectedRange = NSMakeRange(fix.length, 0);
+    }
   NSAttributedString *a = [[NSAttributedString alloc]
       initWithString:s attributes:@{ NSFontAttributeName : [self mono],
                                     NSParagraphStyleAttributeName : [self tabStyle] }];
