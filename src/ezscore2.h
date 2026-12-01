@@ -208,6 +208,7 @@ typedef struct aliasinfo
   char *alias_get            (char *input);
   int   alias_set            (char *alias_text);
   char *alias_shown          (char *text);
+  int   unalias              (char *token);
   int   allocate_space       (int elements);
   int   biggest_team         (void);
   int   capture_sub          (char *token, int *item, int *sub);

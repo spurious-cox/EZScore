@@ -27,7 +27,6 @@
 #include "sendhelp.h"
 #include "ezstat.h"
 #include "srtprnt.h"
-#include "missing_decls.h"
 
 /*****************************************************************************
 /*
