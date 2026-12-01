@@ -153,9 +153,10 @@ Try, inside the program:
 
 ## Reports and printing
 
-- The default printer name is `lpt1`; output simply goes to a file of that
-  name. The name `printer` pipes print output to the macOS print spooler
-  formatted for 8.5 x 11 portrait pages: `PRInt on`, a report such as
+- Printing goes to the printer last chosen with `PRINTERNAME`, which is
+  remembered between sessions; before any choice, output goes to a file
+  called `lpt1`. The name `printer` pipes print output to the macOS print
+  spooler formatted for 8.5 x 11 portrait pages: `PRInt on`, a report such as
   `coach 1`, then `PRInt off`, or `final printer`. Pages print when the job
   closes. `printername <queue>` selects a system print queue by name,
   spelled loosely (`printername ET-3850`); `printername -list` shows the
