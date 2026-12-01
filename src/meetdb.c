@@ -193,7 +193,6 @@ static int save_db(char *filename, int setup_only)
   } /* save_db */
 
 int meetdb_save(char *filename)          { return (save_db(filename, 0)); }
-int meetdb_save_template(char *filename) { return (save_db(filename, 1)); }
 
 /*****************************************************************************
 /*            M E E T D B _ L O A D
@@ -223,7 +222,7 @@ int meetdb_load(char *filename)
   FILE          *f;
   char           script[] = "/tmp/ezscore2_load_XXXXXX";
   char           cmd[TLEN * 2];
-  int            fd, j, rc;
+  int            fd, rc;
 
   if (sqlite3_open_v2(filename, &db, SQLITE_OPEN_READONLY, NULL) != SQLITE_OK ||
       sqlite3_prepare_v2(db, "SELECT value FROM meta WHERE key='schema_version'", -1, &st, NULL) != SQLITE_OK ||
@@ -303,7 +302,7 @@ int meetdb_load(char *filename)
                   sqlite3_column_int(st, 3), sqlite3_column_int(st, 4), sqlite3_column_int(st, 5),
                   q((char *) sqlite3_column_text(st, 2)), cn);
     sqlite3_bind_int(sc, 1, cn);
-    for (j = 0; sqlite3_step(sc) == SQLITE_ROW; j++)
+    while (sqlite3_step(sc) == SQLITE_ROW)
       {
       (void)fprintf(f, " %6.3f", sqlite3_column_double(sc, 0));
       sum += sqlite3_column_double(sc, 0);

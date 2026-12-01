@@ -28,7 +28,6 @@
 
 enum { F_CUSTOM, F_DIV, F_TEAM, F_NAME, F_COMP, F_SCORES, F_COUNT };
 static const char *fname[F_COUNT] = { "custom", "div", "team", "name", "comp", "scores" };
-static const char *fmin[F_COUNT]  = { "us", "di", "te", "na", "co", "sc" };
 
 static int   n_slots = 0;
 static int   slot_id[F_COUNT], slot_opt[F_COUNT];
@@ -73,7 +72,7 @@ static void show_format(void)
 static int set_format(char *rest)
   {
   int  j = 0, n = 0, k, seen[F_COUNT] = { 0 };
-  int  id[F_COUNT], opt[F_COUNT], anyopt = 0;
+  int  id[F_COUNT], opt[F_COUNT];
   char w[ILEN], low[ILEN], text[TLEN] = "";
 
   while (gettoken(rest, w, &j, 0))
@@ -92,7 +91,7 @@ static int set_format(char *rest)
       return (eprintf("Unknown field '%s' (use custom div team name comp scores).\n", p), 0);
     if (seen[k])
       return (eprintf("Field '%s' is listed twice.\n", fname[k]), 0);
-    seen[k] = 1; id[n] = k; opt[n] = o; anyopt |= o; n++;
+    seen[k] = 1; id[n] = k; opt[n] = o; n++;
     }
   if (!n)
     return (eprintf("List the fields, e.g.  fields c name [comp] [scores]\n"), 0);

@@ -17,11 +17,10 @@ EZScore (Gymnastics scoring for Personal Computers) Version 2.3.x
   int   display_events       (comp_ptr comp);
   int   eprintf              (char *fmt, ...);
   char *fget_data            (FILE *file, char *data);
-  comp_ptr get_comp          (int compnumber);
   int   insert_comp_member   (comp_ptr comp);
   int   insert_div_member    (comp_ptr comp);
   int   insert_team_member   (comp_ptr comp);
-  int   open_printer         (char *new_printer, int font, int size, int ncols, int nrows);
+  int   open_printer         (char *new_printer);
   int   presort_div_scores   (int div, int subdiv, int event);
   int   presort_team_numbers (team_ptr team);
   int   presort_team_scores  (int team, int subteam, int event);

@@ -30,8 +30,6 @@ extern           div_ptr             dname;
 extern           div_ptr             first_div;
 extern           div_ptr             udiv;
 
-extern           double              c_factor;
-extern           double              o_factor;
 extern           double              ad;
 extern           double              av;
 extern           double              highscore;
@@ -70,17 +68,6 @@ extern           int                 full_name_len;
 extern           int                 labels_printed;
 extern           int                 last_name_len;
 extern           int                 long_keyword_len;
-extern           int                 mac_font_l;
-extern           int                 mac_font_r;
-extern           int                 mac_font_s;
-extern           int                 mac_fsize_l;
-extern           int                 mac_fsize_r;
-extern           int                 mac_fsize_s;
-extern           int                 mac_ncols_l;
-extern           int                 mac_ncols_r;
-extern           int                 mac_ncols_s;
-extern           int                 mac_nrows_l;
-extern           int                 mac_nrows_r;
 extern           int                 method;
 extern           int                 needs_to_update;
 extern           int                 nonblanks;
@@ -115,5 +102,4 @@ extern           team_ptr            first_team;
 extern           team_ptr            tname;
 extern           team_ptr            uteam;
 
-extern           text_ptr            utext;
 

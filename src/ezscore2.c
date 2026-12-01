@@ -140,8 +140,6 @@ comp_ptr           *sort_ptr       = (comp_ptr *) NULL;
 div_ptr             dname          = DNIL;
 div_ptr             first_div      = DNIL;
 div_ptr             udiv           = DNIL;
-double              c_factor       = 1.0;   /* fixed: optional scoring  */
-double              o_factor       = 1.0;
 double              ad;
 double              av;
 double              highscore      = 10.0;
@@ -177,17 +175,6 @@ int                 first_base     = 0;
 int                 full_name_len  = 0;
 int                 labels_printed = 0;
 int                 last_name_len  = 0;
-int                 mac_font_l     = 4;    /* Monaco */
-int                 mac_font_r     = 4;
-int                 mac_font_s     = 4;
-int                 mac_fsize_l    = 9;
-int                 mac_fsize_r    = 9;
-int                 mac_fsize_s    = 9;
-int                 mac_ncols_l    = 80;
-int                 mac_ncols_r    = 80;
-int                 mac_ncols_s    = 80;
-int                 mac_nrows_l    = 24;
-int                 mac_nrows_r    = 24;
 int                 method         = AMETHOD;
 int                 needs_to_update = 0;
 int                 comp_action     = 0;   /* add_comp: 0 added, 1 moved, 2 already there */
@@ -222,7 +209,6 @@ int                 update_limit   = 20;
 team_ptr            first_team     = TNIL;
 team_ptr            tname          = TNIL;
 team_ptr            uteam          = TNIL;
-text_ptr            utext          = TEXTNIL;
 
 /*****************************************************************************
 /*            G E T T O K E N
@@ -255,14 +241,22 @@ int gettoken(char *input, char *tok, int *loc, int retain)
     quoted = 1;
     i++;
     while (input[i] && (input[i] != q))
-      tok[k++] = input[i++];
+      {
+      if (k < TLEN - 1)                 /* never write past a TLEN token buffer */
+        tok[k++] = input[i];
+      i++;
+      }
     if (input[i] == q)
       i++;
     }
   else
     {
     while (input[i] && (!isspace((unsigned char) input[i])))
-      tok[k++] = input[i++];
+      {
+      if (k < TLEN - 1)
+        tok[k++] = input[i];
+      i++;
+      }
     }
   tok[k] = '\0';
   /* 2.4-r6: expand a leading ~/ to the home directory so file names   */
@@ -320,13 +314,6 @@ char *lowercase(char *tok)
   return (tok);
   } /* lowercase */
 
-char *uppercase(char *tok)
-  {
-  char  *t;
-  for (t = tok; *t; t++)
-    *t = toupper((unsigned char) *t);
-  return (tok);
-  } /* uppercase */
 
 /*****************************************************************************
 /*            M Y _ S T R S T R
@@ -1783,7 +1770,7 @@ static int save_template_file(char *name)
       *dot = '\0';                      /* a template is always a .ez2 database */
     (void)strcat(path, ".ez2");
     }
-  if (!ISchar(first_div) && !eventcount)
+  if (!ISdiv(first_div) && !eventcount)
     return (eprintf("The meet has no events or divisions to save as a template.\n"));
   (void)mkdir(dir, 0755);
   f = fopen(path, "r");
@@ -2350,9 +2337,7 @@ static int del_meet_file(char *name)
 static int meet_file_cmd(char *line)
   {
   int          j = 0;
-  int          k;
   static char  mtoken[ILEN];
-  static char  resp[TLEN];
 
   if (!gettoken(line, mtoken, &j, 0))
     return (0);
@@ -2669,8 +2654,6 @@ static int run_typed_line(char *line)
 int main(int argc, char *argv[])
   {
   int    j;
-  int    k;
-  char  *expanded;
 
   /* 2.4-r12: when stdout is a pipe (the GUI app), line buffer it so  */
   /* output and prompts reach the window as they are produced         */

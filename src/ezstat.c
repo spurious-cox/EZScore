@@ -147,11 +147,7 @@ int find_deviation(double stmean,
     {
     *deviation = running_dev/nonblanks;
     *variance  = running_var/nonblanks;
-#ifdef AMIGA
-    *standard  = pow(*variance, 0.5); /* bug with Manx sqrt function */
-#else
     *standard  = sqrt(*variance);
-#endif
 
     }
   else return(0);
@@ -163,7 +159,7 @@ int find_deviation(double stmean,
 /*****************************************************************************/
 int stat_division(int div, int subdiv, int event, int nosort)
   {
-  int j, k, stcnt, count;
+  int j, stcnt, count;
 
   blanks = nonblanks = 0;
   ad = av = sd = sum = stmean = stmode = 0.0;
@@ -210,7 +206,7 @@ int stat_division(int div, int subdiv, int event, int nosort)
 /*****************************************************************************/
 int stat_team(int team, int subteam, int event, int nosort)
   {
-  int j, k, stcnt, count;
+  int j, stcnt, count;
   blanks = nonblanks = 0;
   ad = av = sd = sum = stmean = stmode = 0.0;
   stmax = atof("10E-308"); /* init lowest possible value */                       

@@ -22,18 +22,14 @@ EZScore (Gymnastics scoring for Personal Computers) Version 2.4
 /*  PC           : set for compilation on PC's (and APOLLO) 
 /*****************************************************************************/
 
-#ifdef AMIGA
-#define DEFAULT_PRINTER_NAME   "prt:"       
-#else
 #define DEFAULT_PRINTER_NAME   "lpt1"
-#endif
 
 #define PGM            "EZScore2"
 #define VERSION        "2.0"      /* TAM 06/18/94 */
 
 #define AMOUNT         "$20.00"
 #define SLEN            32
-#define ILEN           128
+#define ILEN           256
 #define TLEN           256
 #define ORIG             0
 #define TEAM             1
@@ -236,15 +232,13 @@ typedef struct aliasinfo
   help_ptr find_help_item    (char *helpkey);
   int   find_deviation       (double mean, double *deviation, double *variance, double *standard);
   int   find_stmode          (double *mode, int *values);
-  comp_ptr get_comp          (int compnumber);
   int   gettoken             (char *input, char *tok, int *loc, int retain);
   int   insert_comp_member   (comp_ptr comp);
   int   insert_div_member    (comp_ptr comp);
   int   insert_team_member   (comp_ptr comp);
   char *lowercase            (char *tok);
-  char *uppercase            (char *tok);
   char *my_strstr            (char *source, char *part);
-  int   open_printer         (char *new_printer, int font, int size, int ncols, int nrows);
+  int   open_printer         (char *new_printer);
   int   paged_output         (int continu, int dprint);
   int   presort              (int quantity);
   int   presort_div_scores   (int div, int subdiv, int event);

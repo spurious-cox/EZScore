@@ -200,9 +200,7 @@ int process_help(void)
 /*****************************************************************************/
 help_ptr find_help_item(char *helpkey)
   {
-  static int          j;
   static help_ptr     this_help = HELPNIL;
-  j = 0;
   if (first_help)
     {
     if (!current_help)
@@ -235,9 +233,7 @@ help_ptr find_help_item(char *helpkey)
 /*****************************************************************************/
 int print_help_item(help_ptr helpitem)
   {
-  static int          j;
   static text_ptr     this_text = TEXTNIL;
-  j = 0;
   if (helpitem)
     {
     /* (void)printf("[3] keyword= '%s' [%ld]\n", helpitem->kword, helpitem->first_line); */
@@ -294,8 +290,11 @@ int print_help_topics(void)
   j = c = 0;
   if (kwd)
     {
-  	if (!tprintf("  The following help topics are available:\n"))
+    if (!tprintf("  The following help topics are available:\n"))
+      {
+      free(kwd);
       return (0);
+      }
     while ((this_help != first_help) || (this_help == first_help && !j))
       {
       paged_count = 0;
@@ -502,7 +501,7 @@ int send_help(char *line)
       else
         if (!print_help_item(find_help_item(htoken)))
           {
-          if (!((int) find_help_item(htoken))) 
+          if (!find_help_item(htoken))
             (void)eprintf("No help available for topic '%s'\n", htoken);
           return (0);
           }

@@ -18,9 +18,6 @@
 #include <stdarg.h>
 
 
-#ifdef MAC
-#include <console.h>
-#endif
 
 /*****************************************************************************
 /*
@@ -438,18 +435,6 @@ char *fget_data(FILE *file, char *data)
   return (data);
   } /* fget_data */
           
-/*****************************************************************************
-/*            G E T _ C O M P 
-/*****************************************************************************/
-comp_ptr get_comp(int compnumber)
-  {
-  static comp_ptr temp;
-
-  temp = first_comp;
-  while ((temp) && (temp->comp_number != compnumber))
-    temp = temp->next_comp;
-  return (temp);
-  } /* get_comp */
 
 /*****************************************************************************
 /*            I N S E R T _ C O M P _ M E M B E R 
@@ -480,7 +465,6 @@ int insert_comp_member(comp_ptr comp)
 /*****************************************************************************/
 int insert_div_member(comp_ptr comp)
   {
-  static int old;
   /* return:   0 = error, user requested end of input    */
   /*        >= 1 = comp# of member that was entered      */
   /* (void)printf(" insert_div_member\n"); */
@@ -518,7 +502,6 @@ int insert_div_member(comp_ptr comp)
                > (comp->div_info->td_range[TD_HIGH] + 1))
             {
             comp->div_info->td_range[TD_HIGH] += 1 ;
-            old = comp->comp_number;
             comp->comp_number = comp->div_info->td_range[TD_HIGH] ;
 /* this is ?temporarily? commented out */
 /* (void) wprintf("Altering '%s' competitor # from %d to %d.\n", 
@@ -805,7 +788,7 @@ int printer_is_job(void)
 
 int open_append = 0;   /* 1 = FOPen -APPend: add to the file instead of replacing it */
 
-int open_printer(char *new_printer, int font, int size, int ncols, int nrows)
+int open_printer(char *new_printer)
   {
   char  queue_name[96];
 #ifdef DEBUG
@@ -815,11 +798,9 @@ int open_printer(char *new_printer, int font, int size, int ncols, int nrows)
   /*  Check to see if existing print file is opened, if so close it */
   if (ISfile(printer))
     {
-#ifndef MAC
     /* 2.4-r5: never send printer control characters down the lpr pipe */
     if ((!printer_is_pipe) && (!strcmp(p_fname, printer_name)))
       (void)fprintf(printer, "%c", std_print);
-#endif
     if (printer_is_pipe)
       {
       if (finish_print_job(printer))
@@ -875,24 +856,11 @@ int open_printer(char *new_printer, int font, int size, int ncols, int nrows)
       }
     else if (!strcmp(p_fname, DEFAULT_PRINTER_NAME))
       {
-#ifdef MAC 
-      console_options.title  = "\pprinter"; 
-      console_options.txFont = font;
-      console_options.txSize = size;
-      console_options.ncols  = ncols;
-      console_options.nrows  = nrows;
-      if ((printer = fopenc()) != NULL)
-        {
-        cecho2printer(printer);
-        (void)printf("%s opened.\n", p_fname);
-        }
-#else 
       if ((printer = fopen(p_fname, "w")) != NULL)
         {
         (void)fprintf(printer, "%c", cnd_print);
         (void)printf("%s opened.\n", p_fname);
         }
-#endif
       else
         printer = (FILE *) NULL;
       }
@@ -916,7 +884,7 @@ int open_printer(char *new_printer, int font, int size, int ncols, int nrows)
   if (debug) 
     (void)printf("(debug) file='%s' #=%d\n", p_fname, (int) printer);
 #endif
-  return ((int) printer);
+  return (ISfile(printer) ? 1 : 0);
   } /* open_printer */ 
   
 /*****************************************************************************
@@ -1056,7 +1024,7 @@ int print_final(char *print_file, int how_line)
   int              divisions_printed = 0;
   int              scored;
   /* (void)printf(" print_final\n"); */
-  if (!open_printer(final_print, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r))
+  if (!open_printer(final_print))
     return (14);
 
   (void)fprintf(printer, "\nScoring by %s Version %s \n", PGM, VERSION);
@@ -1200,7 +1168,7 @@ int print_final(char *print_file, int how_line)
       }
     udiv = (udiv) ? udiv->td_next : DNIL;
     }
-  (void)open_printer((char *) NULL, 0, 0, 0, 0);
+  (void)open_printer((char *) NULL);
   return (divisions_printed);
   } /* print_final */
 
@@ -1308,8 +1276,7 @@ int print_awards(int div, int subdiv, int places)
 /*****************************************************************************/
 int print_alabel(comp_ptr tcomp, int event)
   {
-  static int k, l, m, n, loop_cnt, loop_cnt2;
-  double  temp, last, next;
+  static int loop_cnt, loop_cnt2;
   static char blnk[24];
   char   *al = labelline;  
   /* (void)printf(" print_alabel\n"); */
@@ -1378,7 +1345,7 @@ int print_alabel(comp_ptr tcomp, int event)
 /*****************************************************************************/
 int print_label_column(int div, int subdiv, int places, int event)
   {
-  static int k, l, m, n, loop_cnt, loop_cnt2, len;
+  static int k, l, m, n, loop_cnt, loop_cnt2;
   double  temp, last, next;
   static char buff[TLEN];
   static char blnk[257];
@@ -1564,7 +1531,7 @@ static int roster_ncols(int *ishead, int nall, int rows, int together)
 /* many as fit unless n is given; on the screen the default is one column. */
 int print_roster(char *print_file, int columns, int together)
   {
-  int      j, k, r, cw, cols, rows, page_mode, ncol = 0, total = 0;
+  int      j, r, cw, cols, rows, page_mode, ncol = 0, total = 0;
   int      pg, pages, c;
   char     line[TLEN], head[TLEN];
   char   **all = (char **) NULL, **kind = (char **) NULL;
@@ -1576,7 +1543,7 @@ int print_roster(char *print_file, int columns, int together)
 
   if (print_file)
     {
-    if (!open_printer(print_file, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r))
+    if (!open_printer(print_file))
       return (1);
     out = printer;
     }
@@ -1725,7 +1692,7 @@ int print_roster(char *print_file, int columns, int together)
   free(ishead);
   free(tname);
   if (print_file)
-    (void)open_printer((char *) NULL, 0, 0, 0, 0);
+    (void)open_printer((char *) NULL);
   return (1);
   } /* print_roster */
 
@@ -1847,7 +1814,7 @@ int sort_comp()
 /*****************************************************************************/
 int sort_division(int div, int subdiv, int event, int all, int stat)
   {
-  int j, k;
+  int j;
 
   /* return   0 = user requested to stop output          */
   /*          1 = no division members found              */
@@ -2289,10 +2256,8 @@ int update_output(char *filename)
     
   if ((data = fopen(filename,"w")) != NULL)
     {
-#ifndef MAC
     if (!strcmp(filename, printer_name))
       (void)fprintf(data,"%c", cnd_print);
-#endif
     /* print required event data */
     (void)fprintf(data, "# event information\n");
     for (j = 0; j < eventcount && e_names[j]; j++)
@@ -2402,10 +2367,8 @@ int update_output(char *filename)
         }
       }
   
-#ifndef MAC
     if (!strcmp(filename, printer_name))
       (void)fprintf(data, "%c", std_print);
-#endif
     (void) fclose(data);
     needs_to_update = 0;
     return (1);

@@ -120,10 +120,9 @@ int toggle_team_visibility(team_ptr team)
 
 int process_keyword(char *line)
   {
-  div_ptr      src_div, dest_div;
   int limit, tvar, tvar1, total_members, max, name;
   int all, localdivs, adiv;
-  int j = 0, loc, subloc, plc, tevent, stat, atok;
+  int j = 0, loc, subloc, plc, tevent;
   int i, k, l, line_report, max_len;
   int non_zeros;
   int xteam, xtsub, found;
@@ -151,12 +150,6 @@ int process_keyword(char *line)
       (void)printf("The current program states are:\n"); 
       (void)printf("  'autohelp'    == %s \n", (autohelp) ? "on" : "off");
       (void)printf("  'break   '    == %s\n",  (breakit)  ? "on" : "off"); 
-#ifdef MAC
-      (void)printf("  'console'     == font_l=%d, fsize_l=%d, ncols_l=%d, nrows_l=%d\n",
-        mac_font_l, mac_fsize_l, mac_ncols_l, mac_nrows_l);
-      (void)printf("                font_r=%d, fsize_r=%d, ncols_r=%d, nrows_r=%d\n",
-        mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r);
-#endif
       (void)printf("  'format'      == %s\n",
         (outputformat == TEAM) ? "team" : (outputformat == DIV) ? "division" : "original"); 
       (void)printf("  'defaultfile' == '%s'\n", update_file);
@@ -492,19 +485,19 @@ int process_keyword(char *line)
           }
         if (tevent)
           {
-          if (!open_printer(printer_name, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r))
+          if (!open_printer(printer_name))
             return (r_val);
           if (print_award(loc, subloc, plc, tevent, 1))
             skip = 0;
-          (void)open_printer((char *) NULL, 0, 0, 0, 0);
+          (void)open_printer((char *) NULL);
           }
         else 
           {
-          if (!open_printer(printer_name, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r))
+          if (!open_printer(printer_name))
             return (r_val);
           if (print_awards(loc, subloc, plc))
             skip = 0;
-          (void)open_printer((char *) NULL, 0, 0, 0, 0);
+          (void)open_printer((char *) NULL);
           }
         }
       else
@@ -622,7 +615,7 @@ int process_keyword(char *line)
           (void)eprintf("Requested division [%d.%d] is not defined.\n", loc, subloc) ;
           return (r_val);
           }
-        if (!open_printer(printer_name, mac_font_l, mac_fsize_l, mac_ncols_l, mac_nrows_l))
+        if (!open_printer(printer_name))
           return (r_val);
         if (!sheet_feed)
           {
@@ -638,7 +631,7 @@ int process_keyword(char *line)
           }
         else if (print_labels(loc, subloc, plc))
           skip = 0;
-        (void)open_printer((char *) NULL, 0, 0, 0, 0);
+        (void)open_printer((char *) NULL);
         }
       else
         {
@@ -680,7 +673,7 @@ int process_keyword(char *line)
           return(r_val);
           }
         labels_printed = 0;
-        if (!open_printer(printer_name, mac_font_l, mac_fsize_l, mac_ncols_l, mac_nrows_l))
+        if (!open_printer(printer_name))
           return (r_val);
         if (!sheet_feed)
           {
@@ -699,7 +692,7 @@ int process_keyword(char *line)
             if (print_label(tcomp->div_info->td_number, tcomp->div_info->td_subnumber, 1, j))
               skip = 0;
           }
-        (void)open_printer((char *) NULL, 0, 0, 0, 0);
+        (void)open_printer((char *) NULL);
         }
       else
         {
@@ -817,14 +810,14 @@ int process_keyword(char *line)
           {
           if (havearg && gettoken(line, token, &j, 0))
             {
-            if (!open_printer(token, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r))
+            if (!open_printer(token))
               return(r_val);
             }
           else
-            (void)open_printer(printer_name, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r);
+            (void)open_printer(printer_name);
           }
         else
-          (void)open_printer((char *) NULL, 0, 0, 0, 0);
+          (void)open_printer((char *) NULL);
         }
       }
       (void)printf(" print == %s (filename = '%s')\n", (dprint) ? "on" : "off", p_fname); 
@@ -856,7 +849,7 @@ int process_keyword(char *line)
         return (r_val);
         }
       open_append = app;
-      k = open_printer(token, mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r);
+      k = open_printer(token);
       open_append = 0;
       if (!k)
         return (r_val);
@@ -874,7 +867,7 @@ int process_keyword(char *line)
       else
         {
         dprint = 0;
-        (void)open_printer((char *) NULL, 0, 0, 0, 0);
+        (void)open_printer((char *) NULL);
         }
       return (r_val);
       } /* fclose */
@@ -910,8 +903,8 @@ int process_keyword(char *line)
     else if (++r_val && (!strncmp(lower, "final", MAX(strlen(lower), 5))))
       {
       line_report = ONELINE;
-      if (!p_fname) 
-        (void)open_printer((char *) NULL, 0, 0, 0, 0);
+      if (!p_fname[0])
+        (void)open_printer((char *) NULL);
       (void)strcpy(final_print, printer_name);
       if (gettoken(line, token, &j, 0))
         {
@@ -1466,35 +1459,6 @@ int process_keyword(char *line)
       credits();
       return (r_val);
       } /* credits */
-#ifdef MAC
-
-    else if (++r_val && (!strncmp(lower, "console", MAX(strlen(lower), 4))))
-      {  
-      if (gettoken(line, token, &j, 0))
-        {
-        mac_font_l = atoi(token);
-        if (gettoken(line, token, &j, 0))
-          mac_fsize_l = atoi(token);
-        if (gettoken(line, token, &j, 0))
-          mac_ncols_l = atoi(token);
-        if (gettoken(line, token, &j, 0))
-          mac_nrows_l = atoi(token);
-        if (gettoken(line, token, &j, 0))
-          mac_font_r = atoi(token);
-        if (gettoken(line, token, &j, 0))
-          mac_fsize_r = atoi(token);
-        if (gettoken(line, token, &j, 0))
-          mac_ncols_r = atoi(token);
-        if (gettoken(line, token, &j, 0))
-          mac_nrows_r = atoi(token);
-        }
-      (void)printf("NOTE: font_l=%d, fsize_l=%d, ncols_l=%d, nrows_l=%d\n", 
-                   mac_font_l, mac_fsize_l, mac_ncols_l, mac_nrows_l); 
-      (void)printf("      font_r=%d, fsize_r=%d, ncols_r=%d, nrows_r=%d\n", 
-                   mac_font_r, mac_fsize_r, mac_ncols_r, mac_nrows_r); 
-      return (r_val);
-      } /* console */
-#endif
 
     else if (++r_val && (!strncmp(lower, "maximum", MAX(strlen(lower), 3))))
       {
