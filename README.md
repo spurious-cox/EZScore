@@ -5,6 +5,41 @@ Scoring for competitions on macOS. Copyright (c) 1993, 2026 Tim McCoy.
 At the prompt, backspace, arrow keys and command history (up/down, the last
 100 commands, kept between launches) work as in any modern shell.
 
+## Commands
+
+Type `help` for the topics, `help <topic>` for one, and `help -all` for
+everything. The topics are:
+
+```
+?              #              <              >
+/              c              d              e
+t              x
+= meet setup =
+ALIAS          DEFAULTfile    FORMat         HELPFile
+HIGHscore      HOST           MEET           METHod
+PASSword       UNALIAS        UPDAte
+= organizing the meet =
+INFOrmation    MANual         RANGe          ROTATE
+ROTAtion       SEED           CUStom
+= scores and standings =
+ABout          COACh          DIVision       MOVe
+NONZeros       SCORE          STATistics     TEAM
+VERify         HIDe           UNHIDe
+= files and printing =
+ALABEL         AWARD          BACKup         DELfile
+EXPort         FCLose         FINAL          FOPen
+LABEL          LABELSTYLE     LISt           PRInt
+PRINTERNAME    REAd           ROSter         SAVe
+SETup          SKIp           TEMplate
+= program =
+AUTOhelp       BREak          CREDits        CURRent
+HELP           MATches        MAXimum        PURGE
+QUIT           SCREen         TERMinal
+```
+
+Capital letters show the shortest spelling that works (`ROTAtion` can be
+typed `rota`).
+
 ## What it can score
 
 EZScore2 scores any competition where each entrant gets a number score in
