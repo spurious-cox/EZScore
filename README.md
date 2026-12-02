@@ -102,6 +102,11 @@ The output pane can be copied with Edit > Copy All Output
 Command-C. `TERMinal` chooses where the command field sits (top, bottom or
 a separate window) and is remembered.
 
+A row of buttons under the command field sends `?`, `help`, `d`, `t`, `e`,
+`info`, `save` and `rotate`, puts `< ` or `> ` in the field for a file name,
+and has Import… (copies a meet or template file into the meets folder),
+Export (shows a meet or template in Finder) and Clear (empties the output).
+
 Try, inside the program:
 
     < tests/meet.ez      load the sample meet

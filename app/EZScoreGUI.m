@@ -150,6 +150,8 @@
 @property (strong) SplashView    *splash;       /* the startup splash / sleep screen saver */
 @property (assign) BOOL           splashSeen;   /* the startup splash has been dismissed once */
 @property (assign) BOOL           splashFading; /* the splash is fading out */
+@property (strong) NSView        *bar;          /* the button row under the command field */
+@property (assign) CGFloat        barWidth;     /* width the buttons need */
 @end
 
 @implementation EZController
@@ -424,6 +426,7 @@
   NSView  *content = self.window.contentView;
   NSRect   cb = content.bounds;
   CGFloat  h = ceil(self.fontSize * 1.25) + 13;
+  CGFloat  bh = 28;                                     /* the button row under the field */
   BOOL     hadFocus = (self.input.window.firstResponder == self.input.currentEditor) ||
                       self.input.window.firstResponder == self.input;
 
@@ -435,12 +438,13 @@
   [[NSUserDefaults standardUserDefaults] setObject:self.termMode forKey:@"termMode"];
   [[NSUserDefaults standardUserDefaults] setObject:self.dockMode forKey:@"dockMode"];
   [self.input removeFromSuperview];
+  [self.bar removeFromSuperview];
   if ([mode isEqualToString:@"detach"])
     {
     if (!self.entryPanel)
       {
       self.entryPanel = [[NSPanel alloc]
-          initWithContentRect:NSMakeRect(0, 0, 640, h + 16)
+          initWithContentRect:NSMakeRect(0, 0, 640, h + 16 + bh)
                     styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable |
                               NSWindowStyleMaskResizable | NSWindowStyleMaskUtilityWindow
                       backing:NSBackingStoreBuffered defer:NO];
@@ -456,19 +460,22 @@
         }
       [self.entryPanel setFrameAutosaveName:@"EZScoreEntry"];
       }
-    self.entryPanel.contentMinSize = NSMakeSize(320, h + 16);
-    self.entryPanel.contentMaxSize = NSMakeSize(4000, h + 16);
+    self.entryPanel.contentMinSize = NSMakeSize(MAX(320, self.barWidth + 16), h + 16 + bh);
+    self.entryPanel.contentMaxSize = NSMakeSize(4000, h + 16 + bh);
     { /* it opens as wide as the output window, lined up with its left edge (still adjustable) */
     NSRect mf = self.window.frame;
     NSRect pf = self.entryPanel.frame;
-    [self.entryPanel setContentSize:NSMakeSize(cb.size.width, h + 16)];
+    [self.entryPanel setContentSize:NSMakeSize(MAX(cb.size.width, self.barWidth + 16), h + 16 + bh)];
     pf = self.entryPanel.frame;
     [self.entryPanel setFrameOrigin:NSMakePoint(mf.origin.x, pf.origin.y)];
     }
     NSRect pb = self.entryPanel.contentView.bounds;
-    self.input.frame = NSMakeRect(8, 8, pb.size.width - 16, h);
+    self.input.frame = NSMakeRect(8, bh + 8, pb.size.width - 16, h);
     self.input.autoresizingMask = NSViewWidthSizable;
     [self.entryPanel.contentView addSubview:self.input];
+    self.bar.frame = NSMakeRect(0, 0, pb.size.width, bh);
+    self.bar.autoresizingMask = NSViewWidthSizable;
+    [self.entryPanel.contentView addSubview:self.bar];
     self.scrollView.frame = cb;
     [self.entryPanel makeKeyAndOrderFront:nil];
     }
@@ -476,10 +483,14 @@
     {
     [self.entryPanel orderOut:nil];
     BOOL top = [mode isEqualToString:@"top"];
-    self.input.frame = NSMakeRect(8, top ? cb.size.height - h - 8 : 8, cb.size.width - 16, h);
+    CGFloat inputY = top ? cb.size.height - h - 8 : bh + 8;
+    self.input.frame = NSMakeRect(8, inputY, cb.size.width - 16, h);
     self.input.autoresizingMask = NSViewWidthSizable | (top ? NSViewMinYMargin : NSViewMaxYMargin);
     [content addSubview:self.input];
-    self.scrollView.frame = NSMakeRect(0, top ? 0 : h + 16, cb.size.width, cb.size.height - h - 16);
+    self.bar.frame = NSMakeRect(0, top ? inputY - bh : 0, cb.size.width, bh);
+    self.bar.autoresizingMask = NSViewWidthSizable | (top ? NSViewMinYMargin : NSViewMaxYMargin);
+    [content addSubview:self.bar];
+    self.scrollView.frame = NSMakeRect(0, top ? 0 : h + 16 + bh, cb.size.width, cb.size.height - h - 16 - bh);
     }
   if ([mode isEqualToString:@"detach"])
     self.scrollView.frame = cb;
@@ -489,6 +500,187 @@
   [self.input.window makeFirstResponder:self.input];
   (void)hadFocus;
   [self.output scrollRangeToVisible:NSMakeRange(self.output.string.length, 0)];
+  }
+
+/* the button row under the command field: the same buttons as the iPad version */
+- (void)buildBar
+  {
+  NSArray *items = @[ @"<", @">", @"?", @"help", @"d", @"t", @"e", @"info", @"save", @"rotate",
+                      @"|", @"Import…", @"Export", @"Clear" ];
+  NSView  *bar = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 900, 28)];
+  CGFloat  x = 8;
+
+  for (NSString *t in items)
+    {
+    if ([t isEqualToString:@"|"])
+      {
+      NSBox *sep = [[NSBox alloc] initWithFrame:NSMakeRect(x + 6, 6, 1, 16)];
+      sep.boxType = NSBoxSeparator;
+      [bar addSubview:sep];
+      x += 14;
+      continue;
+      }
+    SEL act = @selector(quickCommand:);
+    if ([t isEqualToString:@"<"] || [t isEqualToString:@">"])
+      act = @selector(fillCommand:);
+    else if ([t hasPrefix:@"Import"])
+      act = @selector(importMeetFile:);
+    else if ([t isEqualToString:@"Export"])
+      act = @selector(exportMenu:);
+    else if ([t isEqualToString:@"Clear"])
+      act = @selector(clearOutput:);
+    NSButton *b = [NSButton buttonWithTitle:t target:self action:act];
+    b.bezelStyle = NSBezelStyleRounded;
+    b.controlSize = NSControlSizeSmall;
+    b.font = [NSFont systemFontOfSize:[NSFont smallSystemFontSize]];
+    b.refusesFirstResponder = YES;                      /* the cursor stays in the command field */
+    [b sizeToFit];
+    CGFloat w = MAX(b.frame.size.width, 32);
+    b.frame = NSMakeRect(x, 3, w, 22);
+    [bar addSubview:b];
+    x += w + 4;
+    }
+  self.barWidth = x + 4;
+  self.bar = bar;
+  }
+
+- (void)refocusInput
+  {
+  [self.input.window makeFirstResponder:self.input];
+  }
+
+/* a button that sends its own label as a command */
+- (void)quickCommand:(NSButton *)b
+  {
+  [self submitCommand:b.title];
+  [self refocusInput];
+  }
+
+/* < and > put "< " or "> " in the command field for a file name to be typed */
+- (void)fillCommand:(NSButton *)b
+  {
+  self.input.stringValue = [b.title stringByAppendingString:@" "];
+  [self refocusInput];
+  NSText *ed = [self.input currentEditor];
+  ed.selectedRange = NSMakeRange(ed.string.length, 0);
+  }
+
+- (void)clearOutput:(id)sender
+  {
+  self.output.string = @"";
+  [self refocusInput];
+  }
+
+/* Import...: copy a chosen file into the meets folder or the templates folder */
+- (void)importMeetFile:(id)sender
+  {
+  NSOpenPanel *panel = [NSOpenPanel openPanel];
+  panel.canChooseDirectories = NO;
+  panel.allowsMultipleSelection = NO;
+  panel.message = @"Choose a meet or template file (.ez2 or .ez) to import";
+  [panel beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse r)
+    {
+    if (r == NSModalResponseOK && panel.URL)
+      {
+      NSURL *url = panel.URL;
+      dispatch_async(dispatch_get_main_queue(), ^{ [self askImportKind:url]; });
+      }
+    }];
+  }
+
+- (void)askImportKind:(NSURL *)url
+  {
+  NSAlert *a = [[NSAlert alloc] init];
+  a.messageText = [NSString stringWithFormat:@"Import %@", url.lastPathComponent];
+  a.informativeText = @"Is this file a meet or a template?";
+  [a addButtonWithTitle:@"Meet"];
+  [a addButtonWithTitle:@"Template"];
+  [a addButtonWithTitle:@"Cancel"];
+  [a beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse r)
+    {
+    if (r == NSAlertFirstButtonReturn || r == NSAlertSecondButtonReturn)
+      [self importURL:url asTemplate:(r == NSAlertSecondButtonReturn) confirmed:NO];
+    [self refocusInput];
+    }];
+  }
+
+- (void)importURL:(NSURL *)url asTemplate:(BOOL)tmpl confirmed:(BOOL)ok
+  {
+  NSFileManager *fm = [NSFileManager defaultManager];
+  NSString *dir = tmpl ? [self.workDir stringByAppendingPathComponent:@"templates"] : self.workDir;
+  NSString *dst = [dir stringByAppendingPathComponent:url.lastPathComponent];
+  NSString *base = url.lastPathComponent.stringByDeletingPathExtension;
+
+  [fm createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil];
+  if ([fm fileExistsAtPath:dst] && !ok)
+    {
+    if ([url.path isEqualToString:dst])
+      {
+      [self appendOutput:[NSString stringWithFormat:@"%@ is already there.\n", url.lastPathComponent]];
+      return;
+      }
+    NSAlert *a = [[NSAlert alloc] init];
+    a.messageText = [NSString stringWithFormat:@"Replace %@?", url.lastPathComponent];
+    a.informativeText = @"A file with that name is already there; replacing it cannot be undone.";
+    [a addButtonWithTitle:@"Replace"];
+    [a addButtonWithTitle:@"Cancel"];
+    [a beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse r)
+      {
+      if (r == NSAlertFirstButtonReturn)
+        [self importURL:url asTemplate:tmpl confirmed:YES];
+      }];
+    return;
+    }
+  [fm removeItemAtPath:dst error:nil];
+  NSError *err = nil;
+  if ([fm copyItemAtPath:url.path toPath:dst error:&err])
+    [self appendOutput:tmpl
+        ? [NSString stringWithFormat:@"Imported template %@. TEMplate %@ starts a new meet from it.\n",
+                                     url.lastPathComponent, base]
+        : [NSString stringWithFormat:@"Imported %@. REAd %@ loads it.\n", url.lastPathComponent, base]];
+  else
+    [self appendOutput:[NSString stringWithFormat:@"Import failed: %@\n", err.localizedDescription]];
+  }
+
+/* Export: a menu of the meets and templates; the chosen file is shown in Finder */
+- (void)exportMenu:(NSButton *)b
+  {
+  NSMenu *m = [[NSMenu alloc] initWithTitle:@"Export"];
+  NSFileManager *fm = [NSFileManager defaultManager];
+  NSString *tdir = [self.workDir stringByAppendingPathComponent:@"templates"];
+  NSUInteger count = 0;
+
+  for (int pass = 0; pass < 2; pass++)
+    {
+    NSString *dir = pass ? tdir : self.workDir;
+    NSMutableArray *names = [NSMutableArray array];
+    for (NSString *n in [fm contentsOfDirectoryAtPath:dir error:nil])
+      if ([@[@"ez", @"ez2"] containsObject:n.pathExtension])
+        [names addObject:n];
+    [names sortUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
+    if (!names.count)
+      continue;
+    NSMenuItem *hd = [m addItemWithTitle:(pass ? @"Templates" : @"Meets") action:nil keyEquivalent:@""];
+    hd.enabled = NO;
+    for (NSString *n in names)
+      {
+      NSMenuItem *mi = [m addItemWithTitle:n action:@selector(revealFile:) keyEquivalent:@""];
+      mi.target = self;
+      mi.indentationLevel = 1;
+      mi.representedObject = [dir stringByAppendingPathComponent:n];
+      count++;
+      }
+    }
+  if (!count)
+    [m addItemWithTitle:@"No meets or templates" action:nil keyEquivalent:@""].enabled = NO;
+  [m popUpMenuPositioningItem:nil atLocation:NSMakePoint(0, 0) inView:b];
+  [self refocusInput];
+  }
+
+- (void)revealFile:(NSMenuItem *)item
+  {
+  [[NSWorkspace sharedWorkspace] activateFileViewerSelectingURLs:
+      @[ [NSURL fileURLWithPath:item.representedObject] ]];
   }
 
 - (void)termTop:(id)sender    { [self placeEntry:@"top"]; }
@@ -644,6 +836,7 @@
   scroll.documentView = self.output;
   self.scrollView = scroll;
   [content addSubview:scroll];
+  [self buildBar];
 
   /* the window's position and size are remembered between launches */
   if (![self.window setFrameUsingName:@"EZScoreMain"])
