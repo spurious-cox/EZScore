@@ -1070,8 +1070,8 @@
   [self.window makeFirstResponder:self.input];
   }
 
-/* HIStory [n | text] lists the remembered commands, each with its number; % <n> puts   */
-/* that numbered command in the command field.  Both are handled here because the       */
+/* HIStory [n | text] lists the remembered commands, newest first, each with its number  */
+/* (1 is the newest); % <n> puts that numbered command in the command field.  Both are handled here because the       */
 /* history lives in this window; neither is remembered or sent to the engine.           */
 - (BOOL)historyCommand:(NSString *)raw
   {
@@ -1088,7 +1088,7 @@
 
     if (n >= 1 && n <= count)
       {
-      self.input.stringValue = self.history[(NSUInteger) (n - 1)];
+      self.input.stringValue = self.history[(NSUInteger) (count - n)];     /* 1 is the newest */
       self.historyPos = count;
       [self refocusInput];
       NSText *ed = [self.input currentEditor];
@@ -1106,17 +1106,17 @@
       [[t substringFromIndex:sp.location] stringByTrimmingCharactersInSet:ws];
   BOOL      digits = rest.length &&
       [rest rangeOfCharacterFromSet:[[NSCharacterSet decimalDigitCharacterSet] invertedSet]].location == NSNotFound;
-  NSInteger first = 0, listed = 0;
+  NSInteger last = 0, listed = 0;                 /* the newest command is number 1 */
   NSMutableString *out = [NSMutableString stringWithFormat:@"%@\n", t];
 
   if (digits)
-    first = MAX(0, count - rest.integerValue);
-  for (NSInteger j = first; j < count; j++)
+    last = MAX(0, count - rest.integerValue);
+  for (NSInteger j = count - 1; j >= last; j--)
     {
     NSString *h = self.history[(NSUInteger) j];
     if (rest.length && !digits && [h rangeOfString:rest options:NSCaseInsensitiveSearch].location == NSNotFound)
       continue;
-    [out appendFormat:@"%4ld  %@\n", (long) (j + 1), h];
+    [out appendFormat:@"%4ld  %@\n", (long) (count - j), h];
     listed++;
     }
   if (!listed)
