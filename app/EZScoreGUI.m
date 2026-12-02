@@ -152,6 +152,7 @@
 @property (assign) BOOL           splashFading; /* the splash is fading out */
 @property (strong) NSView        *bar;          /* the button row under the command field */
 @property (assign) CGFloat        barWidth;     /* width the buttons need */
+@property (strong) NSView        *ctl;          /* history arrows and Send, right of the command field */
 @end
 
 @implementation EZController
@@ -439,6 +440,8 @@
   [[NSUserDefaults standardUserDefaults] setObject:self.dockMode forKey:@"dockMode"];
   [self.input removeFromSuperview];
   [self.bar removeFromSuperview];
+  [self.ctl removeFromSuperview];
+  CGFloat  cw = self.ctl.frame.size.width;
   if ([mode isEqualToString:@"detach"])
     {
     if (!self.entryPanel)
@@ -470,9 +473,12 @@
     [self.entryPanel setFrameOrigin:NSMakePoint(mf.origin.x, pf.origin.y)];
     }
     NSRect pb = self.entryPanel.contentView.bounds;
-    self.input.frame = NSMakeRect(8, bh + 8, pb.size.width - 16, h);
+    self.input.frame = NSMakeRect(8, bh + 8, pb.size.width - 16 - cw - 6, h);
     self.input.autoresizingMask = NSViewWidthSizable;
     [self.entryPanel.contentView addSubview:self.input];
+    self.ctl.frame = NSMakeRect(pb.size.width - cw - 8, bh + 8, cw, h);
+    self.ctl.autoresizingMask = NSViewMinXMargin;
+    [self.entryPanel.contentView addSubview:self.ctl];
     self.bar.frame = NSMakeRect(0, 0, pb.size.width, bh);
     self.bar.autoresizingMask = NSViewWidthSizable;
     [self.entryPanel.contentView addSubview:self.bar];
@@ -484,9 +490,12 @@
     [self.entryPanel orderOut:nil];
     BOOL top = [mode isEqualToString:@"top"];
     CGFloat inputY = top ? cb.size.height - h - 8 : bh + 8;
-    self.input.frame = NSMakeRect(8, inputY, cb.size.width - 16, h);
+    self.input.frame = NSMakeRect(8, inputY, cb.size.width - 16 - cw - 6, h);
     self.input.autoresizingMask = NSViewWidthSizable | (top ? NSViewMinYMargin : NSViewMaxYMargin);
     [content addSubview:self.input];
+    self.ctl.frame = NSMakeRect(cb.size.width - cw - 8, inputY, cw, h);
+    self.ctl.autoresizingMask = NSViewMinXMargin | (top ? NSViewMinYMargin : NSViewMaxYMargin);
+    [content addSubview:self.ctl];
     self.bar.frame = NSMakeRect(0, top ? inputY - bh : 0, cb.size.width, bh);
     self.bar.autoresizingMask = NSViewWidthSizable | (top ? NSViewMinYMargin : NSViewMaxYMargin);
     [content addSubview:self.bar];
@@ -542,6 +551,29 @@
     }
   self.barWidth = x + 4;
   self.bar = bar;
+
+  { /* history arrows and Send, right of the command field */
+  NSView *ctl = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 138, 30)];
+  NSArray *names = @[ @"arrow.up", @"arrow.down" ];
+  for (int i = 0; i < 2; i++)
+    {
+    NSButton *b = [NSButton buttonWithImage:[NSImage imageWithSystemSymbolName:names[(NSUInteger) i]
+                                                      accessibilityDescription:(i ? @"Next command" : @"Previous command")]
+                                     target:self action:@selector(historyButton:)];
+    b.tag = i ? 1 : -1;
+    b.bezelStyle = NSBezelStyleRounded;
+    b.refusesFirstResponder = YES;
+    b.frame = NSMakeRect(i * 36, 1, 34, 28);
+    [ctl addSubview:b];
+    }
+  NSButton *send = [NSButton buttonWithTitle:@"Send" target:self action:@selector(sendButton:)];
+  send.bezelStyle = NSBezelStyleRounded;
+  send.bezelColor = [NSColor controlAccentColor];
+  send.refusesFirstResponder = YES;
+  send.frame = NSMakeRect(76, 1, 62, 28);
+  [ctl addSubview:send];
+  self.ctl = ctl;
+  }
   }
 
 - (void)refocusInput
@@ -1075,28 +1107,54 @@
   {
   if (sel == @selector(moveUp:))
     {
+    [self stepHistory:tv by:-1];
+    return YES;
+    }
+  if (sel == @selector(moveDown:))
+    {
+    [self stepHistory:tv by:1];
+    return YES;
+    }
+  return NO;
+  }
+
+/* one step back (-1) or forward (+1) through the remembered commands */
+- (void)stepHistory:(NSTextView *)tv by:(int)dir
+  {
+  if (dir < 0)
+    {
     if (self.historyPos > 0)
       {
       self.historyPos--;
       [self setField:tv text:self.history[(NSUInteger) self.historyPos]];
       }
-    return YES;
     }
-  if (sel == @selector(moveDown:))
+  else if (self.historyPos < (NSInteger) self.history.count - 1)
     {
-    if (self.historyPos < (NSInteger) self.history.count - 1)
-      {
-      self.historyPos++;
-      [self setField:tv text:self.history[(NSUInteger) self.historyPos]];
-      }
-    else
-      {
-      self.historyPos = (NSInteger) self.history.count;
-      [self setField:tv text:@""];
-      }
-    return YES;
+    self.historyPos++;
+    [self setField:tv text:self.history[(NSUInteger) self.historyPos]];
     }
-  return NO;
+  else
+    {
+    self.historyPos = (NSInteger) self.history.count;
+    [self setField:tv text:@""];
+    }
+  }
+
+/* the up and down arrow buttons: the same as the arrow keys in the field */
+- (void)historyButton:(NSButton *)b
+  {
+  [self refocusInput];
+  NSTextView *tv = (NSTextView *) [self.input currentEditor];
+  if (tv)
+    [self stepHistory:tv by:(int) b.tag];
+  }
+
+/* the Send button: the same as pressing Return in the field */
+- (void)sendButton:(id)sender
+  {
+  [self commandEntered:nil];
+  [self refocusInput];
   }
 
 /* closing the window or Cmd-Q sends 'quit' to the engine first so the */
