@@ -1070,6 +1070,63 @@
   [self.window makeFirstResponder:self.input];
   }
 
+/* HIStory [n | text] lists the remembered commands, each with its number; % <n> puts   */
+/* that numbered command in the command field.  Both are handled here because the       */
+/* history lives in this window; neither is remembered or sent to the engine.           */
+- (BOOL)historyCommand:(NSString *)raw
+  {
+  NSCharacterSet *ws = [NSCharacterSet whitespaceCharacterSet];
+  NSString       *t = [raw stringByTrimmingCharactersInSet:ws];
+  NSInteger       count = (NSInteger) self.history.count;
+
+  if ([t hasPrefix:@"%"])
+    {
+    NSString *arg = [[t substringFromIndex:1] stringByTrimmingCharactersInSet:ws];
+    BOOL      digits = arg.length &&
+        [arg rangeOfCharacterFromSet:[[NSCharacterSet decimalDigitCharacterSet] invertedSet]].location == NSNotFound;
+    NSInteger n = digits ? arg.integerValue : 0;
+
+    if (n >= 1 && n <= count)
+      {
+      self.input.stringValue = self.history[(NSUInteger) (n - 1)];
+      self.historyPos = count;
+      [self refocusInput];
+      NSText *ed = [self.input currentEditor];
+      ed.selectedRange = NSMakeRange(ed.string.length, 0);
+      }
+    else
+      [self appendOutput:[NSString stringWithFormat:@"%@\nNo history entry '%@'. HIStory lists them.\n", t, arg]];
+    return (YES);
+    }
+  NSRange   sp = [t rangeOfCharacterFromSet:ws];
+  NSString *w = ((sp.location == NSNotFound) ? t : [t substringToIndex:sp.location]).lowercaseString;
+  if (w.length < 3 || ![@"history" hasPrefix:w])
+    return (NO);
+  NSString *rest = (sp.location == NSNotFound) ? @"" :
+      [[t substringFromIndex:sp.location] stringByTrimmingCharactersInSet:ws];
+  BOOL      digits = rest.length &&
+      [rest rangeOfCharacterFromSet:[[NSCharacterSet decimalDigitCharacterSet] invertedSet]].location == NSNotFound;
+  NSInteger first = 0, listed = 0;
+  NSMutableString *out = [NSMutableString stringWithFormat:@"%@\n", t];
+
+  if (digits)
+    first = MAX(0, count - rest.integerValue);
+  for (NSInteger j = first; j < count; j++)
+    {
+    NSString *h = self.history[(NSUInteger) j];
+    if (rest.length && !digits && [h rangeOfString:rest options:NSCaseInsensitiveSearch].location == NSNotFound)
+      continue;
+    [out appendFormat:@"%4ld  %@\n", (long) (j + 1), h];
+    listed++;
+    }
+  if (!listed)
+    [out appendString:rest.length && !digits
+         ? [NSString stringWithFormat:@"No history entries match '%@'.\n", rest]
+         : @"History is empty.\n"];
+  [self appendOutput:out];
+  return (YES);
+  } /* historyCommand */
+
 - (void)commandEntered:(id)sender
   {
   NSString *line = self.input.stringValue;
@@ -1080,6 +1137,8 @@
     [self showSplash];
     return;
     }
+  if ([self historyCommand:line])           /* HIStory and %: about the history itself */
+    return;
   if (line.length)
     { /* the last 100 commands are remembered */
     [self.history addObject:line];
