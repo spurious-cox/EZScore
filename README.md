@@ -89,7 +89,9 @@ handicaps, time entry or event weighting.
 
 builds `EZScore.app` and copies it to `/Applications`. Double-clicking
 it opens a native window: program output in a scrolling pane, a command
-field (up/down arrows recall history). No Terminal is involved. The scoring
+field (up/down arrows recall history). A splash screen with the program
+artwork shows at startup; click it or press a key to begin. No Terminal is
+involved. The scoring
 engine runs in `~/.EZScore`, which is created if needed and is where meet
 files live. The help file ships inside the app. Closing the window sends
 `quit` to the engine first, so the save question appears in the window when

@@ -24,7 +24,7 @@ app: ezscore EZScoreGUI
 	cp app/Info.plist $(APP)/Contents/
 	cp EZScoreGUI $(APP)/Contents/MacOS/EZScore
 	cp ezscore ezscore.hlp $(APP)/Contents/Resources/
-	cp app/EZScore.icns app/EZScoreMark.jpg $(APP)/Contents/Resources/
+	cp app/EZScore.icns app/EZScoreMark.jpg app/Splash.webp $(APP)/Contents/Resources/
 	codesign -s - --force --deep $(APP)
 
 # regenerate app/EZScore.icns from the drawing code in app/make_icon.m

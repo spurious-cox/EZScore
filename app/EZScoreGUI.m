@@ -48,6 +48,89 @@
   }
 @end
 
+/* the startup splash and the "sleep" screen saver: the artwork with the app name,  */
+/* version and a prompt.  Wide windows show the art filling the window under a dark */
+/* gradient; tall windows show it whole with the text below.  A click or a key      */
+/* press dismisses it (the controller fades it out).                                */
+@interface SplashView : NSView
+@property (strong) NSImage *art;
+@property (assign) BOOL first;
+@property (copy)   void (^onDismiss)(void);
+@end
+
+@implementation SplashView
+- (BOOL)acceptsFirstResponder { return YES; }
+- (BOOL)acceptsFirstMouse:(NSEvent *)e { return YES; }
+- (void)mouseDown:(NSEvent *)e { if (self.onDismiss) self.onDismiss(); }
+- (void)keyDown:(NSEvent *)e   { if (self.onDismiss) self.onDismiss(); }
+
+/* one line of the title block: draws it centered with its top at y, returns its height */
+- (CGFloat)line:(NSString *)t size:(CGFloat)sz weight:(NSFontWeight)w alpha:(CGFloat)a top:(CGFloat)y draw:(BOOL)draw
+  {
+  NSShadow *sh = [[NSShadow alloc] init];
+  sh.shadowColor = [NSColor colorWithWhite:0 alpha:0.8];
+  sh.shadowBlurRadius = 5;
+  sh.shadowOffset = NSMakeSize(0, 0);
+  NSDictionary *at = @{ NSFontAttributeName : [NSFont systemFontOfSize:sz weight:w],
+                        NSForegroundColorAttributeName : [NSColor colorWithWhite:1 alpha:a],
+                        NSShadowAttributeName : sh };
+  NSSize ts = [t sizeWithAttributes:at];
+  if (draw)
+    [t drawAtPoint:NSMakePoint((self.bounds.size.width - ts.width) / 2, y - ts.height) withAttributes:at];
+  return ts.height;
+  }
+
+/* the four-line title block, its top at y */
+- (CGFloat)titlesTop:(CGFloat)y draw:(BOOL)draw
+  {
+  NSString *ver = [NSString stringWithFormat:@"Version %@",
+      [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @""];
+  NSString *go = self.first ? @"Click the window or press a key to begin"
+                            : @"Click the window or press a key to continue";
+  CGFloat top = y;
+  y -= [self line:@"EZScoring" size:48 weight:NSFontWeightBold alpha:1 top:y draw:draw] + 4;
+  y -= [self line:@"Meet Competitions" size:24 weight:NSFontWeightMedium alpha:1 top:y draw:draw] + 6;
+  y -= [self line:ver size:13 weight:NSFontWeightRegular alpha:0.8 top:y draw:draw] + 18;
+  y -= [self line:go size:18 weight:NSFontWeightSemibold alpha:1 top:y draw:draw];
+  return top - y;
+  }
+
+- (void)drawRect:(NSRect)dirty
+  {
+  NSRect b = self.bounds;
+  [[NSColor blackColor] set];
+  NSRectFill(b);
+  NSSize s = self.art.size;
+  BOOL art = self.art && s.width > 0 && s.height > 0;
+  if (b.size.height > b.size.width)
+    { /* tall: the whole image, with the text below it */
+    CGFloat w = b.size.width, h = art ? w * s.height / s.width : 0;
+    CGFloat tb = [self titlesTop:0 draw:NO];
+    CGFloat block = h + 24 + tb;
+    CGFloat y0 = (b.size.height - block) / 2 + tb + 24;        /* bottom of the image */
+    if (art)
+      [self.art drawInRect:NSMakeRect(0, y0, w, h) fromRect:NSZeroRect
+                 operation:NSCompositingOperationSourceOver fraction:1];
+    [self titlesTop:y0 - 24 draw:YES];
+    }
+  else
+    { /* wide: the image fills the window; the text sits on a dark gradient */
+    if (art)
+      {
+      CGFloat sc = MAX(b.size.width / s.width, b.size.height / s.height);
+      NSSize d = NSMakeSize(s.width * sc, s.height * sc);
+      [self.art drawInRect:NSMakeRect((b.size.width - d.width) / 2, (b.size.height - d.height) / 2, d.width, d.height)
+                  fromRect:NSZeroRect operation:NSCompositingOperationSourceOver fraction:1];
+      }
+    NSGradient *g = [[NSGradient alloc] initWithStartingColor:[NSColor colorWithWhite:0 alpha:0.78]
+                                                  endingColor:[NSColor colorWithWhite:0 alpha:0]];
+    [g drawInRect:NSMakeRect(0, 0, b.size.width, b.size.height * 0.55) angle:90];
+    CGFloat tb = [self titlesTop:0 draw:NO];
+    [self titlesTop:28 + tb draw:YES];
+    }
+  }
+@end
+
 @interface EZController : NSObject <NSApplicationDelegate, NSWindowDelegate,
                                     NSTextFieldDelegate>
 @property (strong) NSWindow      *window;
@@ -64,6 +147,9 @@
 @property (strong) NSPanel       *entryPanel;   /* the detached command field */
 @property (copy)   NSString      *termMode;     /* top, bottom or detach      */
 @property (copy)   NSString      *dockMode;     /* top or bottom: where it returns to */
+@property (strong) SplashView    *splash;       /* the startup splash / sleep screen saver */
+@property (assign) BOOL           splashSeen;   /* the startup splash has been dismissed once */
+@property (assign) BOOL           splashFading; /* the splash is fading out */
 @end
 
 @implementation EZController
@@ -576,6 +662,7 @@
   }
   [self addTitleBarMarks];
   [self.window makeFirstResponder:self.input];
+  [self showSplash];                                /* startup splash: waits for a click or key */
   [NSApp activateIgnoringOtherApps:YES];
 
   [self launchEngine];
@@ -702,10 +789,72 @@
   [self sendLine:line];
   }
 
+/* show the splash over the window: at startup, and for the unpublished 'sleep' command */
+- (void)showSplash
+  {
+  NSView *content = self.window.contentView;
+  if (!self.splash)
+    {
+    self.splash = [[SplashView alloc] initWithFrame:content.bounds];
+    self.splash.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+    self.splash.wantsLayer = YES;
+    NSString *path = [[NSBundle mainBundle] pathForResource:@"Splash" ofType:@"webp"];
+    self.splash.art = path ? [[NSImage alloc] initWithContentsOfFile:path] : nil;
+    __weak EZController *me = self;
+    self.splash.onDismiss = ^{ [me dismissSplash]; };
+    [content addSubview:self.splash positioned:NSWindowAbove relativeTo:nil];
+    }
+  else if (!self.splash.hidden && !self.splashFading)
+    return;
+  self.splash.first = !self.splashSeen;
+  self.splash.needsDisplay = YES;
+  self.splashFading = NO;
+  self.splash.alphaValue = 0;
+  self.splash.hidden = NO;
+  [NSAnimationContext runAnimationGroup:^(NSAnimationContext *c) {
+      c.duration = 1.0;
+      [[self.splash animator] setAlphaValue:1];
+    } completionHandler:nil];
+  [self.window makeKeyAndOrderFront:nil];
+  [self.window makeFirstResponder:self.splash];
+  }
+
+/* a click or key press: fade the splash out slowly, then put the cursor back in the command field */
+- (void)dismissSplash
+  {
+  if (!self.splash || self.splash.hidden || self.splashFading)
+    return;
+  self.splashFading = YES;
+  self.splashSeen = YES;
+  [NSAnimationContext runAnimationGroup:^(NSAnimationContext *c) {
+      c.duration = 3.0;
+      [[self.splash animator] setAlphaValue:0];
+    } completionHandler:^{
+      if (!self.splashFading)
+        return;                       /* 'sleep' brought it back during the fade */
+      self.splash.hidden = YES;
+      self.splashFading = NO;
+      if ([self.termMode isEqualToString:@"detach"])
+        {
+        [self.entryPanel makeKeyAndOrderFront:nil];
+        [self.entryPanel makeFirstResponder:self.input];
+        }
+      else
+        [self.window makeFirstResponder:self.input];
+    }];
+  [self.window makeFirstResponder:self.input];
+  }
+
 - (void)commandEntered:(id)sender
   {
   NSString *line = self.input.stringValue;
   self.input.stringValue = @"";
+  if ([[line stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]]
+       .lowercaseString isEqualToString:@"sleep"])
+    { /* unpublished: show the screen saver; not remembered, not sent to the engine */
+    [self showSplash];
+    return;
+    }
   if (line.length)
     { /* the last 100 commands are remembered */
     [self.history addObject:line];
