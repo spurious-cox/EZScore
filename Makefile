@@ -1,6 +1,7 @@
 # EZScore 2.0 -- command line build for modern macOS
 CC     = clang
-CFLAGS = -O2 -Wno-comment -Wno-deprecated-non-prototype -Wno-format \
+ARCH   = -arch arm64 -arch x86_64 -mmacosx-version-min=11.0
+CFLAGS = $(ARCH) -O2 -Wno-comment -Wno-deprecated-non-prototype -Wno-format \
          -Wno-incompatible-library-redeclaration -Wno-parentheses
 LDLIBS = -ledit -lsqlite3
 
@@ -16,7 +17,7 @@ ezscore: $(SRCS) src/*.h src/ezscore.ext
 APP = EZScore.app
 
 EZScoreGUI: app/EZScoreGUI.m
-	$(CC) -O2 -fobjc-arc -framework Cocoa -o EZScoreGUI app/EZScoreGUI.m
+	$(CC) $(ARCH) -O2 -fobjc-arc -framework Cocoa -o EZScoreGUI app/EZScoreGUI.m
 
 app: ezscore EZScoreGUI
 	rm -rf $(APP)

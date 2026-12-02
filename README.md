@@ -87,7 +87,7 @@ handicaps, time entry or event weighting.
 
     make install
 
-builds `EZScore.app` and copies it to `/Applications`. Double-clicking
+builds `EZScore.app` (a universal app: Apple silicon and Intel, macOS 11 or later) and copies it to `/Applications`. Double-clicking
 it opens a native window: program output in a scrolling pane, a command
 field (up/down arrows recall history). A splash screen with the program
 artwork shows at startup; click it or press a key to begin. No Terminal is
