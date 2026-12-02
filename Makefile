@@ -27,10 +27,8 @@ app: ezscore EZScoreGUI
 	cp app/EZScore.icns app/EZScoreMark.jpg app/Splash.webp $(APP)/Contents/Resources/
 	codesign -s - --force --deep $(APP)
 
-# regenerate app/EZScore.icns from the drawing code in app/make_icon.m
+# regenerate app/EZScore.icns from app/icon_1024.png
 icon:
-	clang -fobjc-arc -framework Cocoa -o /tmp/make_icon app/make_icon.m
-	/tmp/make_icon app/icon_1024.png
 	rm -rf /tmp/EZScore.iconset && mkdir /tmp/EZScore.iconset
 	for s in 16 32 128 256 512; do \
 	  sips -z $$s $$s app/icon_1024.png --out /tmp/EZScore.iconset/icon_$${s}x$${s}.png >/dev/null; \
