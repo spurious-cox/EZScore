@@ -596,7 +596,7 @@
                                             styleMask:style
                                               backing:NSBackingStoreBuffered
                                                 defer:NO];
-  self.window.title = @"EZScore";
+  self.window.title = @"EZScoring";
   /* the app name is the window title, at the beginning of the title bar */
   self.window.delegate = self;
 
