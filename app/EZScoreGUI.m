@@ -1070,8 +1070,8 @@
   [self.window makeFirstResponder:self.input];
   }
 
-/* HIStory [n | text] lists the remembered commands, newest first, each with its number  */
-/* (1 is the newest); % <n> puts that numbered command in the command field.  Both are handled here because the       */
+/* HIStory [n | text] lists the remembered commands, the newest (number 1) last, each   */
+/* with its number; % <n> puts that numbered command in the command field.  Both are handled here because the       */
 /* history lives in this window; neither is remembered or sent to the engine.           */
 - (BOOL)historyCommand:(NSString *)raw
   {
@@ -1111,7 +1111,7 @@
 
   if (digits)
     last = MAX(0, count - rest.integerValue);
-  for (NSInteger j = count - 1; j >= last; j--)
+  for (NSInteger j = last; j < count; j++)      /* oldest first, so 1 ends up at the bottom */
     {
     NSString *h = self.history[(NSUInteger) j];
     if (rest.length && !digits && [h rangeOfString:rest options:NSCaseInsensitiveSearch].location == NSNotFound)
