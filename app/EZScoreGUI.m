@@ -55,6 +55,7 @@
 @interface SplashView : NSView
 @property (strong) NSImage *art;
 @property (assign) BOOL first;
+@property (assign) BOOL goodbye;     /* after 'quit': the last line reads Goodbye */
 @property (copy)   void (^onDismiss)(void);
 @end
 
@@ -85,7 +86,8 @@
   {
   NSString *ver = [NSString stringWithFormat:@"Version %@",
       [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @""];
-  NSString *go = self.first ? @"Click the window or press a key to begin"
+  NSString *go = self.goodbye ? @"Goodbye"
+               : self.first ? @"Click the window or press a key to begin"
                             : @"Click the window or press a key to continue";
   CGFloat top = y;
   y -= [self line:@"EZScoring" size:48 weight:NSFontWeightBold alpha:1 top:y draw:draw] + 4;
@@ -143,6 +145,7 @@
 @property (strong) NSMutableArray<NSString *> *history;
 @property (assign) NSInteger      historyPos;
 @property (assign) BOOL           quitting;
+@property (assign) BOOL           goodbyeStarted; /* the Goodbye splash is running */
 @property (strong) NSString      *workDir;
 @property (strong) NSPanel       *entryPanel;   /* the detached command field */
 @property (copy)   NSString      *termMode;     /* top, bottom or detach      */
@@ -949,7 +952,7 @@
       EZController *me = weakSelf;
       if (!me) return;
       if (me.quitting)
-        [NSApp terminate:nil];
+        [me goodbyeThenTerminate];
       else
         {
         [me appendOutput:@"\n[EZScore engine exited - close the window to quit]\n"];
@@ -1042,6 +1045,26 @@
     } completionHandler:nil];
   [self.window makeKeyAndOrderFront:nil];
   [self.window makeFirstResponder:self.splash];
+  }
+
+/* after 'quit': show the splash with Goodbye, hold it, fade the whole window out over   */
+/* the last second (3 seconds in all), then close the program                          */
+- (void)goodbyeThenTerminate
+  {
+  if (self.goodbyeStarted)
+    return;
+  self.goodbyeStarted = YES;
+  self.input.enabled = NO;
+  [self.entryPanel orderOut:nil];
+  [self showSplash];                      /* fades in over one second */
+  self.splash.goodbye = YES;
+  self.splash.needsDisplay = YES;
+  dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t) (2.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+    [NSAnimationContext runAnimationGroup:^(NSAnimationContext *c) {
+        c.duration = 1.0;
+        [[self.window animator] setAlphaValue:0];
+      } completionHandler:^{ [NSApp terminate:nil]; }];
+    });
   }
 
 /* a click or key press: fade the splash out slowly, then put the cursor back in the command field */
