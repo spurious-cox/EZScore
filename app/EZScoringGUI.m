@@ -4,14 +4,14 @@
 /*
 /*       COPYRIGHT (c) 1993 Tim McCoy,  All rights reserved.
 /*
-/*   2.4-r12: native Cocoa window for EZScore.  The window shows the
+/*   2.4-r12: native Cocoa window for EZScoring.  The window shows the
 /*   program output in a scrolling monospaced view with a command field
 /*   below it.  The original C engine runs unmodified as a subprocess
-/*   (Contents/Resources/ezscore) working in ~/.EZScore (2.4-r19;
-/*   formerly ~/Documents/EZScore).
+/*   (Contents/Resources/ezscoring) working in ~/.EZScoring (2.4-r19;
+/*   formerly ~/Documents/EZScoring).
 /*   Up and down arrows in the command field recall the last 100 commands, kept between launches.
 /*   2.4-r13: standard menu bar.  File Open/Save drive the engine's
-/*   '<' and '>' commands; the Help menu is built from ezscore.hlp and
+/*   '<' and '>' commands; the Help menu is built from ezscoring.hlp and
 /*   choosing a topic prints that command's instructions in the window.
 /*
 /*****************************************************************************/
@@ -162,14 +162,14 @@
 
 - (NSString *)historyPath
 {
-  return [[NSHomeDirectory() stringByAppendingPathComponent:@".EZScore"]
+  return [[NSHomeDirectory() stringByAppendingPathComponent:@".EZScoring"]
           stringByAppendingPathComponent:@".history"];
 }
 
 /* the program's mark (Tim's image, used as supplied) as a view of the given size */
 - (NSImageView *)markViewWithSize:(CGFloat)size
   {
-  NSString *path = [[NSBundle mainBundle] pathForResource:@"EZScoreMark" ofType:@"jpg"];
+  NSString *path = [[NSBundle mainBundle] pathForResource:@"EZScoringMark" ofType:@"jpg"];
   NSImage *img = [[NSImage alloc] initWithContentsOfFile:path];
   NSImageView *v = [[NSImageView alloc] initWithFrame:NSMakeRect(0, 0, size, size)];
   v.image = img;
@@ -206,20 +206,20 @@
   NSMenu *mainMenu = [[NSMenu alloc] init];
 
   /* application menu */
-  NSMenuItem *appItem = [mainMenu addItemWithTitle:@"EZScore" action:nil keyEquivalent:@""];
-  NSMenu *appMenu = [[NSMenu alloc] initWithTitle:@"EZScore"];
-  [appMenu addItemWithTitle:@"About EZScore"
+  NSMenuItem *appItem = [mainMenu addItemWithTitle:@"EZScoring" action:nil keyEquivalent:@""];
+  NSMenu *appMenu = [[NSMenu alloc] initWithTitle:@"EZScoring"];
+  [appMenu addItemWithTitle:@"About EZScoring"
                      action:@selector(orderFrontStandardAboutPanel:)
               keyEquivalent:@""];
   [appMenu addItem:[NSMenuItem separatorItem]];
-  [appMenu addItemWithTitle:@"Hide EZScore" action:@selector(hide:) keyEquivalent:@"h"];
+  [appMenu addItemWithTitle:@"Hide EZScoring" action:@selector(hide:) keyEquivalent:@"h"];
   NSMenuItem *hideOthers = [appMenu addItemWithTitle:@"Hide Others"
                                               action:@selector(hideOtherApplications:)
                                        keyEquivalent:@"h"];
   hideOthers.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagOption;
   [appMenu addItemWithTitle:@"Show All" action:@selector(unhideAllApplications:) keyEquivalent:@""];
   [appMenu addItem:[NSMenuItem separatorItem]];
-  [appMenu addItemWithTitle:@"Quit EZScore" action:@selector(terminate:) keyEquivalent:@"q"];
+  [appMenu addItemWithTitle:@"Quit EZScoring" action:@selector(terminate:) keyEquivalent:@"q"];
   appItem.submenu = appMenu;
 
   /* file menu */
@@ -293,7 +293,7 @@
   /* help menu, built from the help file that ships in the bundle */
   NSMenuItem *helpItem = [mainMenu addItemWithTitle:@"Help" action:nil keyEquivalent:@""];
   NSMenu *helpMenu = [[NSMenu alloc] initWithTitle:@"Help"];
-  mi = [helpMenu addItemWithTitle:@"EZScore Help (all topics)"
+  mi = [helpMenu addItemWithTitle:@"EZScoring Help (all topics)"
                            action:@selector(helpTopics:) keyEquivalent:@"?"];
   mi.target = self;
   mi = [helpMenu addItemWithTitle:@"Every Command, In Detail"
@@ -307,12 +307,12 @@
   [NSApp setMainMenu:mainMenu];
   }
 
-/* parse ezscore.hlp: 'TOPIC' lines are topics, '= name =' lines start  */
+/* parse ezscoring.hlp: 'TOPIC' lines are topics, '= name =' lines start  */
 /* a section, which becomes a submenu of the Help menu                  */
 - (void)addHelpTopicsToMenu:(NSMenu *)helpMenu
   {
   NSString *path = [[[NSBundle mainBundle] resourcePath]
-                       stringByAppendingPathComponent:@"ezscore.hlp"];
+                       stringByAppendingPathComponent:@"ezscoring.hlp"];
   NSString *text = [NSString stringWithContentsOfFile:path
                                              encoding:NSUTF8StringEncoding
                                                 error:nil];
@@ -454,17 +454,17 @@
                     styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable |
                               NSWindowStyleMaskResizable | NSWindowStyleMaskUtilityWindow
                       backing:NSBackingStoreBuffered defer:NO];
-      self.entryPanel.title = @"EZScore Command";
+      self.entryPanel.title = @"EZScoring Command";
       self.entryPanel.floatingPanel = YES;
       self.entryPanel.hidesOnDeactivate = NO;
       self.entryPanel.releasedWhenClosed = NO;
       self.entryPanel.delegate = self;
-      if (![self.entryPanel setFrameUsingName:@"EZScoreEntry"])
+      if (![self.entryPanel setFrameUsingName:@"EZScoringEntry"])
         { /* first time: just below the main window */
         NSRect mf = self.window.frame;
         [self.entryPanel setFrameOrigin:NSMakePoint(mf.origin.x, MAX(0, mf.origin.y - h - 56))];
         }
-      [self.entryPanel setFrameAutosaveName:@"EZScoreEntry"];
+      [self.entryPanel setFrameAutosaveName:@"EZScoringEntry"];
       }
     self.entryPanel.contentMinSize = NSMakeSize(MAX(320, self.barWidth + 16), h + 16 + bh);
     self.entryPanel.contentMaxSize = NSMakeSize(4000, h + 16 + bh);
@@ -799,7 +799,7 @@
 - (void)applicationDidFinishLaunching:(NSNotification *)note
   {
   self.history = [NSMutableArray array];
-  { /* the last 100 commands persist between launches (~/.EZScore/.history) */
+  { /* the last 100 commands persist between launches (~/.EZScoring/.history) */
   NSString *saved = [NSString stringWithContentsOfFile:[self historyPath]
                                               encoding:NSUTF8StringEncoding error:nil];
   for (NSString *l in [saved componentsSeparatedByString:@"\n"])
@@ -810,7 +810,7 @@
   }
   self.historyPos = (NSInteger) self.history.count;
   self.quitting = NO;
-  self.workDir = [NSHomeDirectory() stringByAppendingPathComponent:@".EZScore"];
+  self.workDir = [NSHomeDirectory() stringByAppendingPathComponent:@".EZScoring"];
   [[NSFileManager defaultManager] createDirectoryAtPath:self.workDir
                             withIntermediateDirectories:YES
                                              attributes:nil
@@ -874,9 +874,9 @@
   [self buildBar];
 
   /* the window's position and size are remembered between launches */
-  if (![self.window setFrameUsingName:@"EZScoreMain"])
+  if (![self.window setFrameUsingName:@"EZScoringMain"])
     [self.window center];
-  [self.window setFrameAutosaveName:@"EZScoreMain"];
+  [self.window setFrameAutosaveName:@"EZScoringMain"];
 
   [self.window makeKeyAndOrderFront:nil];
   { /* where the command field was last time; read before anything re-places it */
@@ -921,7 +921,7 @@
 - (void)launchEngine
   {
   NSString *resources = [[NSBundle mainBundle] resourcePath];
-  NSString *engine = [resources stringByAppendingPathComponent:@"ezscore"];
+  NSString *engine = [resources stringByAppendingPathComponent:@"ezscoring"];
 
   self.task = [[NSTask alloc] init];
   self.task.executableURL = [NSURL fileURLWithPath:engine];
@@ -955,7 +955,7 @@
         [me goodbyeThenTerminate];
       else
         {
-        [me appendOutput:@"\n[EZScore engine exited - close the window to quit]\n"];
+        [me appendOutput:@"\n[EZScoring engine exited - close the window to quit]\n"];
         me.input.enabled = NO;
         }
       });
@@ -963,7 +963,7 @@
 
   NSError *err = nil;
   if (![self.task launchAndReturnError:&err])
-    [self appendOutput:[NSString stringWithFormat:@"Could not start the EZScore engine: %@\n",
+    [self appendOutput:[NSString stringWithFormat:@"Could not start the EZScoring engine: %@\n",
                         err.localizedDescription]];
   else
     [self appendOutput:[NSString stringWithFormat:@"[meet files live in %@]\n", self.workDir]];
@@ -1275,6 +1275,13 @@ int main(int argc, const char *argv[])
   {
   @autoreleasepool
     {
+    { /* 2.4-r39: the data folder moves from ~/.EZScore to ~/.EZScoring once */
+      NSFileManager *fm = [NSFileManager defaultManager];
+      NSString *oldD = [NSHomeDirectory() stringByAppendingPathComponent:@".EZScore"];
+      NSString *newD = [NSHomeDirectory() stringByAppendingPathComponent:@".EZScoring"];
+      if (![fm fileExistsAtPath:newD] && [fm fileExistsAtPath:oldD])
+        [fm moveItemAtPath:oldD toPath:newD error:nil];
+    }
     NSApplication *app = [NSApplication sharedApplication];
     [app setActivationPolicy:NSApplicationActivationPolicyRegular];
     EZController *c = [[EZController alloc] init];
