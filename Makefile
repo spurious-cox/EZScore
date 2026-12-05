@@ -13,7 +13,7 @@ ezscoring: $(SRCS) src/*.h src/ezscoring.ext
 
 # assemble EZScoring.app locally, then 'make install' copies it to /Applications
 # .PHONY is required: the 'app' target name collides with the app/ directory
-.PHONY: app install icon clean
+.PHONY: app install icon clean sandbox appstore
 APP = EZScoring.app
 
 EZScoringGUI: app/EZScoringGUI.m
@@ -26,6 +26,8 @@ app: ezscoring EZScoringGUI
 	cp EZScoringGUI $(APP)/Contents/MacOS/EZScoring
 	cp ezscoring ezscoring.hlp $(APP)/Contents/Resources/
 	cp app/EZScoring.icns app/EZScoringMark.jpg app/Splash.webp $(APP)/Contents/Resources/
+	cp -R app/Seed $(APP)/Contents/Resources/Seed
+	xattr -cr $(APP)
 	codesign -s - --force --deep $(APP)
 
 # regenerate app/EZScoring.icns from app/icon_1024.png
@@ -45,3 +47,17 @@ install: app
 clean:
 	rm -f ezscoring
 	rm -rf ezscoring.dSYM $(APP)
+
+# sandboxed build for the Mac App Store.  'make sandbox' signs ad hoc, for testing the
+# sandbox locally; 'make appstore SIGN_APP="3rd Party Mac Developer Application: ..."
+# SIGN_PKG="3rd Party Mac Developer Installer: ..." PROFILE=path/to.provisionprofile'
+# signs for upload and writes EZScoring.pkg
+SIGN_APP ?= -
+sandbox: app
+	rm -rf $(APP) && $(MAKE) app >/dev/null
+	cp $(PROFILE) $(APP)/Contents/embedded.provisionprofile 2>/dev/null || true
+	codesign -s "$(SIGN_APP)" --force --entitlements app/EZScoringEngine.entitlements $(APP)/Contents/Resources/ezscoring
+	codesign -s "$(SIGN_APP)" --force --options runtime --entitlements app/EZScoring.entitlements $(APP)
+
+appstore: sandbox
+	productbuild --component $(APP) /Applications --sign "$(SIGN_PKG)" EZScoring.pkg

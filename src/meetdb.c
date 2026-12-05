@@ -221,7 +221,8 @@ int meetdb_load(char *filename)
   sqlite3       *db = NULL;
   sqlite3_stmt  *st;
   FILE          *f;
-  char           script[] = "/tmp/ezscoring_load_XXXXXX";
+  char           script[TLEN];
+  const char    *td = getenv("TMPDIR");
   char           cmd[TLEN * 2];
   int            fd, rc;
 
@@ -234,6 +235,7 @@ int meetdb_load(char *filename)
     return (0);
     }
   sqlite3_finalize(st);
+  (void)snprintf(script, sizeof script, "%s/ezscoring_load_XXXXXX", (td && *td) ? td : "/tmp");
   fd = mkstemp(script);
   if (fd < 0 || !(f = fdopen(fd, "w")))
     {

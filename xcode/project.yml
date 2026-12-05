@@ -1,0 +1,67 @@
+# XcodeGen spec for EZScoring (Mac App Store build) -- v2.0
+# The Makefile remains the way to build the Developer ID / Homebrew app;
+# this project exists to archive and upload the sandboxed Mac App Store build.
+# Regenerate: cd "$HOME/Application Support/EZScoring/xcode" && xcodegen generate
+name: EZScoring
+options:
+  bundleIdPrefix: com.timmccoy
+  deploymentTarget:
+    macOS: "12.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: RUDN8D7ZN9
+    CODE_SIGN_STYLE: Automatic
+    ARCHS: "arm64 x86_64"
+    ONLY_ACTIVE_ARCH: NO
+targets:
+  engine:
+    type: tool
+    platform: macOS
+    sources:
+      - path: ../src
+        includes: ["ezscoring.c", "editcmd.c", "keyword.c", "sendhelp.c", "ezstat.c", "srtprnt.c", "meetdb.c", "cformat.c", "countries.c", "avery.c"]
+    settings:
+      base:
+        PRODUCT_NAME: ezscoring
+        PRODUCT_BUNDLE_IDENTIFIER: com.timmccoy.ezscoring.engine
+        HEADER_SEARCH_PATHS: ["$(SRCROOT)/../src"]
+        OTHER_LDFLAGS: ["-ledit", "-lsqlite3"]
+        OTHER_CFLAGS: ["-Wno-comment", "-Wno-deprecated-non-prototype", "-Wno-format", "-Wno-incompatible-library-redeclaration", "-Wno-parentheses"]
+        CODE_SIGN_ENTITLEMENTS: ../app/EZScoringEngine.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        CLANG_ENABLE_MODULES: NO
+        GCC_C_LANGUAGE_STANDARD: gnu17
+        SKIP_INSTALL: YES
+  EZScoring:
+    type: application
+    platform: macOS
+    sources:
+      - path: ../app/EZScoringGUI.m
+        compilerFlags: ["-fobjc-arc"]
+      - path: ../app/EZScoring.icns
+        buildPhase: resources
+      - path: ../app/EZScoringMark.jpg
+        buildPhase: resources
+      - path: ../app/Splash.webp
+        buildPhase: resources
+      - path: ../ezscoring.hlp
+        buildPhase: resources
+      - path: ../app/Seed
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: engine
+        embed: true
+        codeSign: true
+        copy:
+          destination: resources
+      - sdk: Cocoa.framework
+    settings:
+      base:
+        PRODUCT_NAME: EZScoring
+        PRODUCT_BUNDLE_IDENTIFIER: com.timmccoy.EZScoring
+        INFOPLIST_FILE: ../app/Info-AppStore.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: ../app/EZScoring.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        COMBINE_HIDPI_IMAGES: YES

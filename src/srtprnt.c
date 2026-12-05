@@ -769,14 +769,15 @@ void cups_list(void)
 /* 2.0: a print job is collected in a temporary file and handed to lpr when */
 /* the job is closed, so a job with no output sends nothing (lpr refuses an  */
 /* empty request) and says so                                                */
-static char  print_tmp[64] = "";
+static char  print_tmp[512] = "";
 static char  print_cmd[512] = "";
 
 static FILE *open_print_job(const char *cmd)
   {
-  int    fd;
-  FILE  *f;
-  (void)strcpy(print_tmp, "/tmp/ezscoring_print_XXXXXX");
+  int          fd;
+  FILE        *f;
+  const char  *td = getenv("TMPDIR");
+  (void)snprintf(print_tmp, sizeof print_tmp, "%s/ezscoring_print_XXXXXX", (td && *td) ? td : "/tmp");
   fd = mkstemp(print_tmp);
   if (fd < 0 || !(f = fdopen(fd, "w")))
     return ((FILE *) NULL);

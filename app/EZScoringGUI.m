@@ -377,7 +377,19 @@
   [panel beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse r)
     {
     if (r == NSModalResponseOK && panel.URL)
-      [self submitCommand:[NSString stringWithFormat:@"< \"%@\"", panel.URL.path]];
+      {
+      NSString *path = panel.URL.path;
+      /* sandboxed (App Store) build: the engine cannot read outside its container, so a */
+      /* chosen file elsewhere is first copied into the meets folder                    */
+      if (getenv("APP_SANDBOX_CONTAINER_ID") && ![path hasPrefix:self.workDir])
+        {
+        NSString *dst = [self.workDir stringByAppendingPathComponent:panel.URL.lastPathComponent];
+        [[NSFileManager defaultManager] removeItemAtPath:dst error:nil];
+        if ([[NSFileManager defaultManager] copyItemAtPath:path toPath:dst error:nil])
+          path = dst;
+        }
+      [self submitCommand:[NSString stringWithFormat:@"< \"%@\"", path]];
+      }
     }];
   }
 
@@ -394,8 +406,36 @@
   [panel beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse r)
     {
     if (r == NSModalResponseOK && panel.URL)
-      [self submitCommand:[NSString stringWithFormat:@"> \"%@\"", panel.URL.path]];
+      {
+      if (!getenv("APP_SANDBOX_CONTAINER_ID") || [panel.URL.path hasPrefix:self.workDir])
+        [self submitCommand:[NSString stringWithFormat:@"> \"%@\"", panel.URL.path]];
+      else
+        { /* sandboxed: the engine saves into its meets folder, then the file is copied to the chosen place */
+        NSString *tmp = [self.workDir stringByAppendingPathComponent:panel.URL.lastPathComponent];
+        NSURL *dest = panel.URL;
+        NSDate *start = [NSDate date];
+        [self submitCommand:[NSString stringWithFormat:@"> \"%@\"", tmp]];
+        [self copySavedFile:tmp to:dest after:start tries:25];
+        }
+      }
     }];
+  }
+
+/* waits for the engine to finish writing src, then copies it to dest (sandbox Save As) */
+- (void)copySavedFile:(NSString *)src to:(NSURL *)dest after:(NSDate *)start tries:(int)n
+  {
+  NSFileManager *fm = [NSFileManager defaultManager];
+  NSDate *mod = [[fm attributesOfItemAtPath:src error:nil] fileModificationDate];
+  if (mod && [mod timeIntervalSinceDate:start] >= -1.0)
+    {
+    [fm removeItemAtURL:dest error:nil];
+    if (![fm copyItemAtURL:[NSURL fileURLWithPath:src] toURL:dest error:nil])
+      [self appendOutput:[NSString stringWithFormat:@"Could not copy the meet to %@.\n", dest.path]];
+    return;
+    }
+  if (n > 0)
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.2 * NSEC_PER_SEC)),
+                   dispatch_get_main_queue(), ^{ [self copySavedFile:src to:dest after:start tries:n - 1]; });
   }
 
 /* Edit > Copy All Output (Option-Command-C): the whole output pane to the clipboard */
@@ -918,8 +958,28 @@
   [tb addSubview:cr];
   }
 
+/* copies the bundled templates and examples into the meets folder; a file already there is kept */
+- (void)seedBundledFiles
+  {
+  NSFileManager *fm = [NSFileManager defaultManager];
+  NSString *seed = [[[NSBundle mainBundle] resourcePath] stringByAppendingPathComponent:@"Seed"];
+  for (NSString *sub in @[@"templates", @"examples"])
+    {
+    NSString *from = [seed stringByAppendingPathComponent:sub];
+    NSString *to = [self.workDir stringByAppendingPathComponent:sub];
+    [fm createDirectoryAtPath:to withIntermediateDirectories:YES attributes:nil error:nil];
+    for (NSString *n in [fm contentsOfDirectoryAtPath:from error:nil])
+      {
+      NSString *dst = [to stringByAppendingPathComponent:n];
+      if (![fm fileExistsAtPath:dst])
+        [fm copyItemAtPath:[from stringByAppendingPathComponent:n] toPath:dst error:nil];
+      }
+    }
+  }
+
 - (void)launchEngine
   {
+  [self seedBundledFiles];
   NSString *resources = [[NSBundle mainBundle] resourcePath];
   NSString *engine = [resources stringByAppendingPathComponent:@"ezscoring"];
 

@@ -2,15 +2,15 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleName</key>
-	<string>EZScoring</string>
 	<key>CFBundleDisplayName</key>
 	<string>EZScoring</string>
-	<key>CFBundleIdentifier</key>
-	<string>com.timmccoy.ezscoring</string>
 	<key>CFBundleExecutable</key>
 	<string>EZScoring</string>
 	<key>CFBundleIconFile</key>
+	<string>EZScoring</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.timmccoy.ezscoring</string>
+	<key>CFBundleName</key>
 	<string>EZScoring</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
@@ -18,8 +18,10 @@
 	<string>2.0</string>
 	<key>CFBundleVersion</key>
 	<string>2.0</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
 	<key>LSMinimumSystemVersion</key>
-	<string>11.0</string>
+	<string>12.0</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
