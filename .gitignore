@@ -6,3 +6,4 @@ EZScoringGUI
 EZScoring.app/
 *.o
 *.dSYM/
+dist/
