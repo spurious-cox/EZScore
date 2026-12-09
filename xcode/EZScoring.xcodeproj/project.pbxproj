@@ -9,20 +9,27 @@
 /* Begin PBXBuildFile section */
 		12FE190D845219E99F689DAF /* EZController+Files.m in Sources */ = {isa = PBXBuildFile; fileRef = 56B898A0BD36A1A1966086D2 /* EZController+Files.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 		1EA75A36D4541337DC93F42E /* ezscoring.c in Sources */ = {isa = PBXBuildFile; fileRef = 066B0FA8548C2946040C5DD3 /* ezscoring.c */; };
+		2342B58F0ACB97D0A2F8E7DC /* labels.c in Sources */ = {isa = PBXBuildFile; fileRef = DB761493BFD2FEF5546D841C /* labels.c */; };
 		26CEC1A990CB82B8D06B27B7 /* editcmd.c in Sources */ = {isa = PBXBuildFile; fileRef = D9B95B82B1AAA4CE27197DEB /* editcmd.c */; };
 		30C5A36FD5748039716F75E8 /* EZScoringGUI.m in Sources */ = {isa = PBXBuildFile; fileRef = 307CF79D844A76EDEA6B0FDA /* EZScoringGUI.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 		318DCB02D08901B0741267CE /* countries.c in Sources */ = {isa = PBXBuildFile; fileRef = 577828554FFAAACB4796E289 /* countries.c */; };
 		38D3ED1C767B16035DA4C4E7 /* Seed in Resources */ = {isa = PBXBuildFile; fileRef = 59C2A21CC4523B7711BD13C3 /* Seed */; };
 		3CF90889A2D0254CEB480350 /* EZScoringMark.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 2423ED561F4772A9896993FE /* EZScoringMark.jpg */; };
 		3D54B3F6093253D6E10CBB0E /* EZController+Engine.m in Sources */ = {isa = PBXBuildFile; fileRef = D0773241D3D944C63AF57B3C /* EZController+Engine.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
+		4F7B52DDA33AC39A532BE693 /* reports.c in Sources */ = {isa = PBXBuildFile; fileRef = EF2303AD3B9C52EFC7336C34 /* reports.c */; };
 		675CE20DB5A3653FEA3ADB99 /* cformat.c in Sources */ = {isa = PBXBuildFile; fileRef = F33E3442138557F10E80B423 /* cformat.c */; };
+		6F5CE58AE17C3F02D319C2A5 /* scoring.c in Sources */ = {isa = PBXBuildFile; fileRef = 782A6780C1C4365D19EC2FEF /* scoring.c */; };
 		8A5B7F0C4AB9B54C6CED79D4 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F93F7D45012F5C52110FC83E /* Cocoa.framework */; };
 		92C84EF0B5E0CF02F948A458 /* meetdb.c in Sources */ = {isa = PBXBuildFile; fileRef = 9BE232FC340111A9EE9E7947 /* meetdb.c */; };
+		9705C26BA65CE467CC035974 /* templates.c in Sources */ = {isa = PBXBuildFile; fileRef = 36AB876112196078640D7CD0 /* templates.c */; };
 		A6D5574EB9642DC475FE661E /* ezscoring.hlp in Resources */ = {isa = PBXBuildFile; fileRef = E6BC0E4A1C515C7965926241 /* ezscoring.hlp */; };
+		B34A6973E334DE1711E18620 /* meetfile.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B871A0CC9F83240010390AB /* meetfile.c */; };
+		B370F0E84F012CB8D0532766 /* parse.c in Sources */ = {isa = PBXBuildFile; fileRef = 6E0AB43EE65BE12AF4EACAA0 /* parse.c */; };
 		B724CD78CC53EFAA47477A83 /* sendhelp.c in Sources */ = {isa = PBXBuildFile; fileRef = A689865D9F483CD65BCED57B /* sendhelp.c */; };
 		B8103174C80A7C9CEBF2A850 /* EZViews.m in Sources */ = {isa = PBXBuildFile; fileRef = 97F75E20C6063BB0BCF74560 /* EZViews.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 		C2EAA7F6F381AF15843A176C /* EZController+Menus.m in Sources */ = {isa = PBXBuildFile; fileRef = 1BD869E9659FA8C0248FC42E /* EZController+Menus.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 		C44B2C1E4429F43AA969E068 /* EZScoring.icns in Resources */ = {isa = PBXBuildFile; fileRef = 06ED5E16754BC94E4A1C4E3E /* EZScoring.icns */; };
+		C4D14A1E9D8BE135099740A3 /* meettext.c in Sources */ = {isa = PBXBuildFile; fileRef = CCEE0EAFF3D45F43D8DB06EF /* meettext.c */; };
 		C90987AB9D376DB6FF2B220A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 15D3FCDFA4A8040514FC44C2 /* main.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 		CF37C17FA5AD6FC249FFB0D9 /* Splash.webp in Resources */ = {isa = PBXBuildFile; fileRef = F7BCA4D26533C9EA863D5CD1 /* Splash.webp */; };
 		CF89516422A4906F9CCB4744 /* keyword.c in Sources */ = {isa = PBXBuildFile; fileRef = 4BCD178EB59A15CEF942CF4A /* keyword.c */; };
@@ -31,6 +38,9 @@
 		D17B7502EBB22B620595B744 /* EZController+Window.m in Sources */ = {isa = PBXBuildFile; fileRef = 4C70177F833DA555658F272E /* EZController+Window.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 		D4B63B386A9B8F3BB9EDDAB0 /* avery.c in Sources */ = {isa = PBXBuildFile; fileRef = 148819ED458028223BF56A9E /* avery.c */; };
 		DC33D340DAF43F4C777C6BC5 /* ezstat.c in Sources */ = {isa = PBXBuildFile; fileRef = 9F02A7C703EB8872E79D2F1E /* ezstat.c */; };
+		DDF35C3B8264987C0C317360 /* printer.c in Sources */ = {isa = PBXBuildFile; fileRef = 40D502FDD03B43BD769926D4 /* printer.c */; };
+		FD5DE2930436A4327899A60D /* members.c in Sources */ = {isa = PBXBuildFile; fileRef = BD3528AADAA346D59F134044 /* members.c */; };
+		FEAE21FBBD0EFE1A4DF6278E /* sorting.c in Sources */ = {isa = PBXBuildFile; fileRef = A00F1ADA3526044507C54A98 /* sorting.c */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -67,6 +77,8 @@
 		1BD869E9659FA8C0248FC42E /* EZController+Menus.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "EZController+Menus.m"; sourceTree = "<group>"; };
 		2423ED561F4772A9896993FE /* EZScoringMark.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = EZScoringMark.jpg; sourceTree = "<group>"; };
 		307CF79D844A76EDEA6B0FDA /* EZScoringGUI.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EZScoringGUI.m; sourceTree = "<group>"; };
+		36AB876112196078640D7CD0 /* templates.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = templates.c; sourceTree = "<group>"; };
+		40D502FDD03B43BD769926D4 /* printer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = printer.c; sourceTree = "<group>"; };
 		4BCD178EB59A15CEF942CF4A /* keyword.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = keyword.c; sourceTree = "<group>"; };
 		4C70177F833DA555658F272E /* EZController+Window.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "EZController+Window.m"; sourceTree = "<group>"; };
 		5134BE56DE0633B56CA584BC /* EZScoring.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EZScoring.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -74,14 +86,22 @@
 		56B898A0BD36A1A1966086D2 /* EZController+Files.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "EZController+Files.m"; sourceTree = "<group>"; };
 		577828554FFAAACB4796E289 /* countries.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = countries.c; sourceTree = "<group>"; };
 		59C2A21CC4523B7711BD13C3 /* Seed */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Seed; path = ../app/Seed; sourceTree = SOURCE_ROOT; };
+		5B871A0CC9F83240010390AB /* meetfile.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = meetfile.c; sourceTree = "<group>"; };
+		6E0AB43EE65BE12AF4EACAA0 /* parse.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = parse.c; sourceTree = "<group>"; };
 		767A774ECD69B55BEAA3F6BB /* EZController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EZController.h; sourceTree = "<group>"; };
+		782A6780C1C4365D19EC2FEF /* scoring.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = scoring.c; sourceTree = "<group>"; };
 		97F75E20C6063BB0BCF74560 /* EZViews.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EZViews.m; sourceTree = "<group>"; };
 		9BE232FC340111A9EE9E7947 /* meetdb.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = meetdb.c; sourceTree = "<group>"; };
 		9F02A7C703EB8872E79D2F1E /* ezstat.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = ezstat.c; sourceTree = "<group>"; };
+		A00F1ADA3526044507C54A98 /* sorting.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sorting.c; sourceTree = "<group>"; };
 		A689865D9F483CD65BCED57B /* sendhelp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = sendhelp.c; sourceTree = "<group>"; };
+		BD3528AADAA346D59F134044 /* members.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = members.c; sourceTree = "<group>"; };
+		CCEE0EAFF3D45F43D8DB06EF /* meettext.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = meettext.c; sourceTree = "<group>"; };
 		D0773241D3D944C63AF57B3C /* EZController+Engine.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "EZController+Engine.m"; sourceTree = "<group>"; };
 		D9B95B82B1AAA4CE27197DEB /* editcmd.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = editcmd.c; sourceTree = "<group>"; };
+		DB761493BFD2FEF5546D841C /* labels.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = labels.c; sourceTree = "<group>"; };
 		E6BC0E4A1C515C7965926241 /* ezscoring.hlp */ = {isa = PBXFileReference; path = ezscoring.hlp; sourceTree = "<group>"; };
+		EF2303AD3B9C52EFC7336C34 /* reports.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = reports.c; sourceTree = "<group>"; };
 		F33E3442138557F10E80B423 /* cformat.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = cformat.c; sourceTree = "<group>"; };
 		F7BCA4D26533C9EA863D5CD1 /* Splash.webp */ = {isa = PBXFileReference; path = Splash.webp; sourceTree = "<group>"; };
 		F93F7D45012F5C52110FC83E /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
@@ -158,9 +178,19 @@
 				066B0FA8548C2946040C5DD3 /* ezscoring.c */,
 				9F02A7C703EB8872E79D2F1E /* ezstat.c */,
 				4BCD178EB59A15CEF942CF4A /* keyword.c */,
+				DB761493BFD2FEF5546D841C /* labels.c */,
 				9BE232FC340111A9EE9E7947 /* meetdb.c */,
+				5B871A0CC9F83240010390AB /* meetfile.c */,
+				CCEE0EAFF3D45F43D8DB06EF /* meettext.c */,
+				BD3528AADAA346D59F134044 /* members.c */,
+				6E0AB43EE65BE12AF4EACAA0 /* parse.c */,
+				40D502FDD03B43BD769926D4 /* printer.c */,
+				EF2303AD3B9C52EFC7336C34 /* reports.c */,
+				782A6780C1C4365D19EC2FEF /* scoring.c */,
 				A689865D9F483CD65BCED57B /* sendhelp.c */,
+				A00F1ADA3526044507C54A98 /* sorting.c */,
 				0BD70DABA48B4FA2346E8943 /* srtprnt.c */,
+				36AB876112196078640D7CD0 /* templates.c */,
 			);
 			name = src;
 			path = ../src;
@@ -296,9 +326,19 @@
 				1EA75A36D4541337DC93F42E /* ezscoring.c in Sources */,
 				DC33D340DAF43F4C777C6BC5 /* ezstat.c in Sources */,
 				CF89516422A4906F9CCB4744 /* keyword.c in Sources */,
+				2342B58F0ACB97D0A2F8E7DC /* labels.c in Sources */,
 				92C84EF0B5E0CF02F948A458 /* meetdb.c in Sources */,
+				B34A6973E334DE1711E18620 /* meetfile.c in Sources */,
+				C4D14A1E9D8BE135099740A3 /* meettext.c in Sources */,
+				FD5DE2930436A4327899A60D /* members.c in Sources */,
+				B370F0E84F012CB8D0532766 /* parse.c in Sources */,
+				DDF35C3B8264987C0C317360 /* printer.c in Sources */,
+				4F7B52DDA33AC39A532BE693 /* reports.c in Sources */,
+				6F5CE58AE17C3F02D319C2A5 /* scoring.c in Sources */,
 				B724CD78CC53EFAA47477A83 /* sendhelp.c in Sources */,
+				FEAE21FBBD0EFE1A4DF6278E /* sorting.c in Sources */,
 				D11CAFA98DA6BADB43B0F022 /* srtprnt.c in Sources */,
+				9705C26BA65CE467CC035974 /* templates.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

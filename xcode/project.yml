@@ -19,7 +19,7 @@ targets:
     platform: macOS
     sources:
       - path: ../src
-        excludes: ["*.h", "*.ext"]        # every .c file in src/ is the engine
+        excludes: ["*.h"]        # every .c file in src/ is the engine
     settings:
       base:
         PRODUCT_NAME: ezscoring

@@ -8,7 +8,7 @@ LDLIBS = -ledit -lsqlite3
 # every .c file in src/ is part of the engine: a new file needs no list entry
 SRCS = $(wildcard src/*.c)
 
-ezscoring: $(SRCS) src/*.h src/ezscoring.ext
+ezscoring: $(SRCS) src/*.h
 	$(CC) $(CFLAGS) -o ezscoring $(SRCS) $(LDLIBS)
 
 # run the transcript tests in tests/ (tests/run.sh --update rewrites the expected output)
