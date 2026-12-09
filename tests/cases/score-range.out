@@ -1,0 +1,91 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+NOTE: defined event 1 to Vault
+NOTE: defined event 2 to Bars
+NOTE: defined event 3 to Beam
+NOTE: defined event 4 to Floor
+NOTE: division [1.0] 'Level 5 Child' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Level 5 Junior' added. [numbers 101 - 200]
+NOTE: team [1] 'Sunrise Gymnastics' coach 'Coach Pat' added.
+NOTE: team [2] 'Valley Twisters' added.
+NOTE: meet title = 'Reconstruction Invitational'
+NOTE: host / location = 'Santa Barbara, CA'
+NOTE: seed == 4
+NOTE: Added  [c 001] [d 1.0] [t 1] 'Amy Adams'  scores: 9.500 9.100 9.250 9.400
+NOTE: Added  [c 002] [d 1.0] [t 1] 'Beth Brown'  scores: 9.200 9.300 8.900 9.150
+NOTE: Added  [c 003] [d 1.0] [t 2] 'Cara Chavez'  scores: 9.500 9.000 9.300 9.000
+NOTE: Added  [c 004] [d 1.0] [t 2] 'Dana Davis'  scores: 8.800 9.450 9.250 9.300
+NOTE: Added  [c 101] [d 2.0] [t 1] 'Erin Evans'  scores: 9.600 9.350 9.500 9.450
+NOTE: Added  [c 102] [d 2.0] [t 2] 'Faye Foster'  scores: 9.300 9.600 9.200 9.350
+meet saved to database 'meet.ez2'.
+Warning: Score 11.0 is outside 0 to the high score limit of 10.000. (not entered)
+NOTE: Added  [c 060] [d 1.0] [t 1] 'Over'
+Warning: Score -1.0 is outside 0 to the high score limit of 10.000. (not entered)
+NOTE: Added  [c 061] [d 1.0] [t 1] 'Negative'
+Warning: Score 11.0 is outside 0 to the high score limit of 10.000. (not entered)
+NOTE: Added  [c 062] [d 1.0] [t 1] 'Partial'  scores: 9.500 0.000 0.000 0.000
+NOTE: Added  [c 063] [d 1.0] [t 1] 'Exact'  scores: 10.000 0.000 10.000 5.500
+Division [1.0] 'Level 5 Child'  (count =  8)  [VISIBLE]  [numbers 001 - 100]
+   063 Exact        of Sunrise Gymnastics  Vault  10.000  1st
+   001 Amy Adams    of Sunrise Gymnastics  Vault   9.500  2ndT
+   003 Cara Chavez  of Valley Twisters     Vault   9.500  2ndT
+   062 Partial      of Sunrise Gymnastics  Vault   9.500  2ndT
+   002 Beth Brown   of Sunrise Gymnastics  Vault   9.200  5th
+   004 Dana Davis   of Valley Twisters     Vault   8.800  6th
+   060 Over         of Sunrise Gymnastics  Vault   0.000  
+   061 Negative     of Sunrise Gymnastics  Vault   0.000  
+Division [1.0] 'Level 5 Child'  (count =  8)  [VISIBLE]  [numbers 001 - 100]
+   004 Dana Davis   of Valley Twisters     Bars   9.450  1st
+   002 Beth Brown   of Sunrise Gymnastics  Bars   9.300  2nd
+   001 Amy Adams    of Sunrise Gymnastics  Bars   9.100  3rd
+   003 Cara Chavez  of Valley Twisters     Bars   9.000  4th
+   060 Over         of Sunrise Gymnastics  Bars   0.000  
+   061 Negative     of Sunrise Gymnastics  Bars   0.000  
+   062 Partial      of Sunrise Gymnastics  Bars   0.000  
+   063 Exact        of Sunrise Gymnastics  Bars   0.000  
+Division [1.0] 'Level 5 Child'  (count =  8)  [VISIBLE]  [numbers 001 - 100]
+   063 Exact        of Sunrise Gymnastics  Beam  10.000  1st
+   003 Cara Chavez  of Valley Twisters     Beam   9.300  2nd
+   001 Amy Adams    of Sunrise Gymnastics  Beam   9.250  3rdT
+   004 Dana Davis   of Valley Twisters     Beam   9.250  3rdT
+   002 Beth Brown   of Sunrise Gymnastics  Beam   8.900  5th
+   060 Over         of Sunrise Gymnastics  Beam   0.000  
+   061 Negative     of Sunrise Gymnastics  Beam   0.000  
+   062 Partial      of Sunrise Gymnastics  Beam   0.000  
+Division [1.0] 'Level 5 Child'  (count =  8)  [VISIBLE]  [numbers 001 - 100]
+   001 Amy Adams    of Sunrise Gymnastics  Floor   9.400  1st
+   004 Dana Davis   of Valley Twisters     Floor   9.300  2nd
+   002 Beth Brown   of Sunrise Gymnastics  Floor   9.150  3rd
+   003 Cara Chavez  of Valley Twisters     Floor   9.000  4th
+   063 Exact        of Sunrise Gymnastics  Floor   5.500  5th
+   060 Over         of Sunrise Gymnastics  Floor   0.000  
+   061 Negative     of Sunrise Gymnastics  Floor   0.000  
+   062 Partial      of Sunrise Gymnastics  Floor   0.000  
+Division [1.0] 'Level 5 Child'  (count =  8)  [VISIBLE]  [numbers 001 - 100]
+   001 Amy Adams    of Sunrise Gymnastics  AA  37.250  1st
+   003 Cara Chavez  of Valley Twisters     AA  36.800  2ndT
+   004 Dana Davis   of Valley Twisters     AA  36.800  2ndT
+   002 Beth Brown   of Sunrise Gymnastics  AA  36.550  4th
+   063 Exact        of Sunrise Gymnastics  AA  25.500  5th
+   062 Partial      of Sunrise Gymnastics  AA   9.500  6th
+   060 Over         of Sunrise Gymnastics  AA   0.000  
+   061 Negative     of Sunrise Gymnastics  AA   0.000  
+NOTE: highscore = '12.000000'
+NOTE: Added  [c 064] [d 1.0] [t 1] 'Raised'  scores: 11.500 0.000 0.000 0.000
+Division [1.0] 'Level 5 Child'  (count =  9)  [VISIBLE]  [numbers 001 - 100]
+   064 Raised       of Sunrise Gymnastics  Vault  11.500  1st
+   063 Exact        of Sunrise Gymnastics  Vault  10.000  2nd
+   001 Amy Adams    of Sunrise Gymnastics  Vault   9.500  3rdT
+   003 Cara Chavez  of Valley Twisters     Vault   9.500  3rdT
+   062 Partial      of Sunrise Gymnastics  Vault   9.500  3rdT
+   002 Beth Brown   of Sunrise Gymnastics  Vault   9.200  6th
+   004 Dana Davis   of Valley Twisters     Vault   8.800  7th
+   060 Over         of Sunrise Gymnastics  Vault   0.000  
+   061 Negative     of Sunrise Gymnastics  Vault   0.000  
+Warning: Scores have been altered do you want to update first?
+Continue? (y/n) : EZScoring done.

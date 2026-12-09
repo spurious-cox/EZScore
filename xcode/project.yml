@@ -19,14 +19,14 @@ targets:
     platform: macOS
     sources:
       - path: ../src
-        includes: ["ezscoring.c", "editcmd.c", "keyword.c", "sendhelp.c", "ezstat.c", "srtprnt.c", "meetdb.c", "cformat.c", "countries.c", "avery.c"]
+        excludes: ["*.h", "*.ext"]        # every .c file in src/ is the engine
     settings:
       base:
         PRODUCT_NAME: ezscoring
         PRODUCT_BUNDLE_IDENTIFIER: com.timmccoy.ezscoring.engine
         HEADER_SEARCH_PATHS: ["$(SRCROOT)/../src"]
         OTHER_LDFLAGS: ["-ledit", "-lsqlite3"]
-        OTHER_CFLAGS: ["-Wno-comment", "-Wno-deprecated-non-prototype", "-Wno-format", "-Wno-incompatible-library-redeclaration", "-Wno-parentheses"]
+        OTHER_CFLAGS: ["-Wall", "-Wno-comment"]
         CODE_SIGN_ENTITLEMENTS: ../app/EZScoringEngine.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         CLANG_ENABLE_MODULES: NO
@@ -36,7 +36,9 @@ targets:
     type: application
     platform: macOS
     sources:
-      - path: ../app/EZScoringGUI.m
+      - path: ../app
+        includes: ["*.m", "*.h"]
+        excludes: ["make_icon.m"]
         compilerFlags: ["-fobjc-arc"]
       - path: ../app/EZScoring.icns
         buildPhase: resources

@@ -1,0 +1,69 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+NOTE: defined event 1 to Vault
+NOTE: defined event 2 to Bars
+NOTE: defined event 3 to Beam
+NOTE: defined event 4 to Floor
+NOTE: division [1.0] 'Level 5 Child' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Level 5 Junior' added. [numbers 101 - 200]
+NOTE: team [1] 'Sunrise Gymnastics' coach 'Coach Pat' added.
+NOTE: team [2] 'Valley Twisters' added.
+NOTE: meet title = 'Reconstruction Invitational'
+NOTE: host / location = 'Santa Barbara, CA'
+NOTE: seed == 4
+NOTE: Added  [c 001] [d 1.0] [t 1] 'Amy Adams'  scores: 9.500 9.100 9.250 9.400
+NOTE: Added  [c 002] [d 1.0] [t 1] 'Beth Brown'  scores: 9.200 9.300 8.900 9.150
+NOTE: Added  [c 003] [d 1.0] [t 2] 'Cara Chavez'  scores: 9.500 9.000 9.300 9.000
+NOTE: Added  [c 004] [d 1.0] [t 2] 'Dana Davis'  scores: 8.800 9.450 9.250 9.300
+NOTE: Added  [c 101] [d 2.0] [t 1] 'Erin Evans'  scores: 9.600 9.350 9.500 9.450
+NOTE: Added  [c 102] [d 2.0] [t 2] 'Faye Foster'  scores: 9.300 9.600 9.200 9.350
+meet saved to database 'meet.ez2'.
+lpt1 opened.
+
+Award division: [1.0] Level 5 Child
+  Vault
+    1st Place   (tie)  ( 9.500) Amy Adams of Sunrise Gymnastics
+    1st Place   (tie)  ( 9.500) Cara Chavez of Valley Twisters
+    3rd Place          ( 9.200) Beth Brown of Sunrise Gymnastics
+  Bars
+    1st Place          ( 9.450) Dana Davis of Valley Twisters
+    2nd Place          ( 9.300) Beth Brown of Sunrise Gymnastics
+    3rd Place          ( 9.100) Amy Adams of Sunrise Gymnastics
+  Beam
+    1st Place          ( 9.300) Cara Chavez of Valley Twisters
+    2nd Place   (tie)  ( 9.250) Amy Adams of Sunrise Gymnastics
+    2nd Place   (tie)  ( 9.250) Dana Davis of Valley Twisters
+  Floor
+    1st Place          ( 9.400) Amy Adams of Sunrise Gymnastics
+    2nd Place          ( 9.300) Dana Davis of Valley Twisters
+    3rd Place          ( 9.150) Beth Brown of Sunrise Gymnastics
+  AA
+    1st Place          (37.250) Amy Adams of Sunrise Gymnastics
+    2nd Place   (tie)  (36.800) Cara Chavez of Valley Twisters
+    2nd Place   (tie)  (36.800) Dana Davis of Valley Twisters
+lpt1 closed.
+lpt1 opened.
+
+Award division: [2.0] Level 5 Junior
+  Vault
+    1st Place          ( 9.600) Erin Evans of Sunrise Gymnastics
+    2nd Place          ( 9.300) Faye Foster of Valley Twisters
+  Bars
+    1st Place          ( 9.600) Faye Foster of Valley Twisters
+    2nd Place          ( 9.350) Erin Evans of Sunrise Gymnastics
+  Beam
+    1st Place          ( 9.500) Erin Evans of Sunrise Gymnastics
+    2nd Place          ( 9.200) Faye Foster of Valley Twisters
+  Floor
+    1st Place          ( 9.450) Erin Evans of Sunrise Gymnastics
+    2nd Place          ( 9.350) Faye Foster of Valley Twisters
+  AA
+    1st Place          (37.900) Erin Evans of Sunrise Gymnastics
+    2nd Place          (37.450) Faye Foster of Valley Twisters
+lpt1 closed.
+EZScoring done.

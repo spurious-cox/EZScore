@@ -1,0 +1,46 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+NOTE: defined event 1 to Vault
+NOTE: defined event 2 to Bars
+NOTE: defined event 3 to Beam
+NOTE: defined event 4 to Floor
+NOTE: division [1.0] 'Level 5 Child' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Level 5 Junior' added. [numbers 101 - 200]
+NOTE: team [1] 'Sunrise Gymnastics' coach 'Coach Pat' added.
+NOTE: team [2] 'Valley Twisters' added.
+NOTE: meet title = 'Reconstruction Invitational'
+NOTE: host / location = 'Santa Barbara, CA'
+NOTE: seed == 4
+NOTE: Added  [c 001] [d 1.0] [t 1] 'Amy Adams'  scores: 9.500 9.100 9.250 9.400
+NOTE: Added  [c 002] [d 1.0] [t 1] 'Beth Brown'  scores: 9.200 9.300 8.900 9.150
+NOTE: Added  [c 003] [d 1.0] [t 2] 'Cara Chavez'  scores: 9.500 9.000 9.300 9.000
+NOTE: Added  [c 004] [d 1.0] [t 2] 'Dana Davis'  scores: 8.800 9.450 9.250 9.300
+NOTE: Added  [c 101] [d 2.0] [t 1] 'Erin Evans'  scores: 9.600 9.350 9.500 9.450
+NOTE: Added  [c 102] [d 2.0] [t 2] 'Faye Foster'  scores: 9.300 9.600 9.200 9.350
+meet saved to database 'meet.ez2'.
+Generating 1 line report to rpt.txt
+rpt.txt opened.
+rpt.txt closed.
+EZScoring done.
+=== file: rpt.txt
+
+Scoring by EZScoring Version 2.0 
+meet: Reconstruction Invitational
+host: Santa Barbara, CA
+
+Level 5 Child
+custom#  team               competitor  #     Vault           Bars            Beam            Floor           AA             
+100001   Sunrise Gymnastics Amy Adams    001   9.500 1stT      9.100 3rd       9.250 2ndT      9.400 1st      37.250 1st     
+100003   Valley Twisters    Cara Chavez  003   9.500 1stT      9.000 4th       9.300 1st       9.000 4th      36.800 2ndT    
+100004   Valley Twisters    Dana Davis   004   8.800 4th       9.450 1st       9.250 2ndT      9.300 2nd      36.800 2ndT    
+100002   Sunrise Gymnastics Beth Brown   002   9.200 3rd       9.300 2nd       8.900 4th       9.150 3rd      36.550 4th     
+
+Level 5 Junior
+custom#  team               competitor  #     Vault           Bars            Beam            Floor           AA             
+100005   Sunrise Gymnastics Erin Evans   101   9.600 1st       9.350 2nd       9.500 1st       9.450 1st      37.900 1st     
+100006   Valley Twisters    Faye Foster  102   9.300 2nd       9.600 1st       9.200 2nd       9.350 2nd      37.450 2nd     

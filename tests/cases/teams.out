@@ -1,0 +1,59 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+NOTE: defined event 1 to Vault
+NOTE: defined event 2 to Bars
+NOTE: defined event 3 to Beam
+NOTE: defined event 4 to Floor
+NOTE: division [1.0] 'Level 5 Child' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Level 5 Junior' added. [numbers 101 - 200]
+NOTE: team [1] 'Sunrise Gymnastics' coach 'Coach Pat' added.
+NOTE: team [2] 'Valley Twisters' added.
+NOTE: meet title = 'Reconstruction Invitational'
+NOTE: host / location = 'Santa Barbara, CA'
+NOTE: seed == 4
+NOTE: Added  [c 001] [d 1.0] [t 1] 'Amy Adams'  scores: 9.500 9.100 9.250 9.400
+NOTE: Added  [c 002] [d 1.0] [t 1] 'Beth Brown'  scores: 9.200 9.300 8.900 9.150
+NOTE: Added  [c 003] [d 1.0] [t 2] 'Cara Chavez'  scores: 9.500 9.000 9.300 9.000
+NOTE: Added  [c 004] [d 1.0] [t 2] 'Dana Davis'  scores: 8.800 9.450 9.250 9.300
+NOTE: Added  [c 101] [d 2.0] [t 1] 'Erin Evans'  scores: 9.600 9.350 9.500 9.450
+NOTE: Added  [c 102] [d 2.0] [t 2] 'Faye Foster'  scores: 9.300 9.600 9.200 9.350
+meet saved to database 'meet.ez2'.
+Team [1] Sunrise Gymnastics   	(count =  3)   [VISIBLE]   	{111.700}
+Team [2] Valley Twisters      	(count =  3)   [VISIBLE]   	{111.050}
+Team [1] 'Sunrise Gymnastics'  (count =  3)  [VISIBLE]  {111.700}
+  Coach Pat
+   001 Amy Adams    in [1.0] Level 5 Child  AA  37.250  1st
+   002 Beth Brown   in [1.0] Level 5 Child  AA  36.550  4th
+
+   101 Erin Evans   in [2.0] Level 5 Junior  AA  37.900  1st
+Team [2] 'Valley Twisters'  (count =  3)  [VISIBLE]  {111.050}
+   003 Cara Chavez  in [1.0] Level 5 Child  Vault   9.500  1stT
+   004 Dana Davis   in [1.0] Level 5 Child  Vault   8.800  4th
+
+   102 Faye Foster  in [2.0] Level 5 Junior  Vault   9.300  2nd
+Team [2] 'Valley Twisters'  (count =  3)  [VISIBLE]  {111.050}
+   004 Dana Davis   in [1.0] Level 5 Child  Bars   9.450  1st
+   003 Cara Chavez  in [1.0] Level 5 Child  Bars   9.000  4th
+
+   102 Faye Foster  in [2.0] Level 5 Junior  Bars   9.600  1st
+Team [2] 'Valley Twisters'  (count =  3)  [VISIBLE]  {111.050}
+   003 Cara Chavez  in [1.0] Level 5 Child  Beam   9.300  1st
+   004 Dana Davis   in [1.0] Level 5 Child  Beam   9.250  2ndT
+
+   102 Faye Foster  in [2.0] Level 5 Junior  Beam   9.200  2nd
+Team [2] 'Valley Twisters'  (count =  3)  [VISIBLE]  {111.050}
+   004 Dana Davis   in [1.0] Level 5 Child  Floor   9.300  2nd
+   003 Cara Chavez  in [1.0] Level 5 Child  Floor   9.000  4th
+
+   102 Faye Foster  in [2.0] Level 5 Junior  Floor   9.350  2nd
+Team [2] 'Valley Twisters'  (count =  3)  [VISIBLE]  {111.050}
+   003 Cara Chavez  in [1.0] Level 5 Child  AA  36.800  2ndT
+   004 Dana Davis   in [1.0] Level 5 Child  AA  36.800  2ndT
+
+   102 Faye Foster  in [2.0] Level 5 Junior  AA  37.450  2nd
+EZScoring done.

@@ -1,0 +1,132 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+Example: <TMP>/home/.EZScoring/examples/tumbling.ez2
+  e 1 "Pass 1"
+  e 2 "Pass 2"
+  d 1.0 "Level 6" 	100 0
+  d 2.0 "Level 7" 	100 100
+  t 1 "Tumble Zone" "Hal Gordon <hal.gordon.ezs@gmail.com>"
+  t 2 "Flip Factory" "Ruth Alvarez <ruth.alvarez.ezs@gmail.com>"
+  t 3 "Rebound Academy" "Ian Mercer <ian.mercer.ezs@gmail.com>"
+  t 4 "Pinnacle Tumbling" "Joy Park <joy.park.ezs@gmail.com>"
+  t 5 "Gravity Gymnastics" "Max Lindholm <max.lindholm.ezs@gmail.com>"
+  t 6 "Twist and Shout" "Bea Santos <bea.santos.ezs@gmail.com>"
+  meet "Tumbling Classic"
+  host "Fresno, CA"
+  method 0 3
+  seed 2
+  highscore 30
+  28 competitors, 28 with scores
+# To load it as a meet:  < <TMP>/home/.EZScoring/examples/tumbling.ez2
+# Tumbling example: the tumbling template with 28 sample competitors and their scores.
+# Load it with EXAmples tumbling -install then type d 1 -all for the standings by event and all around.
+# The example file itself is not changed.
+All meet data purged.
+NOTE: defined event 1 to Pass 1
+NOTE: defined event 2 to Pass 2
+NOTE: division [1.0] 'Level 6' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Level 7' added. [numbers 101 - 200]
+NOTE: team [1] 'Tumble Zone' coach 'Hal Gordon <hal.gordon.ezs@gmail.com>' added.
+NOTE: team [2] 'Flip Factory' coach 'Ruth Alvarez <ruth.alvarez.ezs@gmail.com>' added.
+NOTE: team [3] 'Rebound Academy' coach 'Ian Mercer <ian.mercer.ezs@gmail.com>' added.
+NOTE: team [4] 'Pinnacle Tumbling' coach 'Joy Park <joy.park.ezs@gmail.com>' added.
+NOTE: team [5] 'Gravity Gymnastics' coach 'Max Lindholm <max.lindholm.ezs@gmail.com>' added.
+NOTE: team [6] 'Twist and Shout' coach 'Bea Santos <bea.santos.ezs@gmail.com>' added.
+NOTE: meet title = 'Tumbling Classic'
+NOTE: host / location = 'Fresno, CA'
+NOTE: seed == 2
+NOTE: highscore = '30.000000'
+NOTE: Added  [c 001] [d 1.0] [t 6] 'Nico Petrov'  scores: 19.000 20.200
+NOTE: Added  [c 002] [d 1.0] [t 1] 'Wade Sutton'  scores: 21.900 22.100
+NOTE: Added  [c 003] [d 1.0] [t 2] 'Abel Lockhart'  scores: 20.800 20.300
+NOTE: Added  [c 004] [d 1.0] [t 3] 'Ines Ingram'  scores: 18.400 17.600
+NOTE: Added  [c 005] [d 1.0] [t 4] 'Dove Haddad'  scores: 20.300 18.300
+NOTE: Added  [c 006] [d 1.0] [t 5] 'Flynn Silva'  scores: 19.000 19.700
+NOTE: Added  [c 007] [d 1.0] [t 6] 'Moss Quintero'  scores: 16.700 17.900
+NOTE: Added  [c 008] [d 1.0] [t 1] 'Jolie Rowan'  scores: 21.700 21.100
+NOTE: Added  [c 009] [d 1.0] [t 2] 'Blair Norwood'  scores: 18.700 17.600
+NOTE: Added  [c 010] [d 1.0] [t 3] 'Cleo Everly'  scores: 18.000 20.200
+NOTE: Added  [c 011] [d 1.0] [t 4] 'Ivy Delgado'  scores: 17.100 17.300
+NOTE: Added  [c 012] [d 1.0] [t 5] 'Rhett Prescott'  scores: 17.900 16.300
+NOTE: Added  [c 013] [d 1.0] [t 6] 'Hollis Calloway'  scores: 16.700 16.800
+NOTE: Added  [c 014] [d 1.0] [t 1] 'Wynn Sutton'  scores: 13.100 13.500
+NOTE: Added  [c 101] [d 2.0] [t 2] 'Hugo Kovacs'  scores: 20.200 19.100
+NOTE: Added  [c 102] [d 2.0] [t 3] 'Hank Ingram'  scores: 20.600 20.100
+NOTE: Added  [c 103] [d 2.0] [t 4] 'Lark Ashby'  scores: 20.900 21.300
+NOTE: Added  [c 104] [d 2.0] [t 5] 'Rhea Fong'  scores: 18.700 18.400
+NOTE: Added  [c 105] [d 2.0] [t 6] 'Cole Tanaka'  scores: 23.700 23.200
+NOTE: Added  [c 106] [d 2.0] [t 1] 'Abel Okafor'  scores: 24.200 23.300
+NOTE: Added  [c 107] [d 2.0] [t 2] 'Rhea Okafor'  scores: 19.900 24.300
+NOTE: Added  [c 108] [d 2.0] [t 3] 'Elsie Bishop'  scores: 18.500 20.800
+NOTE: Added  [c 109] [d 2.0] [t 4] 'Uri Yardley'  scores: 16.600 18.500
+NOTE: Added  [c 110] [d 2.0] [t 5] 'Noor Calloway'  scores: 23.100 24.000
+NOTE: Added  [c 111] [d 2.0] [t 6] 'Cleo Petrov'  scores: 19.000 20.100
+NOTE: Added  [c 112] [d 2.0] [t 1] 'Jolie Haddad'  scores: 19.900 17.600
+NOTE: Added  [c 113] [d 2.0] [t 2] 'Ines Zhang'  scores: 19.300 16.600
+NOTE: Added  [c 114] [d 2.0] [t 3] 'Noor Underhill'  scores: 19.000 20.800
+# Tumbling example: the tumbling template with 28 sample competitors and their scores.
+# Load it with EXAmples tumbling -install then type d 1 -all for the standings by event and all around.
+# The example file itself is not changed.
+New meet started from template 'tumbling.ez2'.  SAVe <name> to keep it.
+Division [1.0] Level 6  	(count = 14)   [VISIBLE]
+Division [2.0] Level 7  	(count = 14)   [VISIBLE]
+Division [1.0] 'Level 6'  (count = 14)  [VISIBLE]  [numbers 001 - 100]
+   002 Wade Sutton      of Tumble Zone         Pass 1  21.900  1st
+   008 Jolie Rowan      of Tumble Zone         Pass 1  21.700  2nd
+   003 Abel Lockhart    of Flip Factory        Pass 1  20.800  3rd
+   005 Dove Haddad      of Pinnacle Tumbling   Pass 1  20.300  4th
+   001 Nico Petrov      of Twist and Shout     Pass 1  19.000  5thT
+   006 Flynn Silva      of Gravity Gymnastics  Pass 1  19.000  5thT
+   009 Blair Norwood    of Flip Factory        Pass 1  18.700  7th
+   004 Ines Ingram      of Rebound Academy     Pass 1  18.400  8th
+   010 Cleo Everly      of Rebound Academy     Pass 1  18.000  9th
+   012 Rhett Prescott   of Gravity Gymnastics  Pass 1  17.900  10th
+   011 Ivy Delgado      of Pinnacle Tumbling   Pass 1  17.100  11th
+   007 Moss Quintero    of Twist and Shout     Pass 1  16.700  12thT
+   013 Hollis Calloway  of Twist and Shout     Pass 1  16.700  12thT
+   014 Wynn Sutton      of Tumble Zone         Pass 1  13.100  14th
+Division [1.0] 'Level 6'  (count = 14)  [VISIBLE]  [numbers 001 - 100]
+   002 Wade Sutton      of Tumble Zone         Pass 2  22.100  1st
+   008 Jolie Rowan      of Tumble Zone         Pass 2  21.100  2nd
+   003 Abel Lockhart    of Flip Factory        Pass 2  20.300  3rd
+   001 Nico Petrov      of Twist and Shout     Pass 2  20.200  4thT
+   010 Cleo Everly      of Rebound Academy     Pass 2  20.200  4thT
+   006 Flynn Silva      of Gravity Gymnastics  Pass 2  19.700  6th
+   005 Dove Haddad      of Pinnacle Tumbling   Pass 2  18.300  7th
+   007 Moss Quintero    of Twist and Shout     Pass 2  17.900  8th
+   004 Ines Ingram      of Rebound Academy     Pass 2  17.600  9thT
+   009 Blair Norwood    of Flip Factory        Pass 2  17.600  9thT
+   011 Ivy Delgado      of Pinnacle Tumbling   Pass 2  17.300  11th
+   013 Hollis Calloway  of Twist and Shout     Pass 2  16.800  12th
+   012 Rhett Prescott   of Gravity Gymnastics  Pass 2  16.300  13th
+   014 Wynn Sutton      of Tumble Zone         Pass 2  13.500  14th
+Division [1.0] 'Level 6'  (count = 14)  [VISIBLE]  [numbers 001 - 100]
+   002 Wade Sutton      of Tumble Zone         AA  44.000  1st
+   008 Jolie Rowan      of Tumble Zone         AA  42.800  2nd
+   003 Abel Lockhart    of Flip Factory        AA  41.100  3rd
+   001 Nico Petrov      of Twist and Shout     AA  39.200  4th
+   006 Flynn Silva      of Gravity Gymnastics  AA  38.700  5th
+   005 Dove Haddad      of Pinnacle Tumbling   AA  38.600  6th
+   010 Cleo Everly      of Rebound Academy     AA  38.200  7th
+   009 Blair Norwood    of Flip Factory        AA  36.300  8th
+   004 Ines Ingram      of Rebound Academy     AA  36.000  9th
+   007 Moss Quintero    of Twist and Shout     AA  34.600  10th
+   011 Ivy Delgado      of Pinnacle Tumbling   AA  34.400  11th
+   012 Rhett Prescott   of Gravity Gymnastics  AA  34.200  12th
+   013 Hollis Calloway  of Twist and Shout     AA  33.500  13th
+   014 Wynn Sutton      of Tumble Zone         AA  26.600  14th
+
+Information: A total of 28 competitors per your request.
+EZScoring estimate: 14 competitors per event with 0 extras.
+Team :   1  2  3  4  5  6
+--------------------------+
+[1.0]:   3  2  2  2  2  3 | : 14
+[2.0]:   2  3  3  2  2  2 | : 14
+--------------------------+
+Total:   5  5  5  4  4  5
+EZScoring done.

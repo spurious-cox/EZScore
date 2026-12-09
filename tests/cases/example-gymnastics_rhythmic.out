@@ -1,0 +1,183 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+Example: <TMP>/home/.EZScoring/examples/gymnastics_rhythmic.ez2
+  e 1 "Rope"
+  e 2 "Hoop"
+  e 3 "Ball"
+  e 4 "Clubs"
+  e 5 "Ribbon"
+  d 1.0 "Level 5" 	100 0
+  d 2.0 "Level 6" 	100 100
+  t 1 "Aurora Rhythmic" "Elena Sorokina <elena.sorokina.ezs@gmail.com>"
+  t 2 "Coastal Ribbon Club" "Hanna Berg <hanna.berg.ezs@gmail.com>"
+  t 3 "Lotus Rhythmic" "Mei Tanaka <mei.tanaka.ezs@gmail.com>"
+  t 4 "Starlight Rhythmic" "Nadia Petrova <nadia.petrova.ezs@gmail.com>"
+  t 5 "Grace Gym Studio" "Olivia Marchetti <olivia.marchetti.ezs@gmail.com>"
+  t 6 "Bay Area Rhythmic" "Katya Volkova <katya.volkova.ezs@gmail.com>"
+  meet "Spring Classic - Rhythmic"
+  host "San Diego, CA"
+  method 0 3
+  seed 4
+  highscore 10
+  28 competitors, 28 with scores
+# To load it as a meet:  < <TMP>/home/.EZScoring/examples/gymnastics_rhythmic.ez2
+# Rhythmic gymnastics example: the gymnastics_rhythmic template with 28 sample competitors and their scores.
+# Load it with EXAmples gymnastics_rhythmic -install then type d 1 -all for the standings by event and all around.
+# The example file itself is not changed.
+All meet data purged.
+NOTE: defined event 1 to Rope
+NOTE: defined event 2 to Hoop
+NOTE: defined event 3 to Ball
+NOTE: defined event 4 to Clubs
+NOTE: defined event 5 to Ribbon
+NOTE: division [1.0] 'Level 5' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Level 6' added. [numbers 101 - 200]
+NOTE: team [1] 'Aurora Rhythmic' coach 'Elena Sorokina <elena.sorokina.ezs@gmail.com>' added.
+NOTE: team [2] 'Coastal Ribbon Club' coach 'Hanna Berg <hanna.berg.ezs@gmail.com>' added.
+NOTE: team [3] 'Lotus Rhythmic' coach 'Mei Tanaka <mei.tanaka.ezs@gmail.com>' added.
+NOTE: team [4] 'Starlight Rhythmic' coach 'Nadia Petrova <nadia.petrova.ezs@gmail.com>' added.
+NOTE: team [5] 'Grace Gym Studio' coach 'Olivia Marchetti <olivia.marchetti.ezs@gmail.com>' added.
+NOTE: team [6] 'Bay Area Rhythmic' coach 'Katya Volkova <katya.volkova.ezs@gmail.com>' added.
+NOTE: meet title = 'Spring Classic - Rhythmic'
+NOTE: host / location = 'San Diego, CA'
+NOTE: seed == 4
+NOTE: Added  [c 001] [d 1.0] [t 2] 'Kyra Tanaka'  scores: 8.050 8.500 8.100 7.825 8.050
+NOTE: Added  [c 002] [d 1.0] [t 3] 'Cass Sutton'  scores: 8.475 8.100 8.600 8.075 8.600
+NOTE: Added  [c 003] [d 1.0] [t 4] 'Yvette Silva'  scores: 7.750 7.325 8.225 7.400 7.575
+NOTE: Added  [c 004] [d 1.0] [t 5] 'Wynn Bishop'  scores: 8.825 9.125 8.675 9.275 8.625
+NOTE: Added  [c 005] [d 1.0] [t 6] 'Dove Whitlock'  scores: 8.150 7.675 8.225 8.450 8.425
+NOTE: Added  [c 006] [d 1.0] [t 1] 'Kaia Petrov'  scores: 9.425 8.725 9.125 8.500 9.025
+NOTE: Added  [c 007] [d 1.0] [t 2] 'Hollis Haddad'  scores: 7.900 7.800 7.625 7.500 7.575
+NOTE: Added  [c 008] [d 1.0] [t 3] 'Dara Norwood'  scores: 6.950 6.750 6.975 6.425 6.075
+NOTE: Added  [c 009] [d 1.0] [t 4] 'Sana Ingram'  scores: 7.200 8.275 7.325 7.725 7.950
+NOTE: Added  [c 010] [d 1.0] [t 5] 'Pria Bellamy'  scores: 9.025 8.850 8.475 8.800 9.000
+NOTE: Added  [c 011] [d 1.0] [t 6] 'Zora Haddad'  scores: 8.375 8.175 8.250 8.700 7.825
+NOTE: Added  [c 012] [d 1.0] [t 1] 'Faith Kessler'  scores: 9.225 9.500 9.450 9.075 8.725
+NOTE: Added  [c 013] [d 1.0] [t 2] 'Cass Bellamy'  scores: 8.500 7.650 9.250 8.125 8.425
+NOTE: Added  [c 014] [d 1.0] [t 3] 'June Rowan'  scores: 8.775 8.950 8.950 9.150 8.000
+NOTE: Added  [c 101] [d 2.0] [t 4] 'Ines Delgado'  scores: 8.500 8.500 8.325 8.725 8.550
+NOTE: Added  [c 102] [d 2.0] [t 5] 'Aria Whitlock'  scores: 8.700 8.725 9.175 8.800 9.175
+NOTE: Added  [c 103] [d 2.0] [t 6] 'Yvette Oakes'  scores: 7.825 8.425 7.975 7.925 8.275
+NOTE: Added  [c 104] [d 2.0] [t 1] 'Jolie Fairchild'  scores: 7.925 8.425 8.350 8.200 8.375
+NOTE: Added  [c 105] [d 2.0] [t 2] 'Lark Jarvis'  scores: 8.550 8.400 8.250 8.525 8.525
+NOTE: Added  [c 106] [d 2.0] [t 3] 'Orla Silva'  scores: 8.150 8.625 8.000 8.875 8.225
+NOTE: Added  [c 107] [d 2.0] [t 4] 'Orla Alder'  scores: 7.675 7.925 7.900 7.625 7.725
+NOTE: Added  [c 108] [d 2.0] [t 5] 'Fern Nakamura'  scores: 8.325 7.950 8.350 7.975 8.525
+NOTE: Added  [c 109] [d 2.0] [t 6] 'Lark Quimby'  scores: 9.050 9.025 9.075 9.700 8.900
+NOTE: Added  [c 110] [d 2.0] [t 1] 'Sana Alder'  scores: 9.125 9.350 9.150 9.125 9.675
+NOTE: Added  [c 111] [d 2.0] [t 2] 'Jolie Cortez'  scores: 8.700 8.675 8.225 8.600 8.975
+NOTE: Added  [c 112] [d 2.0] [t 3] 'Ivy Yardley'  scores: 8.550 8.450 8.400 8.075 9.175
+NOTE: Added  [c 113] [d 2.0] [t 4] 'Noor Moreno'  scores: 8.600 8.050 7.975 8.125 8.025
+NOTE: Added  [c 114] [d 2.0] [t 5] 'Una Ingram'  scores: 9.325 8.675 9.275 8.900 8.875
+# Rhythmic gymnastics example: the gymnastics_rhythmic template with 28 sample competitors and their scores.
+# Load it with EXAmples gymnastics_rhythmic -install then type d 1 -all for the standings by event and all around.
+# The example file itself is not changed.
+New meet started from template 'gymnastics_rhythmic.ez2'.  SAVe <name> to keep it.
+Division [1.0] Level 5  	(count = 14)   [VISIBLE]
+Division [2.0] Level 6  	(count = 14)   [VISIBLE]
+Division [1.0] 'Level 5'  (count = 14)  [VISIBLE]  [numbers 001 - 100]
+   006 Kaia Petrov      of Aurora Rhythmic      Rope   9.425  1st
+   012 Faith Kessler    of Aurora Rhythmic      Rope   9.225  2nd
+   010 Pria Bellamy     of Grace Gym Studio     Rope   9.025  3rd
+   004 Wynn Bishop      of Grace Gym Studio     Rope   8.825  4th
+   014 June Rowan       of Lotus Rhythmic       Rope   8.775  5th
+   013 Cass Bellamy     of Coastal Ribbon Club  Rope   8.500  6th
+   002 Cass Sutton      of Lotus Rhythmic       Rope   8.475  7th
+   011 Zora Haddad      of Bay Area Rhythmic    Rope   8.375  8th
+   005 Dove Whitlock    of Bay Area Rhythmic    Rope   8.150  9th
+   001 Kyra Tanaka      of Coastal Ribbon Club  Rope   8.050  10th
+   007 Hollis Haddad    of Coastal Ribbon Club  Rope   7.900  11th
+   003 Yvette Silva     of Starlight Rhythmic   Rope   7.750  12th
+   009 Sana Ingram      of Starlight Rhythmic   Rope   7.200  13th
+   008 Dara Norwood     of Lotus Rhythmic       Rope   6.950  14th
+Division [1.0] 'Level 5'  (count = 14)  [VISIBLE]  [numbers 001 - 100]
+   012 Faith Kessler    of Aurora Rhythmic      Hoop   9.500  1st
+   004 Wynn Bishop      of Grace Gym Studio     Hoop   9.125  2nd
+   014 June Rowan       of Lotus Rhythmic       Hoop   8.950  3rd
+   010 Pria Bellamy     of Grace Gym Studio     Hoop   8.850  4th
+   006 Kaia Petrov      of Aurora Rhythmic      Hoop   8.725  5th
+   001 Kyra Tanaka      of Coastal Ribbon Club  Hoop   8.500  6th
+   009 Sana Ingram      of Starlight Rhythmic   Hoop   8.275  7th
+   011 Zora Haddad      of Bay Area Rhythmic    Hoop   8.175  8th
+   002 Cass Sutton      of Lotus Rhythmic       Hoop   8.100  9th
+   007 Hollis Haddad    of Coastal Ribbon Club  Hoop   7.800  10th
+   005 Dove Whitlock    of Bay Area Rhythmic    Hoop   7.675  11th
+   013 Cass Bellamy     of Coastal Ribbon Club  Hoop   7.650  12th
+   003 Yvette Silva     of Starlight Rhythmic   Hoop   7.325  13th
+   008 Dara Norwood     of Lotus Rhythmic       Hoop   6.750  14th
+Division [1.0] 'Level 5'  (count = 14)  [VISIBLE]  [numbers 001 - 100]
+   012 Faith Kessler    of Aurora Rhythmic      Ball   9.450  1st
+   013 Cass Bellamy     of Coastal Ribbon Club  Ball   9.250  2nd
+   006 Kaia Petrov      of Aurora Rhythmic      Ball   9.125  3rd
+   014 June Rowan       of Lotus Rhythmic       Ball   8.950  4th
+   004 Wynn Bishop      of Grace Gym Studio     Ball   8.675  5th
+   002 Cass Sutton      of Lotus Rhythmic       Ball   8.600  6th
+   010 Pria Bellamy     of Grace Gym Studio     Ball   8.475  7th
+   011 Zora Haddad      of Bay Area Rhythmic    Ball   8.250  8th
+   003 Yvette Silva     of Starlight Rhythmic   Ball   8.225  9thT
+   005 Dove Whitlock    of Bay Area Rhythmic    Ball   8.225  9thT
+   001 Kyra Tanaka      of Coastal Ribbon Club  Ball   8.100  11th
+   007 Hollis Haddad    of Coastal Ribbon Club  Ball   7.625  12th
+   009 Sana Ingram      of Starlight Rhythmic   Ball   7.325  13th
+   008 Dara Norwood     of Lotus Rhythmic       Ball   6.975  14th
+Division [1.0] 'Level 5'  (count = 14)  [VISIBLE]  [numbers 001 - 100]
+   004 Wynn Bishop      of Grace Gym Studio     Clubs   9.275  1st
+   014 June Rowan       of Lotus Rhythmic       Clubs   9.150  2nd
+   012 Faith Kessler    of Aurora Rhythmic      Clubs   9.075  3rd
+   010 Pria Bellamy     of Grace Gym Studio     Clubs   8.800  4th
+   011 Zora Haddad      of Bay Area Rhythmic    Clubs   8.700  5th
+   006 Kaia Petrov      of Aurora Rhythmic      Clubs   8.500  6th
+   005 Dove Whitlock    of Bay Area Rhythmic    Clubs   8.450  7th
+   013 Cass Bellamy     of Coastal Ribbon Club  Clubs   8.125  8th
+   002 Cass Sutton      of Lotus Rhythmic       Clubs   8.075  9th
+   001 Kyra Tanaka      of Coastal Ribbon Club  Clubs   7.825  10th
+   009 Sana Ingram      of Starlight Rhythmic   Clubs   7.725  11th
+   007 Hollis Haddad    of Coastal Ribbon Club  Clubs   7.500  12th
+   003 Yvette Silva     of Starlight Rhythmic   Clubs   7.400  13th
+   008 Dara Norwood     of Lotus Rhythmic       Clubs   6.425  14th
+Division [1.0] 'Level 5'  (count = 14)  [VISIBLE]  [numbers 001 - 100]
+   006 Kaia Petrov      of Aurora Rhythmic      Ribbon   9.025  1st
+   010 Pria Bellamy     of Grace Gym Studio     Ribbon   9.000  2nd
+   012 Faith Kessler    of Aurora Rhythmic      Ribbon   8.725  3rd
+   004 Wynn Bishop      of Grace Gym Studio     Ribbon   8.625  4th
+   002 Cass Sutton      of Lotus Rhythmic       Ribbon   8.600  5th
+   005 Dove Whitlock    of Bay Area Rhythmic    Ribbon   8.425  6thT
+   013 Cass Bellamy     of Coastal Ribbon Club  Ribbon   8.425  6thT
+   001 Kyra Tanaka      of Coastal Ribbon Club  Ribbon   8.050  8th
+   014 June Rowan       of Lotus Rhythmic       Ribbon   8.000  9th
+   009 Sana Ingram      of Starlight Rhythmic   Ribbon   7.950  10th
+   011 Zora Haddad      of Bay Area Rhythmic    Ribbon   7.825  11th
+   003 Yvette Silva     of Starlight Rhythmic   Ribbon   7.575  12thT
+   007 Hollis Haddad    of Coastal Ribbon Club  Ribbon   7.575  12thT
+   008 Dara Norwood     of Lotus Rhythmic       Ribbon   6.075  14th
+Division [1.0] 'Level 5'  (count = 14)  [VISIBLE]  [numbers 001 - 100]
+   012 Faith Kessler    of Aurora Rhythmic      AA  45.975  1st
+   006 Kaia Petrov      of Aurora Rhythmic      AA  44.800  2nd
+   004 Wynn Bishop      of Grace Gym Studio     AA  44.525  3rd
+   010 Pria Bellamy     of Grace Gym Studio     AA  44.150  4th
+   014 June Rowan       of Lotus Rhythmic       AA  43.825  5th
+   013 Cass Bellamy     of Coastal Ribbon Club  AA  41.950  6th
+   002 Cass Sutton      of Lotus Rhythmic       AA  41.850  7th
+   011 Zora Haddad      of Bay Area Rhythmic    AA  41.325  8th
+   005 Dove Whitlock    of Bay Area Rhythmic    AA  40.925  9th
+   001 Kyra Tanaka      of Coastal Ribbon Club  AA  40.525  10th
+   009 Sana Ingram      of Starlight Rhythmic   AA  38.475  11th
+   007 Hollis Haddad    of Coastal Ribbon Club  AA  38.400  12th
+   003 Yvette Silva     of Starlight Rhythmic   AA  38.275  13th
+   008 Dara Norwood     of Lotus Rhythmic       AA  33.175  14th
+
+Information: A total of 28 competitors per your request.
+EZScoring estimate: 5 competitors per event with 3 extras
+  or 3 rotation(s) with 6 members and 2 with 5 members.
+Team :   1  2  3  4  5  6
+--------------------------+
+[1.0]:   2  3  3  2  2  2 | : 14
+[2.0]:   2  2  2  3  3  2 | : 14
+--------------------------+
+Total:   4  5  5  5  5  4
+EZScoring done.

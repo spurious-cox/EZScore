@@ -1,0 +1,36 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+NOTE: defined event 1 to Vault
+NOTE: defined event 2 to Bars
+NOTE: defined event 3 to Beam
+NOTE: defined event 4 to Floor
+NOTE: division [1.0] 'Level 5 Child' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Level 5 Junior' added. [numbers 101 - 200]
+NOTE: team [1] 'Sunrise Gymnastics' coach 'Coach Pat' added.
+NOTE: team [2] 'Valley Twisters' added.
+NOTE: meet title = 'Reconstruction Invitational'
+NOTE: host / location = 'Santa Barbara, CA'
+NOTE: seed == 4
+NOTE: Added  [c 001] [d 1.0] [t 1] 'Amy Adams'  scores: 9.500 9.100 9.250 9.400
+NOTE: Added  [c 002] [d 1.0] [t 1] 'Beth Brown'  scores: 9.200 9.300 8.900 9.150
+NOTE: Added  [c 003] [d 1.0] [t 2] 'Cara Chavez'  scores: 9.500 9.000 9.300 9.000
+NOTE: Added  [c 004] [d 1.0] [t 2] 'Dana Davis'  scores: 8.800 9.450 9.250 9.300
+NOTE: Added  [c 101] [d 2.0] [t 1] 'Erin Evans'  scores: 9.600 9.350 9.500 9.450
+NOTE: Added  [c 102] [d 2.0] [t 2] 'Faye Foster'  scores: 9.300 9.600 9.200 9.350
+meet saved to database 'meet.ez2'.
+
+Information: A total of 6 competitors per your request.
+EZScoring estimate: 1 competitors per event with 2 extras
+  or 2 rotation(s) with 2 members and 2 with 1 members.
+Team :   1  2
+--------------+
+[1.0]:   2  2 | :  4
+[2.0]:   1  1 | :  2
+--------------+
+Total:   3  3
+EZScoring done.

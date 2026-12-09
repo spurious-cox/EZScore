@@ -1,0 +1,108 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+Example: <TMP>/home/.EZScoring/examples/dressage.ez2
+  e 1 "Judge C"
+  e 2 "Judge E"
+  e 3 "Judge B"
+  d 1.0 "Introductory Level" 	100 0
+  d 2.0 "Training Level" 	100 100
+  d 3.0 "First Level" 	100 200
+  d 4.0 "Second Level" 	100 300
+  d 5.0 "Third Level" 	100 400
+  d 6.0 "Fourth Level" 	100 500
+  t 1 "Oak Hollow Stables" "Karen Whitfield <karenw.ezs@gmail.com>"
+  t 2 "Windsong Farm" "Paul Tanaka <pault.ezs@gmail.com>"
+  t 3 "Silver Creek Equest." "Ana Duarte <anad.ezs@gmail.com>"
+  t 4 "Hidden Valley Dress." "Greg Olsen <grego.ezs@gmail.com>"
+  t 5 "Rancho Verde" "Lila Moreno <lilam.ezs@gmail.com>"
+  meet "Spring Dressage Show - USEF Tests"
+  host "Santa Barbara, CA"
+  method 0 3
+  seed 3
+  highscore 100
+  16 competitors, 16 with scores
+# To load it as a meet:  < <TMP>/home/.EZScoring/examples/dressage.ez2
+# This example has scores: each rider has Judge C, Judge E and Judge B percentages.
+# Load them with EXAmples dressage -install then use d 2 -all for the Training Level standings
+# by judge and all around, or d 1 -all to d 6 -all for the other levels.
+All meet data purged.
+NOTE: defined event 1 to Judge C
+NOTE: defined event 2 to Judge E
+NOTE: defined event 3 to Judge B
+NOTE: division [1.0] 'Introductory Level' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Training Level' added. [numbers 101 - 200]
+NOTE: division [3.0] 'First Level' added. [numbers 201 - 300]
+NOTE: division [4.0] 'Second Level' added. [numbers 301 - 400]
+NOTE: division [5.0] 'Third Level' added. [numbers 401 - 500]
+NOTE: division [6.0] 'Fourth Level' added. [numbers 501 - 600]
+NOTE: team [1] 'Oak Hollow Stables' coach 'Karen Whitfield <karenw.ezs@gmail.com>' added.
+NOTE: team [2] 'Windsong Farm' coach 'Paul Tanaka <pault.ezs@gmail.com>' added.
+NOTE: team [3] 'Silver Creek Equest.' coach 'Ana Duarte <anad.ezs@gmail.com>' added.
+NOTE: team [4] 'Hidden Valley Dress.' coach 'Greg Olsen <grego.ezs@gmail.com>' added.
+NOTE: team [5] 'Rancho Verde' coach 'Lila Moreno <lilam.ezs@gmail.com>' added.
+NOTE: meet title = 'Spring Dressage Show - USEF Tests'
+NOTE: host / location = 'Santa Barbara, CA'
+NOTE: seed == 3
+NOTE: highscore = '100.000000'
+NOTE: Added  [c 001] [d 1.0] [t 1] 'Emma Hart - Clover'  scores: 62.440 62.477 63.869
+NOTE: Added  [c 002] [d 1.0] [t 2] 'Noah Reyes - Biscuit'  scores: 61.125 62.636 62.458
+NOTE: Added  [c 003] [d 1.0] [t 3] 'Ava Lindgren - Pepper'  scores: 70.592 71.323 71.473
+NOTE: Added  [c 101] [d 2.0] [t 4] 'Mia Castellano - Ranger'  scores: 70.358 68.972 70.469
+NOTE: Added  [c 102] [d 2.0] [t 5] 'Ella Brandt - Willow'  scores: 63.596 62.127 63.588
+NOTE: Added  [c 103] [d 2.0] [t 1] 'Owen Park - Domino'  scores: 69.940 68.063 68.228
+NOTE: Added  [c 201] [d 3.0] [t 2] 'Grace Nakamura - Sterling'  scores: 74.476 73.979 74.758
+NOTE: Added  [c 202] [d 3.0] [t 3] 'Lucy Everly - Maple'  scores: 65.468 66.525 67.393
+NOTE: Added  [c 203] [d 3.0] [t 4] 'Jack Fairchild - Ember'  scores: 64.335 66.011 65.321
+NOTE: Added  [c 301] [d 4.0] [t 5] 'Sophie Calloway - Duchess'  scores: 66.028 68.773 67.383
+NOTE: Added  [c 302] [d 4.0] [t 1] 'Liam Dunmore - Atlas'  scores: 65.662 66.409 66.060
+NOTE: Added  [c 303] [d 4.0] [t 2] 'Chloe Ingram - Rhapsody'  scores: 62.423 63.398 62.798
+NOTE: Added  [c 401] [d 5.0] [t 3] 'Hannah Voss - Vienna'  scores: 68.559 65.927 66.572
+NOTE: Added  [c 402] [d 5.0] [t 4] 'Ethan Quimby - Marquis'  scores: 72.032 72.187 70.216
+NOTE: Added  [c 501] [d 6.0] [t 5] 'Isabel Ashby - Cadenza'  scores: 62.210 61.890 64.513
+NOTE: Added  [c 502] [d 6.0] [t 1] 'Lena Bellamy - Fidelio'  scores: 70.052 72.131 71.522
+# This example has scores: each rider has Judge C, Judge E and Judge B percentages.
+# Load them with EXAmples dressage -install then use d 2 -all for the Training Level standings
+# by judge and all around, or d 1 -all to d 6 -all for the other levels.
+New meet started from template 'dressage.ez2'.  SAVe <name> to keep it.
+Division [1.0] Introductory Level  	(count =  3)   [VISIBLE]
+Division [2.0] Training Level      	(count =  3)   [VISIBLE]
+Division [3.0] First Level         	(count =  3)   [VISIBLE]
+Division [4.0] Second Level        	(count =  3)   [VISIBLE]
+Division [5.0] Third Level         	(count =  2)   [VISIBLE]
+Division [6.0] Fourth Level        	(count =  2)   [VISIBLE]
+Division [1.0] 'Introductory Level'  (count =  3)  [VISIBLE]  [numbers 001 - 100]
+   003 Ava Lindgren - Pepper      of Silver Creek Equest.  Judge C  70.592  1st
+   001 Emma Hart - Clover         of Oak Hollow Stables    Judge C  62.440  2nd
+   002 Noah Reyes - Biscuit       of Windsong Farm         Judge C  61.125  3rd
+Division [1.0] 'Introductory Level'  (count =  3)  [VISIBLE]  [numbers 001 - 100]
+   003 Ava Lindgren - Pepper      of Silver Creek Equest.  Judge E  71.323  1st
+   002 Noah Reyes - Biscuit       of Windsong Farm         Judge E  62.636  2nd
+   001 Emma Hart - Clover         of Oak Hollow Stables    Judge E  62.477  3rd
+Division [1.0] 'Introductory Level'  (count =  3)  [VISIBLE]  [numbers 001 - 100]
+   003 Ava Lindgren - Pepper      of Silver Creek Equest.  Judge B  71.473  1st
+   001 Emma Hart - Clover         of Oak Hollow Stables    Judge B  63.869  2nd
+   002 Noah Reyes - Biscuit       of Windsong Farm         Judge B  62.458  3rd
+Division [1.0] 'Introductory Level'  (count =  3)  [VISIBLE]  [numbers 001 - 100]
+   003 Ava Lindgren - Pepper      of Silver Creek Equest.  AA 213.388  1st
+   001 Emma Hart - Clover         of Oak Hollow Stables    AA 188.786  2nd
+   002 Noah Reyes - Biscuit       of Windsong Farm         AA 186.219  3rd
+
+Information: A total of 16 competitors per your request.
+EZScoring estimate: 5 competitors per event with 1 extras
+  or 1 rotation(s) with 6 members and 2 with 5 members.
+Team :   1  2  3  4  5
+-----------------------+
+[1.0]:   1  1  1  0  0 | :  3
+[2.0]:   1  0  0  1  1 | :  3
+[3.0]:   0  1  1  1  0 | :  3
+[4.0]:   1  1  0  0  1 | :  3
+[5.0]:   0  0  1  1  0 | :  2
+[6.0]:   1  0  0  0  1 | :  2
+-----------------------+
+Total:   4  3  3  3  3
+EZScoring done.

@@ -1,0 +1,7 @@
+< meet.ez
+c nw1 1 1 "New Girl" 50 11.0
+c nw1 1 1 "Dup" 50
+c zz 9 9 "Nobody"
+highscore 9.7
+d 1 1
+quit

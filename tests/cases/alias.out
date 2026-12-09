@@ -1,0 +1,52 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+NOTE: defined event 1 to Vault
+NOTE: defined event 2 to Bars
+NOTE: defined event 3 to Beam
+NOTE: defined event 4 to Floor
+NOTE: division [1.0] 'Level 5 Child' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Level 5 Junior' added. [numbers 101 - 200]
+NOTE: team [1] 'Sunrise Gymnastics' coach 'Coach Pat' added.
+NOTE: team [2] 'Valley Twisters' added.
+NOTE: meet title = 'Reconstruction Invitational'
+NOTE: host / location = 'Santa Barbara, CA'
+NOTE: seed == 4
+NOTE: Added  [c 001] [d 1.0] [t 1] 'Amy Adams'  scores: 9.500 9.100 9.250 9.400
+NOTE: Added  [c 002] [d 1.0] [t 1] 'Beth Brown'  scores: 9.200 9.300 8.900 9.150
+NOTE: Added  [c 003] [d 1.0] [t 2] 'Cara Chavez'  scores: 9.500 9.000 9.300 9.000
+NOTE: Added  [c 004] [d 1.0] [t 2] 'Dana Davis'  scores: 8.800 9.450 9.250 9.300
+NOTE: Added  [c 101] [d 2.0] [t 1] 'Erin Evans'  scores: 9.600 9.350 9.500 9.450
+NOTE: Added  [c 102] [d 2.0] [t 2] 'Faye Foster'  scores: 9.300 9.600 9.200 9.350
+meet saved to database 'meet.ez2'.
+Division [1.0] 'Level 5 Child'  (count =  4)  [VISIBLE]  [numbers 001 - 100]
+   001 Amy Adams    of Sunrise Gymnastics  Vault   9.500  1stT
+   003 Cara Chavez  of Valley Twisters     Vault   9.500  1stT
+   002 Beth Brown   of Sunrise Gymnastics  Vault   9.200  3rd
+   004 Dana Davis   of Valley Twisters     Vault   8.800  4th
+Division [1.0] 'Level 5 Child'  (count =  4)  [VISIBLE]  [numbers 001 - 100]
+   004 Dana Davis   of Valley Twisters     Bars   9.450  1st
+   002 Beth Brown   of Sunrise Gymnastics  Bars   9.300  2nd
+   001 Amy Adams    of Sunrise Gymnastics  Bars   9.100  3rd
+   003 Cara Chavez  of Valley Twisters     Bars   9.000  4th
+Division [1.0] 'Level 5 Child'  (count =  4)  [VISIBLE]  [numbers 001 - 100]
+   003 Cara Chavez  of Valley Twisters     Beam   9.300  1st
+   001 Amy Adams    of Sunrise Gymnastics  Beam   9.250  2ndT
+   004 Dana Davis   of Valley Twisters     Beam   9.250  2ndT
+   002 Beth Brown   of Sunrise Gymnastics  Beam   8.900  4th
+Division [1.0] 'Level 5 Child'  (count =  4)  [VISIBLE]  [numbers 001 - 100]
+   001 Amy Adams    of Sunrise Gymnastics  Floor   9.400  1st
+   004 Dana Davis   of Valley Twisters     Floor   9.300  2nd
+   002 Beth Brown   of Sunrise Gymnastics  Floor   9.150  3rd
+   003 Cara Chavez  of Valley Twisters     Floor   9.000  4th
+Division [1.0] 'Level 5 Child'  (count =  4)  [VISIBLE]  [numbers 001 - 100]
+   001 Amy Adams    of Sunrise Gymnastics  AA  37.250  1st
+   003 Cara Chavez  of Valley Twisters     AA  36.800  2ndT
+   004 Dana Davis   of Valley Twisters     AA  36.800  2ndT
+   002 Beth Brown   of Sunrise Gymnastics  AA  36.550  4th
+Error: Invalid edit request! 's'
+EZScoring done.

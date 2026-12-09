@@ -1,0 +1,134 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+Example: <TMP>/home/.EZScoring/examples/diving.ez2
+  e 1 "1m Board"
+  e 2 "3m Board"
+  e 3 "Platform"
+  d 1.0 "Girls 11-12" 	100 0
+  d 2.0 "Girls 13-14" 	100 100
+  d 3.0 "Boys 13-14" 	100 200
+  t 1 "Blue Wave Divers" "Nina Castillo <nina.castillo.ezs@gmail.com>"
+  t 2 "Cascade Dive Club" "Ray Whitfield <ray.whitfield.ezs@gmail.com>"
+  t 3 "Pacific Aquatics" "Lena Brandt <lena.brandt.ezs@gmail.com>"
+  t 4 "Lakeside Divers" "Omar Haddad <omar.haddad.ezs@gmail.com>"
+  t 5 "Tidal Dive Team" "Sue Pearson <sue.pearson.ezs@gmail.com>"
+  t 6 "Aqua Elite" "Greg Sato <greg.sato.ezs@gmail.com>"
+  meet "Regional Diving Meet"
+  host "Long Beach, CA"
+  method 0 2
+  seed 3
+  highscore 600
+  27 competitors, 27 with scores
+# To load it as a meet:  < <TMP>/home/.EZScoring/examples/diving.ez2
+# Diving example: the diving template with 27 sample competitors and their scores.
+# Load it with EXAmples diving -install then type d 1 -all for the standings by event and all around.
+# The example file itself is not changed.
+All meet data purged.
+NOTE: defined event 1 to 1m Board
+NOTE: defined event 2 to 3m Board
+NOTE: defined event 3 to Platform
+NOTE: division [1.0] 'Girls 11-12' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Girls 13-14' added. [numbers 101 - 200]
+NOTE: division [3.0] 'Boys 13-14' added. [numbers 201 - 300]
+NOTE: team [1] 'Blue Wave Divers' coach 'Nina Castillo <nina.castillo.ezs@gmail.com>' added.
+NOTE: team [2] 'Cascade Dive Club' coach 'Ray Whitfield <ray.whitfield.ezs@gmail.com>' added.
+NOTE: team [3] 'Pacific Aquatics' coach 'Lena Brandt <lena.brandt.ezs@gmail.com>' added.
+NOTE: team [4] 'Lakeside Divers' coach 'Omar Haddad <omar.haddad.ezs@gmail.com>' added.
+NOTE: team [5] 'Tidal Dive Team' coach 'Sue Pearson <sue.pearson.ezs@gmail.com>' added.
+NOTE: team [6] 'Aqua Elite' coach 'Greg Sato <greg.sato.ezs@gmail.com>' added.
+NOTE: meet title = 'Regional Diving Meet'
+NOTE: host / location = 'Long Beach, CA'
+NOTE: Team scoring is based on the all around method.
+      [The top 2 all around scores contribute.]
+NOTE: seed == 3
+NOTE: highscore = '600.000000'
+NOTE: Added  [c 001] [d 1.0] [t 4] 'Ada Norwood'  scores: 120.050 132.450 118.800
+NOTE: Added  [c 002] [d 1.0] [t 5] 'Nell Dunmore'  scores: 102.000 133.200 100.150
+NOTE: Added  [c 003] [d 1.0] [t 6] 'Eden Bellamy'  scores: 143.000 140.700 150.700
+NOTE: Added  [c 004] [d 1.0] [t 1] 'Zora Delgado'  scores: 172.300 159.350 136.850
+NOTE: Added  [c 005] [d 1.0] [t 2] 'Elsie Nakamura'  scores: 120.700 117.850 117.100
+NOTE: Added  [c 006] [d 1.0] [t 3] 'Mira Usman'  scores: 173.050 151.150 151.400
+NOTE: Added  [c 007] [d 1.0] [t 4] 'Rhea Whitlock'  scores: 161.250 156.900 147.800
+NOTE: Added  [c 008] [d 1.0] [t 5] 'Faith Thorne'  scores: 206.750 202.150 201.900
+NOTE: Added  [c 009] [d 1.0] [t 6] 'Vera Alder'  scores: 157.850 126.600 130.350
+NOTE: Added  [c 101] [d 2.0] [t 1] 'Aria Hollister'  scores: 173.650 185.950 198.700
+NOTE: Added  [c 102] [d 2.0] [t 2] 'Ines Prescott'  scores: 170.200 190.300 189.100
+NOTE: Added  [c 103] [d 2.0] [t 3] 'Greta Alder'  scores: 167.650 184.900 164.750
+NOTE: Added  [c 104] [d 2.0] [t 4] 'Dara Gupta'  scores: 207.500 212.650 218.950
+NOTE: Added  [c 105] [d 2.0] [t 5] 'Fern Lockhart'  scores: 216.650 201.500 218.600
+NOTE: Added  [c 106] [d 2.0] [t 6] 'June Marlowe'  scores: 216.600 217.800 201.550
+NOTE: Added  [c 107] [d 2.0] [t 1] 'Cass Jansen'  scores: 184.550 210.500 218.450
+NOTE: Added  [c 108] [d 2.0] [t 2] 'Mira Zhang'  scores: 181.100 206.850 218.850
+NOTE: Added  [c 109] [d 2.0] [t 3] 'Ines Delgado'  scores: 222.650 226.300 227.550
+NOTE: Added  [c 201] [d 3.0] [t 4] 'Yuri Hollister'  scores: 251.700 251.000 259.450
+NOTE: Added  [c 202] [d 3.0] [t 5] 'Zane Delgado'  scores: 231.350 223.700 221.700
+NOTE: Added  [c 203] [d 3.0] [t 6] 'Nico Alder'  scores: 243.600 265.650 276.000
+NOTE: Added  [c 204] [d 3.0] [t 1] 'Rhett Okafor'  scores: 239.850 228.200 244.500
+NOTE: Added  [c 205] [d 3.0] [t 2] 'Theo Bishop'  scores: 163.500 177.450 184.200
+NOTE: Added  [c 206] [d 3.0] [t 3] 'Nico Lockhart'  scores: 255.200 214.650 215.000
+NOTE: Added  [c 207] [d 3.0] [t 4] 'Zane Petrov'  scores: 152.150 177.300 204.950
+NOTE: Added  [c 208] [d 3.0] [t 5] 'Kane Garrett'  scores: 227.650 207.050 214.250
+NOTE: Added  [c 209] [d 3.0] [t 6] 'Cole Jarvis'  scores: 238.250 233.050 223.350
+# Diving example: the diving template with 27 sample competitors and their scores.
+# Load it with EXAmples diving -install then type d 1 -all for the standings by event and all around.
+# The example file itself is not changed.
+New meet started from template 'diving.ez2'.  SAVe <name> to keep it.
+Division [1.0] Girls 11-12  	(count =  9)   [VISIBLE]
+Division [2.0] Girls 13-14  	(count =  9)   [VISIBLE]
+Division [3.0] Boys 13-14   	(count =  9)   [VISIBLE]
+Division [1.0] 'Girls 11-12'  (count =  9)  [VISIBLE]  [numbers 001 - 100]
+   008 Faith Thorne    of Tidal Dive Team    1m Board 206.750  1st
+   006 Mira Usman      of Pacific Aquatics   1m Board 173.050  2nd
+   004 Zora Delgado    of Blue Wave Divers   1m Board 172.300  3rd
+   007 Rhea Whitlock   of Lakeside Divers    1m Board 161.250  4th
+   009 Vera Alder      of Aqua Elite         1m Board 157.850  5th
+   003 Eden Bellamy    of Aqua Elite         1m Board 143.000  6th
+   005 Elsie Nakamura  of Cascade Dive Club  1m Board 120.700  7th
+   001 Ada Norwood     of Lakeside Divers    1m Board 120.050  8th
+   002 Nell Dunmore    of Tidal Dive Team    1m Board 102.000  9th
+Division [1.0] 'Girls 11-12'  (count =  9)  [VISIBLE]  [numbers 001 - 100]
+   008 Faith Thorne    of Tidal Dive Team    3m Board 202.150  1st
+   004 Zora Delgado    of Blue Wave Divers   3m Board 159.350  2nd
+   007 Rhea Whitlock   of Lakeside Divers    3m Board 156.900  3rd
+   006 Mira Usman      of Pacific Aquatics   3m Board 151.150  4th
+   003 Eden Bellamy    of Aqua Elite         3m Board 140.700  5th
+   002 Nell Dunmore    of Tidal Dive Team    3m Board 133.200  6th
+   001 Ada Norwood     of Lakeside Divers    3m Board 132.450  7th
+   009 Vera Alder      of Aqua Elite         3m Board 126.600  8th
+   005 Elsie Nakamura  of Cascade Dive Club  3m Board 117.850  9th
+Division [1.0] 'Girls 11-12'  (count =  9)  [VISIBLE]  [numbers 001 - 100]
+   008 Faith Thorne    of Tidal Dive Team    Platform 201.900  1st
+   006 Mira Usman      of Pacific Aquatics   Platform 151.400  2nd
+   003 Eden Bellamy    of Aqua Elite         Platform 150.700  3rd
+   007 Rhea Whitlock   of Lakeside Divers    Platform 147.800  4th
+   004 Zora Delgado    of Blue Wave Divers   Platform 136.850  5th
+   009 Vera Alder      of Aqua Elite         Platform 130.350  6th
+   001 Ada Norwood     of Lakeside Divers    Platform 118.800  7th
+   005 Elsie Nakamura  of Cascade Dive Club  Platform 117.100  8th
+   002 Nell Dunmore    of Tidal Dive Team    Platform 100.150  9th
+Division [1.0] 'Girls 11-12'  (count =  9)  [VISIBLE]  [numbers 001 - 100]
+   008 Faith Thorne    of Tidal Dive Team    AA 610.800  1st
+   006 Mira Usman      of Pacific Aquatics   AA 475.600  2nd
+   004 Zora Delgado    of Blue Wave Divers   AA 468.500  3rd
+   007 Rhea Whitlock   of Lakeside Divers    AA 465.950  4th
+   003 Eden Bellamy    of Aqua Elite         AA 434.400  5th
+   009 Vera Alder      of Aqua Elite         AA 414.800  6th
+   001 Ada Norwood     of Lakeside Divers    AA 371.300  7th
+   005 Elsie Nakamura  of Cascade Dive Club  AA 355.650  8th
+   002 Nell Dunmore    of Tidal Dive Team    AA 335.350  9th
+
+Information: A total of 27 competitors per your request.
+EZScoring estimate: 9 competitors per event with 0 extras.
+Team :   1  2  3  4  5  6
+--------------------------+
+[1.0]:   1  1  1  2  2  2 | :  9
+[2.0]:   2  2  2  1  1  1 | :  9
+[3.0]:   1  1  1  2  2  2 | :  9
+--------------------------+
+Total:   4  4  4  5  5  5
+EZScoring done.

@@ -8,107 +8,9 @@
 /*    Program concept, original and continued AMIGA/PC Code by
 /*     Tim McCoy, 65-B N. San Marcos Road, Santa Barbara, CA 93111
 /*
-/*   RECONSTRUCTION (Version 2.4-r57, December 2026):
-/*   r9: fixed a 1993 crash on single word competitor names (strrchr
-/*       NULL dereference in editcmd.c and keyword.c).
-/*   r10: screen paging is off by default (screensize 999); terminals
-/*        scroll now.  'screen 24' restores the 1993 pause behavior.
-/*   r11: EZScoring.app bundle (make install): Terminal launcher, help
-/*        file found beside the executable, data in ~/Documents/EZScoring.
-/*   r12: native GUI app (app/EZScoringGUI.m) replaces the Terminal
-/*        launcher; stdout is line buffered when piped so the window
-/*        sees output immediately.
-/*   r13: standard menu bar in the GUI; the Help menu is built from
-/*        ezscoring.hlp and topics print their instruction details.
-/*   r14: help loads quietly (no file banner); 'help credits' details
-/*        the credits, and the menu CREDits item runs the command.
-/*   r15: score entry help topic moved from the single character
-/*        group to scores and standings, listed as SCORE.
-/*   r16: credits modernized: copyright now 1993, 2026; shareware
-/*        registration text and mailing address removed.
-/*   r17: no 'EZScoring> ' prompt when input is piped; the GUI window
-/*        provides its own command field.
-/*   r20: SAVe and REAd commands; they and > and < resolve names in
-/*        ~/.EZScoring with a default .ez extension (SAVe with no name
-/*        prompts).  The print spooler name is now 'printer' and jobs
-/*        are formatted for 8.5 x 11 portrait pages.
-/*   r21: report columns are sized by the event name (plus two spaces)
-/*        rather than fixed widths (colw in srtprnt.c); any event
-/*        based competition gets natural column spacing.
-/*   r22: short event names (V, AA) floor at the data width: 6 for a
-/*        score cell (xx.xxx), 12 when the place shares the cell.
-/*   r23: the score column floor follows the highscore setting (and
-/*        the all around column allows for the sum over every event),
-/*        so high scoring competitions keep aligned columns.
-/*   r24: optional scoring retired (gymnastics no longer separates
-/*        compulsory and optional): the optional and elitefactor
-/*        commands are gone, files save one score per event (legacy
-/*        pair files load with each pair summed), and -3/-4 final
-/*        reports collapse to the two line style.  New LISt command
-/*        shows the files stored in ~/.EZScoring.
-/*   r25: CATfile <file> shows a stored file's contents and DELfile
-/*        <file> removes one (after asking); both use the LISt names
-/*        (minimum syntax CAT and DEL; renamed in r26).
-/*   r27: ABout c|t|d <#> displays everything about one competitor,
-/*        team, or division: identity, members, scores, visibility.
-/*   r28: a second EZScoring started in the same directory is warned
-/*        that the data file is in use (flock on .ezscoring.lock).
-/*   r29: score entry accepts a bracketed group of judges' scores,
-/*        '<comp#> [ 8.5 8.7 ]', entered as their average.
-/*   r30: trailing blanks on an interactive line are ignored.
-/*   r31: rotation shuffle no longer copies the middle entry onto itself
-/*        (odd counts aborted the iPad build).
-/*   r32: the random rotation shuffle skips a swap with itself as well.
-/*   r33: the rotation heading no longer repeats the typed keyword.
-/*   r34: the coach list (team -all) sizes its columns by the data
-/*        shown, so it is about 20 characters narrower.
-/*   r35: coach list note shortened to "Places per comp divisions (div):".
-/*   r36: the last meet read or saved is remembered in .lastmeet; a bare
-/*        "<" reloads it.
-/*   r37: a bare "<" no longer reads; it offers "< <meet>" on the entry
-/*        line (Did you mean ...) for Return to confirm.
-/*   r38: file messages show the leaf name only; iPad: .lastmeet lives in
-/*        the Meets folder.
-/*   r57: EXAmples prints the  < path  line again; the closing 'example template' line is gone.
-/*   r56: EXAmples no longer prints the  < path  line (-install does it).
-/*   r55: the other EXAmples lines (load path, closing line) start with '# ' too.
-/*   r54: printed #! notes start with '# ' so they read as comments.
-/*   r53: EXAmples <name> -install loads the example as a new meet.
-/*   r52: EXAmples <name> prints the exact  < path  that loads the example.
-/*   r51: EXAmples <name> also shows the example's #! notes.
-/*   r50: the dressage example tells, in #! notes, how to see its scores.
-/*   r49: bundled dressage example (16 riders, three judges' percentages).
-/*   r48: a #! line in a file is shown after the file loads (template notes); the
-/*        d and t listings no longer print on a load (the NOTE lines say it).
-/*   r47: bundled dressage template (USEF tests, one event per judge).
-/*   r46: Mac App Store build: runs in the App Sandbox (its own data folder,
-/*        bundled templates and examples, TMPDIR for work files).
-/*   r45: CREDits also prints the background of the program.
-/*   r44: d and t (and DIVision and TEAM, now the same commands) list with
-/*        counts, show members in the member report, and take an event
-/*        number, -all and -statistics after the number; a title must be
-/*        in quotes to define or rename.
-/*   r43: a line with an unclosed quote no longer runs past the end of the
-/*        line buffer (it crashed the program).
-/*   r42: HELPMode [short|long] toggles one-sentence help (remembered).
-/*   r41: ZEROscores [d|t|comp#...] sets scores to zero after asking.
-/*   r40: bare '<' shows a meet in the meet folder by name on the iPad too.
-/*   r39: renamed EZScoring everywhere (program, files, bundle, data folder
-/*        ~/.EZScoring, moved from ~/.EZScore on first run).
-/*
-/*   r2: fixed stcompare() in ezstat.c (compared pointers, not values).
-/*   r3: restored the STATistics command (stat_help in ezscoring.h showed
-/*       the lost ezscoring.c had one; it was missed in r1).
-/*   r4: interactive prompt now uses libedit so backspace, arrow keys
-/*       and command history work at the terminal.
-/*   r5: printer name 'lpr' pipes print output to the system printer
-/*       (open_printer in srtprnt.c), restoring 1993 paper printing.
-/*   r6: gettoken expands a leading ~/ in tokens to $HOME so shell
-/*       style file names work in every file taking command.
-/*   r7: help topics grouped by function ('=' section headers in the
-/*       help file; print_help_topics in sendhelp.c renders them).
-/*   r8: the word forms EVent/EVents are accepted for the 'e' command
-/*       ('event 1 ...' previously failed parsing 'vent' as number 0).
+/*   RECONSTRUCTION (Version 2.4-r58, December 2026).  The change history of every
+/*   revision (r9 onward) is in CHANGELOG.md; a "2.4-rNN" tag in a comment below
+/*   marks the revision that introduced the code beside it.
 /*
 /*   The original ezscoring.c was lost with the Trinity volume.  This file
 /*   was reconstructed from the surviving modules (editcmd.c, keyword.c,
@@ -131,8 +33,10 @@
 #include <fcntl.h>
 #include <dirent.h>              /* scandir for the LISt command       */
 #include <time.h>                /* file dates for the LISt command    */
+#ifndef EZ_IOS
 #include <editline/readline.h>   /* line editing and history (libedit) */
-#ifdef __APPLE__
+#endif
+#if defined(__APPLE__) && !defined(EZ_IOS)
 #include <mach-o/dyld.h>         /* _NSGetExecutablePath, for the help */
 #endif                           /* file fallback when run as an app   */
 
@@ -319,8 +223,8 @@ int gettoken(char *input, char *tok, int *loc, int retain)
     static char hbuf[TLEN];
     if (ISchar(home) && ((strlen(home) + k) < TLEN))
       {
-      (void)sprintf(hbuf, "%s%s", home, tok + 1);
-      (void)strcpy(tok, hbuf);
+      (void)ez_sprintf(hbuf, "%s%s", home, tok + 1);
+      (void)ez_strcpy_n(tok, TLEN, hbuf);
       k = strlen(tok);
       }
     }
@@ -411,7 +315,7 @@ int search_for(char *str)
     }
   if ((strlen(str) < 2) && !isdigit((unsigned char) *str))
     {
-    (void)wprintf("A search needs at least two letters.\n");
+    (void)ez_wprintf("A search needs at least two letters.\n");
     return (0);
     }
   if (strspn(str, "0123456789") == strlen(str))
@@ -473,9 +377,9 @@ char *alias_shown(char *text)
   static char  shown[ILEN + 4];
   int          n = strlen(text);
   if (n && (text[0] == ' ' || text[n - 1] == ' '))
-    (void)sprintf(shown, "\"%.*s\"", ILEN - 1, text);
+    (void)ez_sprintf(shown, "\"%.*s\"", ILEN - 1, text);
   else
-    (void)sprintf(shown, "%.*s", ILEN - 1, text);
+    (void)ez_sprintf(shown, "%.*s", ILEN - 1, text);
   return (shown);
   } /* alias_shown */
 
@@ -525,7 +429,7 @@ int alias_set(char *alias_text)
       (void)eprintf("Unable to allocate space for alias '%s'.\n", aname);
       return (1);
       }
-    (void)strcpy(alias->name, aname);
+    (void)ez_strcpy_fit(alias->name, aname);
     alias->next = alias_head;
     alias_head = alias;
     }
@@ -533,7 +437,7 @@ int alias_set(char *alias_text)
     free(alias->text);
   alias->text = (char *) malloc(strlen(rest) + 1);
   if (alias->text)
-    (void)strcpy(alias->text, rest);
+    (void)ez_strcpy_fit(alias->text, rest);
   else
     (void)eprintf("Unable to allocate space for alias text.\n");
   return (1);
@@ -551,7 +455,7 @@ char *alias_expand(char *original)
   text = alias_get(atoken);
   if (!ISchar(text))
     return (original);
-  (void)sprintf(expanded, "%s%s", text, original + j);
+  (void)ez_sprintf(expanded, "%s%s", text, original + j);
   expanded[TLEN - 1] = '\0';   /* result must still fit the line buffers */
   return (expanded);
   } /* alias_expand */
@@ -607,7 +511,7 @@ int add_div(int divno, int subdivno, char *divname, int range)
       (void)eprintf("Unable to allocate space for division title.\n");
       return (0);
       }
-    (void)strcpy(udiv->td_name, divname);
+    (void)ez_strcpy_fit(udiv->td_name, divname);
     if (range > 0)
       udiv->td_range[TD_LIMIT] = range;
     (void)printf("NOTE: redefined division [%d.%d] to '%s'\n",
@@ -628,7 +532,7 @@ int add_div(int divno, int subdivno, char *divname, int range)
       (void)eprintf("Unable to allocate space for division title.\n");
       return (0);
       }
-    (void)strcpy(nd->td_name, divname);
+    (void)ez_strcpy_fit(nd->td_name, divname);
     nd->td_info             = (char *) NULL;
     nd->td_number           = divno;
     nd->td_subnumber        = subdivno;
@@ -685,13 +589,13 @@ int add_team(int teamno, int subteamno, char *teamname, char *info)
       (void)eprintf("Unable to allocate space for team title.\n");
       return (0);
       }
-    (void)strcpy(uteam->td_name, teamname);
+    (void)ez_strcpy_fit(uteam->td_name, teamname);
     if (ISchar(info) && strlen(info))
       {
       free(uteam->td_info);
       uteam->td_info = (char *) malloc(strlen(info) + 1);
       if (uteam->td_info)
-        (void)strcpy(uteam->td_info, info);
+        (void)ez_strcpy_fit(uteam->td_info, info);
       }
     if (uteam->td_info && uteam->td_info[0])
       (void)printf("NOTE: redefined team [%d] to '%s' coach '%s'\n", teamno, teamname, uteam->td_info);
@@ -713,13 +617,13 @@ int add_team(int teamno, int subteamno, char *teamname, char *info)
       (void)eprintf("Unable to allocate space for team title.\n");
       return (0);
       }
-    (void)strcpy(nt->td_name, teamname);
+    (void)ez_strcpy_fit(nt->td_name, teamname);
     nt->td_info = (char *) NULL;
     if (ISchar(info) && strlen(info))
       {
       nt->td_info = (char *) malloc(strlen(info) + 1);
       if (nt->td_info)
-        (void)strcpy(nt->td_info, info);
+        (void)ez_strcpy_fit(nt->td_info, info);
       }
     nt->td_number    = teamno;
     nt->td_subnumber = subteamno;
@@ -767,7 +671,7 @@ int check_for_duplicates(comp_ptr cmp)
       int  was = pause_on_error;
       count++;
       pause_on_error = 0;             /* a warning only; loading a file does not stop to ask */
-      (void)wprintf("custom number %s is also assigned to  %03d '%s'.\n",
+      (void)ez_wprintf("custom number %s is also assigned to  %03d '%s'.\n",
                     cmp->customno, c->comp_number, c->name);
       pause_on_error = was;
       }
@@ -801,7 +705,14 @@ int accept_scores(comp_ptr comp, char *etc)
     if ((!isdigit((unsigned char) stoken[0])) && (stoken[0] != '.') &&
         (stoken[0] != '-'))
       break;
-    vals[count++] = atof(stoken);
+    vals[count] = atof(stoken);
+    if ((vals[count] < 0.0) || (vals[count] > highscore))
+      { /* 2.4-r58: a typed score is range checked; so is one on a c line or in a file */
+      (void)ez_wprintf("Score %s is outside 0 to the high score limit of %6.3f. (not entered)\n",
+                       stoken, highscore);
+      break;
+      }
+    count++;
     }
   if (!count)
     return (0);
@@ -906,7 +817,7 @@ int add_comp(int div, int subdiv, int team, int subteam,
     (void)eprintf("Unable to allocate space for competitor '%s'.\n", compname);
     return (0);
     }
-  (void)strcpy(nc->name, compname);
+  (void)ez_strcpy_fit(nc->name, compname);
   (void)strncpy(nc->customno, custom, MAX_CUSTOM_LEN);   /* 2.0: at most 6 characters; reports pad it */
   nc->customno[MAX_CUSTOM_LEN] = '\0';
   nc->div_info    = newdiv;
@@ -1016,7 +927,7 @@ static int next_score_item(char **pp, double *val, int *judges)
       v = strtod(p, &e);
       if ((v < 0.0) || (v > highscore))
         {
-        (void)wprintf("Score exceeds the high score limit of %6.3f. (not entered)\n",
+        (void)ez_wprintf("Score exceeds the high score limit of %6.3f. (not entered)\n",
                       highscore);
         *pp = p + strlen(p);
         return (-1);
@@ -1045,7 +956,7 @@ static int next_score_item(char **pp, double *val, int *judges)
   v = strtod(p, &e);
   if ((v < 0.0) || (v > highscore))
     {
-    (void)wprintf("Score exceeds the high score limit of %6.3f. (not entered)\n",
+    (void)ez_wprintf("Score exceeds the high score limit of %6.3f. (not entered)\n",
                   highscore);
     *pp = e;
     return (-1);
@@ -1216,7 +1127,7 @@ int set_position(int div, int subdiv, int event)
       sfx = ((l % 10 == 1) && (l % 100 != 11)) ? "st" :
             ((l % 10 == 2) && (l % 100 != 12)) ? "nd" :
             ((l % 10 == 3) && (l % 100 != 13)) ? "rd" : "th";
-      (void)sprintf(SPOS(k, e), "%d%s%s", l, sfx, (tie) ? "T" : "");
+      (void)ez_sprintf(SPOS(k, e), "%d%s%s", l, sfx, (tie) ? "T" : "");
       }
     last = temp;
     }
@@ -1549,7 +1460,7 @@ char *template_base_name(void)
   {
   static char  b[TLEN];
   char        *sl = strrchr(current_template, (int) '/'), *dot;
-  (void)strcpy(b, (sl) ? sl + 1 : current_template);
+  (void)ez_strcpy(b, (sl) ? sl + 1 : current_template);
   dot = strrchr(b, (int) '.');
   if (dot && (!strcmp(dot, ".ez2") || !strcmp(dot, ".ez")))
     *dot = '\0';
@@ -1622,15 +1533,15 @@ static int initialize(int argc, char *argv[])
   /* string settings are malloc'd because the keyword handlers free()  */
   /* them when the user changes them                                   */
   update_file = (char *) malloc(strlen("ezscoring.dat") + 1);
-  (void)strcpy(update_file, "ezscoring.dat");
+  (void)ez_strcpy_fit(update_file, "ezscoring.dat");
   help_filename = (char *) malloc(strlen("ezscoring.hlp") + 1);
-  (void)strcpy(help_filename, "ezscoring.hlp");
+  (void)ez_strcpy_fit(help_filename, "ezscoring.hlp");
   host_location = (char *) malloc(1);
   host_location[0] = '\0';
   meet_title = (char *) malloc(1);
   meet_title[0] = '\0';
 
-  (void)strcpy(printer_name, DEFAULT_PRINTER_NAME);
+  (void)ez_strcpy(printer_name, DEFAULT_PRINTER_NAME);
   load_printer_name();                  /* 2.0: the printer chosen last time */
   load_help_mode();                     /* 2.4-r42: short or long help */
   p_fname[0]  = '\0';
@@ -1638,7 +1549,7 @@ static int initialize(int argc, char *argv[])
   buffer[0]   = '\0';
   lineptr = linestart = buffer;
 
-  (void)strcpy(e_names[0], "AA");
+  (void)ez_strcpy(e_names[0], "AA");
   e_names_len[0] = strlen(e_names[0]);
   for (j = 0; j < MAXEVENTS; j++)
     low[j] = 0.0;
@@ -1648,12 +1559,12 @@ static int initialize(int argc, char *argv[])
     {
     if ((strlen(cmdln_info) + strlen(argv[j]) + 2) < TLEN)
       {
-      (void)strcat(cmdln_info, argv[j]);
-      (void)strcat(cmdln_info, " ");
+      (void)ez_strcat(cmdln_info, argv[j]);
+      (void)ez_strcat(cmdln_info, " ");
       }
     }
 
-#ifdef __APPLE__
+#if defined(__APPLE__) && !defined(EZ_IOS)
   /* 2.4-r11: when there is no ezscoring.hlp in the working directory    */
   /* fall back to the copy that lives beside the executable, so the    */
   /* /Applications bundle finds its help no matter where it is run     */
@@ -1670,7 +1581,7 @@ static int initialize(int argc, char *argv[])
     if (ISchar(slash))
       {
       *slash = '\0';
-      (void)strcat(exe, "/ezscoring.hlp");
+      (void)ez_strcat(exe, "/ezscoring.hlp");
       hf = fopen(exe, "r");
       if (ISfile(hf))
         {
@@ -1678,7 +1589,7 @@ static int initialize(int argc, char *argv[])
         free(help_filename);
         help_filename = (char *) malloc(strlen(exe) + 1);
         if (ISchar(help_filename))
-          (void)strcpy(help_filename, exe);
+          (void)ez_strcpy_fit(help_filename, exe);
         }
       }
     }
@@ -1686,6 +1597,40 @@ static int initialize(int argc, char *argv[])
 #endif
   return (1);
   } /* initialize */
+
+/* A case-sensitive file system (the iPad's) does not find a file whose name differs */
+/* only in letter case: when path does not exist, look in the same directory for   */
+/* such a name and rewrite path to it.  Returns 1 when path (as rewritten) exists. */
+static int path_fix_case(char *path)
+  {
+  char            dir[TLEN * 2], *slash;
+  struct dirent  *e;
+  DIR            *d;
+  FILE           *f = fopen(path, "r");
+  int             found = 0;
+
+  if (ISfile(f))
+    {
+    (void)fclose(f);
+    return (1);
+    }
+  (void)snprintf(dir, sizeof dir, "%s", path);
+  slash = strrchr(dir, (int) '/');
+  if (!ISchar(slash))
+    return (0);
+  *slash = '\0';
+  d = opendir(dir);
+  if (!d)
+    return (0);
+  while (!found && (e = readdir(d)) != NULL)
+    if (!strcasecmp(e->d_name, slash + 1))
+      {
+      (void)snprintf(path, TLEN * 2, "%s/%s", dir, e->d_name);
+      found = 1;
+      }
+  (void)closedir(d);
+  return (found);
+  } /* path_fix_case */
 
 /*****************************************************************************
 /*            M E E T   F I L E   P A T H S   ( 2 . 4 - r 2 0 )
@@ -1704,38 +1649,38 @@ static char *resolve_meet_path(char *name, int forsave)
   char        *home;
   char        *slash;
   char        *dot;
-  FILE        *f;
 
   if (ISchar(strchr(name, '/')))
-    (void)strcpy(rbuf, name);
+    (void)ez_strcpy(rbuf, name);
   else
     {
     home = getenv("HOME");
-    (void)sprintf(dbuf, "%s/.EZScoring", (ISchar(home)) ? home : ".");
+    (void)ez_sprintf(dbuf, "%s/" EZ_DATA_DIR, (ISchar(home)) ? home : ".");
     if (forsave)
       (void)mkdir(dbuf, 0755);
-    (void)sprintf(rbuf, "%s/%s", dbuf, name);
+    (void)ez_sprintf(rbuf, "%s/%s", dbuf, name);
     }
   slash = strrchr(rbuf, (int) '/');
   dot   = strrchr(rbuf, (int) '.');
   if ((!ISchar(dot)) || (ISchar(slash) && (dot < slash)))
     { /* the name has no extension */
     if (forsave)
-      (void)strcat(rbuf, ".ez2");
+      (void)ez_strcat(rbuf, ".ez2");
     else
       { /* 2.0: a SQLite meet (.ez2) is preferred; an old text meet (.ez) is imported */
       char  trial[TLEN * 2];
-      (void)sprintf(trial, "%s.ez2", rbuf);
-      f = fopen(trial, "r");
-      if (ISfile(f))
-        {
-        (void)fclose(f);
-        (void)strcpy(rbuf, trial);
-        }
+      (void)ez_sprintf(trial, "%s.ez2", rbuf);
+      if (path_fix_case(trial))
+        (void)ez_strcpy(rbuf, trial);
       else
-        (void)strcat(rbuf, ".ez");
+        {
+        (void)ez_strcat(rbuf, ".ez");
+        (void)path_fix_case(rbuf);
+        }
       }
     }
+  else if (!forsave)
+    (void)path_fix_case(rbuf);          /* an extension was typed: match its case too */
   return (rbuf);
   } /* resolve_meet_path */
 
@@ -1745,7 +1690,7 @@ static char *last_meet_path(void)
   {
   static char  path[TLEN];
   char        *home = getenv("HOME");
-  (void)sprintf(path, "%s/.EZScoring/.lastmeet", (ISchar(home)) ? home : ".");
+  (void)ez_sprintf(path, "%s/" EZ_DATA_DIR "/.lastmeet", (ISchar(home)) ? home : ".");
   return (path);
   } /* last_meet_path */
 
@@ -1788,7 +1733,7 @@ static int save_meet_file(char *name)
       { /* 2.0: a saved database becomes the file later saves go to */
       free(update_file);
       update_file = (char *) malloc(strlen(path) + 1);
-      (void)strcpy(update_file, path);
+      (void)ez_strcpy_fit(update_file, path);
       remember_last_meet(path);
       }
     return (1);
@@ -1811,7 +1756,7 @@ static int backup_meet_file(char *name)
     slash = strrchr(nbuf, (int) '/');
     dot   = strrchr(nbuf, (int) '.');
     if ((!ISchar(dot)) || (ISchar(slash) && (dot < slash)))
-      (void)strcat(nbuf, ".bak");
+      (void)ez_strcat(nbuf, ".bak");
     path = resolve_meet_path(nbuf, 1);
     }
   else
@@ -1827,7 +1772,7 @@ static int backup_meet_file(char *name)
     slash = strrchr(nbuf, (int) '/');
     if (ISchar(dot) && !(ISchar(slash) && dot < slash))
       *dot = '\0';
-    (void)strcat(nbuf, ".bak");
+    (void)ez_strcat(nbuf, ".bak");
     path = nbuf;
     }
   if (!check_overwrite(path))
@@ -1881,7 +1826,7 @@ static int list_meet_files(void)
   struct tm      *tmv;
   char            when[24];
 
-  (void)sprintf(dbuf, "%s/.EZScoring", (ISchar(home)) ? home : ".");
+  (void)ez_sprintf(dbuf, "%s/" EZ_DATA_DIR, (ISchar(home)) ? home : ".");
   n = scandir(dbuf, &names, NULL, alphasort);
   if (n < 0)
     {
@@ -1898,7 +1843,7 @@ static int list_meet_files(void)
                        (nl > 3 && !strcmp(names[j]->d_name + nl - 3, ".ez")));
     if (is_meet)
       {
-      (void)sprintf(fbuf, "%s/%s", dbuf, names[j]->d_name);
+      (void)ez_sprintf(fbuf, "%s/%s", dbuf, names[j]->d_name);
       when[0] = '\0';
       if (!stat(fbuf, &st))
         {
@@ -1950,7 +1895,7 @@ static void list_templates(void)
   char   dir[TLEN], *home = getenv("HOME"), *names[512];
   int    n, j;
 
-  (void)sprintf(dir, "%s/.EZScoring/templates", (ISchar(home)) ? home : ".");
+  (void)ez_sprintf(dir, "%s/" EZ_DATA_DIR "/templates", (ISchar(home)) ? home : ".");
   n = sorted_names(dir, names, 512);
   for (j = 0; j < n; j++)
     {
@@ -1981,20 +1926,20 @@ static int save_template_file(char *name)
   char   path[TLEN * 2], dir[TLEN], *home = getenv("HOME");
   FILE  *f;
 
-  (void)sprintf(dir, "%s/.EZScoring/templates", (ISchar(home)) ? home : ".");
+  (void)ez_sprintf(dir, "%s/" EZ_DATA_DIR "/templates", (ISchar(home)) ? home : ".");
   if (ISchar(name))
     {
     if (ISchar(strchr(name, '/')))
-      (void)strcpy(path, name);
+      (void)ez_strcpy(path, name);
     else
-      (void)sprintf(path, "%s/%s", dir, name);
+      (void)ez_sprintf(path, "%s/%s", dir, name);
     }
   else if (current_template[0])
     {
     if (ISchar(strchr(current_template, '/')))
-      (void)strcpy(path, current_template);
+      (void)ez_strcpy(path, current_template);
     else if (!find_template(current_template, path))
-      (void)sprintf(path, "%s/%s", dir, current_template);
+      (void)ez_sprintf(path, "%s/%s", dir, current_template);
     }
   else
     return (eprintf("Template name required (no template is in use to update).\n"));
@@ -2004,7 +1949,7 @@ static int save_template_file(char *name)
     char *sl  = strrchr(path, (int) '/');
     if (dot && sl && dot > sl)
       *dot = '\0';                      /* a template is always a .ez2 database */
-    (void)strcat(path, ".ez2");
+    (void)ez_strcat(path, ".ez2");
     }
   if (!ISdiv(first_div) && !eventcount)
     return (eprintf("The meet has no events or divisions to save as a template.\n"));
@@ -2041,7 +1986,7 @@ static void show_template(void)
     (void)printf("No template is defined.  TEMplate -list shows the templates available; TEMplate <name> starts a new meet from one.\n");
     return;
     }
-  (void)strcpy(tpath, current_template);
+  (void)ez_strcpy(tpath, current_template);
   if (!ISchar(strchr(tpath, '/')) && !find_template(current_template, tpath))
     {
     (void)printf("Template: %s  (the template file was not found; this meet keeps its own copy of the setup)\n",
@@ -2077,7 +2022,7 @@ static void show_template(void)
 static void examples_dir(char *dir)
   {
   char  *home = getenv("HOME");
-  (void)sprintf(dir, "%s/.EZScoring/examples", (ISchar(home)) ? home : ".");
+  (void)ez_sprintf_n(dir, TLEN, "%s/" EZ_DATA_DIR "/examples", (ISchar(home)) ? home : ".");
   } /* examples_dir */
 
 static void list_examples(void)
@@ -2116,8 +2061,9 @@ static void show_example(char *name, int install)
   examples_dir(dir);
   for (e = 0; e < 3 && !ISfile(f); e++)
     {
-    (void)sprintf(path, "%s/%s%s", dir, name, ext[e]);
-    f = fopen(path, "r");
+    (void)ez_sprintf(path, "%s/%s%s", dir, name, ext[e]);
+    if (path_fix_case(path))
+      f = fopen(path, "r");
     }
   if (!ISfile(f))
     {
@@ -2144,7 +2090,7 @@ static void show_example(char *name, int install)
       {
       notes[nn] = (char *) malloc(strlen(line) + 1);
       if (notes[nn])
-        (void)strcpy(notes[nn++], line + 2 + (line[2] == ' '));
+        (void)ez_strcpy_fit(notes[nn++], line + 2 + (line[2] == ' '));
       }
     else if (line[0] == 'e' || line[0] == 'd' || line[0] == 't' ||
         !strncmp(line, "meet", 4) || !strncmp(line, "host", 4) ||
@@ -2213,7 +2159,7 @@ static void new_meet_state(void)
   {
   (void)close_down();
   eventcount = 0;
-  (void)strcpy(e_names[0], "AA");
+  (void)ez_strcpy(e_names[0], "AA");
   e_names_len[0] = strlen(e_names[0]);
   free(meet_title);
   meet_title = (char *) malloc(1);
@@ -2228,7 +2174,7 @@ static void new_meet_state(void)
   cformat_restore("");
   free(update_file);
   update_file = (char *) malloc(strlen("ezscoring.dat") + 1);
-  (void)strcpy(update_file, "ezscoring.dat");
+  (void)ez_strcpy_fit(update_file, "ezscoring.dat");
   needs_to_update = 0;
   } /* new_meet_state */
 
@@ -2281,7 +2227,7 @@ static void list_matches(void)
   struct dirent  *e;
   int             n = 0, i, ncomp, sql;
 
-  (void)sprintf(dir, "%s/.EZScoring", (ISchar(home)) ? home : ".");
+  (void)ez_sprintf(dir, "%s/" EZ_DATA_DIR, (ISchar(home)) ? home : ".");
   d = opendir(dir);
   if (d)
     {
@@ -2306,7 +2252,7 @@ static void list_matches(void)
     int   len = (int) (dot - names[i]);
     int   current = 0;
 
-    (void)sprintf(path, "%s/%s", dir, names[i]);
+    (void)ez_sprintf(path, "%s/%s", dir, names[i]);
     if (ISchar(update_file) && strcmp(update_file, "ezscoring.dat"))
       {
       char *base = strrchr(update_file, (int) '/');
@@ -2339,20 +2285,15 @@ static int find_template(char *name, char *path)
   {
   char  *home = getenv("HOME");
   char  *ext[3] = { ".ez2", ".ez", "" };
-  FILE  *f;
   int    e;
 
   if (ISchar(strchr(name, '/')))
     return (0);
   for (e = 0; e < 3; e++)
     {
-    (void)sprintf(path, "%s/.EZScoring/templates/%s%s", (ISchar(home)) ? home : ".", name, ext[e]);
-    f = fopen(path, "r");
-    if (ISfile(f))
-      {
-      (void)fclose(f);
+    (void)ez_sprintf_n(path, TLEN * 2, "%s/" EZ_DATA_DIR "/templates/%s%s", (ISchar(home)) ? home : ".", name, ext[e]);
+    if (path_fix_case(path))
       return (1);
-      }
     }
   path[0] = '\0';
   return (0);
@@ -2360,14 +2301,13 @@ static int find_template(char *name, char *path)
 
 static int template_meet_file(char *name)
   {
-  static char  qbuf[(TLEN * 2) + 4];
   char         path[TLEN * 2];
   FILE        *f;
 
   path[0] = '\0';
   (void)find_template(name, path);
   if (!path[0])
-    (void)strcpy(path, resolve_meet_path(name, 0));
+    (void)ez_strcpy(path, resolve_meet_path(name, 0));
   f = fopen(path, "r");
   if (!ISfile(f))
     {
@@ -2385,7 +2325,7 @@ static int start_meet_from(char *path)
 
   if (needs_to_update)
     {
-    (void)wprintf("The current meet has unsaved changes.  Discard it and start from the template?\n");
+    (void)ez_wprintf("The current meet has unsaved changes.  Discard it and start from the template?\n");
     if (!continue_y_n())
       {
       (void)printf("Template not loaded.\n");
@@ -2393,14 +2333,14 @@ static int start_meet_from(char *path)
       }
     }
   new_meet_state();
-  (void)sprintf(qbuf, "\"%s\"", path);
+  (void)ez_sprintf(qbuf, "\"%s\"", path);
   if (!process_file(qbuf))
     return (0);
   free(update_file);                    /* the template itself is never the working file */
   update_file = (char *) malloc(strlen("ezscoring.dat") + 1);
-  (void)strcpy(update_file, "ezscoring.dat");
+  (void)ez_strcpy_fit(update_file, "ezscoring.dat");
   needs_to_update = 0;                  /* nothing to save until the meet is changed */
-  (void)strcpy(current_template, path);
+  (void)ez_strcpy(current_template, path);
   (void)printf("New meet started from template '%s'.  SAVe <name> to keep it.\n", leaf(path));
   return (1);
   } /* start_meet_from */
@@ -2418,8 +2358,8 @@ static int read_meet_file(char *name)
 
   int          locked = (current_template[0] != '\0');
 
-  (void)strcpy(path, resolve_meet_path(name, 0));
-  (void)sprintf(qbuf, "\"%s\"", path);
+  (void)ez_strcpy(path, resolve_meet_path(name, 0));
+  (void)ez_sprintf(qbuf, "\"%s\"", path);
   rc = process_file(qbuf);
   if (!rc)
     return (rc);
@@ -2437,20 +2377,20 @@ static int read_meet_file(char *name)
     return (rc);
     }
   if (meetdb_is_db_name(path) && meetdb_template[0])
-    (void)strcpy(current_template, meetdb_template);   /* the meet remembers its template */
+    (void)ez_strcpy(current_template, meetdb_template);   /* the meet remembers its template */
   if (meetdb_is_db_name(path))
-    (void)strcpy(dbp, path);
+    (void)ez_strcpy(dbp, path);
   else
     {
     home = getenv("HOME");
     slash = strrchr(path, (int) '/');
-    (void)sprintf(dbp, "%s/.EZScoring", (ISchar(home)) ? home : ".");
+    (void)ez_sprintf(dbp, "%s/" EZ_DATA_DIR, (ISchar(home)) ? home : ".");
     (void)mkdir(dbp, 0755);
-    (void)sprintf(dbp + strlen(dbp), "/%s", (slash) ? slash + 1 : path);
+    (void)ez_sprintf_n(dbp + strlen(dbp), sizeof dbp - strlen(dbp), "/%s", (slash) ? slash + 1 : path);
     dot = strrchr(dbp, (int) '.');
     if (ISchar(dot) && (dot > strrchr(dbp, (int) '/')))
       *dot = '\0';
-    (void)strcat(dbp, ".ez2");
+    (void)ez_strcat(dbp, ".ez2");
     f = fopen(dbp, "r");
     if (ISfile(f))
       {
@@ -2465,7 +2405,7 @@ static int read_meet_file(char *name)
     }
   free(update_file);                    /* naming it first skips the overwrite prompt */
   update_file = (char *) malloc(strlen(dbp) + 1);
-  (void)strcpy(update_file, dbp);
+  (void)ez_strcpy_fit(update_file, dbp);
   if (!meetdb_is_db_name(path))
     {
     if (update_output(dbp))
@@ -2482,7 +2422,7 @@ static char *help_mode_path(void)
   {
   static char  path[TLEN];
   char        *home = getenv("HOME");
-  (void)sprintf(path, "%s/.EZScoring/.helpmode", (ISchar(home)) ? home : ".");
+  (void)ez_sprintf(path, "%s/" EZ_DATA_DIR "/.helpmode", (ISchar(home)) ? home : ".");
   return (path);
   } /* help_mode_path */
 
@@ -2820,7 +2760,7 @@ int show_team_members(int teamno, int event, int all, int stat)
     e1 = 1;
     e2 = eventcount + 1;
     }
-  (void)sprintf(tline, "t %d", teamno);
+  (void)ez_sprintf(tline, "t %d", teamno);
   for (e = e1; e <= e2; e++)
     {
     about_ev = e - 1;
@@ -2843,7 +2783,7 @@ int show_division_members(int div, int sub, int event, int all, int stat)
     e1 = 1;
     e2 = eventcount + 1;
     }
-  (void)sprintf(dline, "d %d.%d", div, sub);
+  (void)ez_sprintf(dline, "d %d.%d", div, sub);
   for (e = e1; e <= e2; e++)
     {
     about_ev = e - 1;
@@ -2998,6 +2938,9 @@ static int lock_fd = -1;
 
 static void acquire_instance_lock(void)
   {
+#ifdef EZ_IOS
+  return;                      /* one app instance: no lock file needed */
+#else
   char  pbuf[32];
 
   lock_fd = open(".ezscoring.lock", O_CREAT | O_RDWR, 0644);
@@ -3014,9 +2957,10 @@ static void acquire_instance_lock(void)
       }
     return;                    /* continuing without the lock */
     }
-  (void)sprintf(pbuf, "%d\n", (int) getpid());
+  (void)ez_sprintf(pbuf, "%d\n", (int) getpid());
   (void)ftruncate(lock_fd, 0);
   (void)write(lock_fd, pbuf, strlen(pbuf));
+#endif
   } /* acquire_instance_lock */
 
 /*****************************************************************************
@@ -3026,7 +2970,7 @@ static int quit_sequence(void)
   {
   if (needs_to_update)
     {
-    (void)wprintf("Scores have been altered do you want to update first?\n");
+    (void)ez_wprintf("Scores have been altered do you want to update first?\n");
     if (continue_y_n())
       {
       if (!save_to_working_file())
@@ -3183,7 +3127,7 @@ static void suggest_command(char *line, char *word, int rest_offset)
   for (k = 0; k < nhit; k++)
     (void)printf("%s%s", (k) ? ((k == nhit - 1) ? " or " : ", ") : "", shown[hit[k]]);
   (void)printf("?\n");
-  (void)sprintf(buf, "%s%s%s", names[hit[0]], (line[rest_offset]) ? " " : "", line + rest_offset);
+  (void)ez_sprintf(buf, "%s%s%s", names[hit[0]], (line[rest_offset]) ? " " : "", line + rest_offset);
   if (!isatty(fileno(stdout)))
     (void)printf("\001EDIT %s\n", buf);
   else
@@ -3236,7 +3180,7 @@ static int dispatch(char *line)
       if (ISchar(dot) && !strcmp(dot, ".ez2") && nm == utoken + (nm - utoken) && !strchr(nm, '/'))
         *dot = '\0';
       (void)printf("Did you mean \"< %s\"?\n", nm);
-      (void)sprintf(sbuf, "< %s", nm);
+      (void)ez_sprintf(sbuf, "< %s", nm);
       if (!isatty(fileno(stdout)))
         (void)printf("\001EDIT %s\n", sbuf);
       else
@@ -3302,14 +3246,14 @@ static int dispatch(char *line)
         { /* 2.4-r8: EVent(s) is accepted as the word form of 'e';     */
           /* editcmd alone would read the 'vent' as event number 0     */
         static char ebuf[TLEN];
-        (void)sprintf(ebuf, "e %s", b + j);
+        (void)ez_sprintf(ebuf, "e %s", b + j);
         (void)editcmd(ebuf);
         }
       else if (!strncmp(utoken, "comp", MAX(strlen(utoken), 4)) ||
                !strncmp(utoken, "scratch", MAX(strlen(utoken), 3)))
         { /* 2.4: COMP is the word form of 'c' and SCRatch of 'x' */
         static char wbuf[TLEN];
-        (void)sprintf(wbuf, "%c %s", (utoken[0] == 'c') ? 'c' : 'x', b + j);
+        (void)ez_sprintf(wbuf, "%c %s", (utoken[0] == 'c') ? 'c' : 'x', b + j);
         (void)editcmd(wbuf);
         }
       else if ((strlen(utoken) > 1) && (utoken[0] != '#') && (utoken[0] != '?') &&
@@ -3377,7 +3321,7 @@ static int run_one_command(char *cmd)
   expanded = alias_expand(cmd);
   if (expanded != cmd)
     {
-    (void)strcpy(cmd, expanded);
+    (void)ez_strcpy_n(cmd, TLEN, expanded);
     if (has_separator(cmd))
       { /* an alias holding several commands runs them in turn, as typed */
       if (alias_depth >= 8)
@@ -3432,7 +3376,7 @@ static int run_typed_line(char *line)
         seg++;
       if (*seg)
         {
-        (void)strcpy(line, seg);    /* the engine's own routines read the global line buffer */
+        (void)ez_strcpy_n(line, TLEN, seg);    /* the engine's own routines read the global line buffer */
         if (run_one_command(line))
           return (1);
         }
@@ -3450,25 +3394,13 @@ static int run_typed_line(char *line)
 /*****************************************************************************
 /*            M A I N
 /*****************************************************************************/
-/* 2.4-r39: the program is now EZScoring; the data folder moves from      */
-/* ~/.EZScore to ~/.EZScoring once, when only the old one exists.          */
-static void migrate_data_dir(void)
-  {
-  char         oldd[TLEN], newd[TLEN], *home = getenv("HOME");
-  struct stat  st;
-  if (!ISchar(home))
-    return;
-  (void)sprintf(oldd, "%s/.EZScore", home);
-  (void)sprintf(newd, "%s/.EZScoring", home);
-  if (stat(newd, &st) != 0 && stat(oldd, &st) == 0)
-    (void)rename(oldd, newd);
-  } /* migrate_data_dir */
+#ifdef EZ_IOS
+#define main ez_main            /* the app runs the engine on a thread */
+#endif
 
 int main(int argc, char *argv[])
   {
   int    j;
-
-  migrate_data_dir();
 
   /* 2.4-r12: when stdout is a pipe (the GUI app), line buffer it so  */
   /* output and prompts reach the window as they are produced         */
@@ -3481,10 +3413,10 @@ int main(int argc, char *argv[])
   if (argc >= 3 && !strcmp(argv[1], "-import"))
     {
     char  base[TLEN], *sl, *dt;
-    (void)sprintf(buffer, "\"%s\"", argv[2]);
+    (void)ez_sprintf(buffer, "\"%s\"", argv[2]);
     if (!process_file(buffer))
       return (1);
-    (void)strcpy(base, (argc > 3) ? argv[3] : ((sl = strrchr(argv[2], '/')) ? sl + 1 : argv[2]));
+    (void)ez_strcpy(base, (argc > 3) ? argv[3] : ((sl = strrchr(argv[2], '/')) ? sl + 1 : argv[2]));
     if (argc <= 3 && (dt = strrchr(base, '.')))
       *dt = '\0';
     return (save_meet_file(base) ? 0 : 1);
@@ -3496,12 +3428,13 @@ int main(int argc, char *argv[])
   /* any file named on the command line is read as meet data */
   for (j = 1; j < argc; j++)
     {
-    (void)sprintf(buffer, "%s", argv[j]);
+    (void)ez_sprintf(buffer, "%s", argv[j]);
     (void)process_file(buffer);
     }
 
   for (;;)
     {
+#ifndef EZ_IOS
     if (isatty(fileno(stdin)))
       { /* interactive: libedit supplies backspace, arrows and history */
       char  *eline;
@@ -3520,6 +3453,7 @@ int main(int argc, char *argv[])
       free(eline);
       }
     else
+#endif
       { /* piped or redirected input reads plainly; no prompt is       */
         /* printed (2.4-r17) - the GUI window has its own input field  */
       if (!ISchar(fget_data(stdin, buffer)))

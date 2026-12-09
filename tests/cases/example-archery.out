@@ -1,0 +1,124 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+Example: <TMP>/home/.EZScoring/examples/archery.ez2
+  e 1 "Half 1"
+  e 2 "Half 2"
+  d 1.0 "Recurve Men" 	100 0
+  d 2.0 "Recurve Women" 	100 100
+  d 3.0 "Compound" 	100 200
+  t 1 "Eagle Eye Archers" "Walt Stevens <walt.stevens.ezs@gmail.com>"
+  t 2 "Greenwood Bowmen" "Sally Ng <sally.ng.ezs@gmail.com>"
+  t 3 "Longbow Society" "Pat Duran <pat.duran.ezs@gmail.com>"
+  t 4 "Red Feather Club" "Hiro Mori <hiro.mori.ezs@gmail.com>"
+  t 5 "Silver Arrow Club" "Ellen Voss <ellen.voss.ezs@gmail.com>"
+  meet "Outdoor Target Championship"
+  host "Pasadena, CA"
+  method 0 3
+  seed 2
+  highscore 360
+  30 competitors, 30 with scores
+# To load it as a meet:  < <TMP>/home/.EZScoring/examples/archery.ez2
+# Archery (70 m round) example: the archery template with 30 sample competitors and their scores.
+# Load it with EXAmples archery -install then type d 1 -all for the standings by event and all around.
+# The example file itself is not changed.
+All meet data purged.
+NOTE: defined event 1 to Half 1
+NOTE: defined event 2 to Half 2
+NOTE: division [1.0] 'Recurve Men' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Recurve Women' added. [numbers 101 - 200]
+NOTE: division [3.0] 'Compound' added. [numbers 201 - 300]
+NOTE: team [1] 'Eagle Eye Archers' coach 'Walt Stevens <walt.stevens.ezs@gmail.com>' added.
+NOTE: team [2] 'Greenwood Bowmen' coach 'Sally Ng <sally.ng.ezs@gmail.com>' added.
+NOTE: team [3] 'Longbow Society' coach 'Pat Duran <pat.duran.ezs@gmail.com>' added.
+NOTE: team [4] 'Red Feather Club' coach 'Hiro Mori <hiro.mori.ezs@gmail.com>' added.
+NOTE: team [5] 'Silver Arrow Club' coach 'Ellen Voss <ellen.voss.ezs@gmail.com>' added.
+NOTE: meet title = 'Outdoor Target Championship'
+NOTE: host / location = 'Pasadena, CA'
+NOTE: seed == 2
+NOTE: highscore = '360.000000'
+NOTE: Added  [c 001] [d 1.0] [t 2] 'Ivan Everly'  scores: 277.000 272.000
+NOTE: Added  [c 002] [d 1.0] [t 3] 'Eli Fong'  scores: 320.000 293.000
+NOTE: Added  [c 003] [d 1.0] [t 4] 'Idris Ashby'  scores: 298.000 306.000
+NOTE: Added  [c 004] [d 1.0] [t 5] 'Cole Wu'  scores: 306.000 310.000
+NOTE: Added  [c 005] [d 1.0] [t 1] 'Ivan Whitlock'  scores: 314.000 314.000
+NOTE: Added  [c 006] [d 1.0] [t 2] 'Wade Fairchild'  scores: 239.000 254.000
+NOTE: Added  [c 007] [d 1.0] [t 3] 'Emil Everly'  scores: 276.000 302.000
+NOTE: Added  [c 008] [d 1.0] [t 4] 'Abel Bishop'  scores: 305.000 301.000
+NOTE: Added  [c 009] [d 1.0] [t 5] 'Flynn Nakamura'  scores: 304.000 304.000
+NOTE: Added  [c 010] [d 1.0] [t 1] 'Alec Quintero'  scores: 334.000 332.000
+NOTE: Added  [c 101] [d 2.0] [t 2] 'Yvette Bellamy'  scores: 256.000 269.000
+NOTE: Added  [c 102] [d 2.0] [t 3] 'Lena Alder'  scores: 302.000 302.000
+NOTE: Added  [c 103] [d 2.0] [t 4] 'Maren Everly'  scores: 303.000 297.000
+NOTE: Added  [c 104] [d 2.0] [t 5] 'Faith Fairchild'  scores: 316.000 297.000
+NOTE: Added  [c 105] [d 2.0] [t 1] 'Hollis Quimby'  scores: 316.000 312.000
+NOTE: Added  [c 106] [d 2.0] [t 2] 'Aria Zhang'  scores: 248.000 232.000
+NOTE: Added  [c 107] [d 2.0] [t 3] 'Vera Bellamy'  scores: 272.000 289.000
+NOTE: Added  [c 108] [d 2.0] [t 4] 'Lena Gupta'  scores: 302.000 299.000
+NOTE: Added  [c 109] [d 2.0] [t 5] 'Cass Gupta'  scores: 284.000 276.000
+NOTE: Added  [c 110] [d 2.0] [t 1] 'Ivy Fairchild'  scores: 273.000 278.000
+NOTE: Added  [c 201] [d 3.0] [t 2] 'Abel Jansen'  scores: 352.000 355.000
+NOTE: Added  [c 202] [d 3.0] [t 3] 'Dara Thorne'  scores: 349.000 335.000
+NOTE: Added  [c 203] [d 3.0] [t 4] 'Kane Fairchild'  scores: 297.000 318.000
+NOTE: Added  [c 204] [d 3.0] [t 5] 'Vance Bishop'  scores: 319.000 301.000
+NOTE: Added  [c 205] [d 3.0] [t 1] 'Dove Varga'  scores: 315.000 338.000
+NOTE: Added  [c 206] [d 3.0] [t 2] 'Orla Ito'  scores: 339.000 344.000
+NOTE: Added  [c 207] [d 3.0] [t 3] 'Moss Tanaka'  scores: 313.000 318.000
+NOTE: Added  [c 208] [d 3.0] [t 4] 'Wade Quimby'  scores: 360.000 351.000
+NOTE: Added  [c 209] [d 3.0] [t 5] 'Bea Ashby'  scores: 330.000 313.000
+NOTE: Added  [c 210] [d 3.0] [t 1] 'Maren Jarvis'  scores: 360.000 344.000
+# Archery (70 m round) example: the archery template with 30 sample competitors and their scores.
+# Load it with EXAmples archery -install then type d 1 -all for the standings by event and all around.
+# The example file itself is not changed.
+New meet started from template 'archery.ez2'.  SAVe <name> to keep it.
+Division [1.0] Recurve Men    	(count = 10)   [VISIBLE]
+Division [2.0] Recurve Women  	(count = 10)   [VISIBLE]
+Division [3.0] Compound       	(count = 10)   [VISIBLE]
+Division [1.0] 'Recurve Men'  (count = 10)  [VISIBLE]  [numbers 001 - 100]
+   010 Alec Quintero    of Eagle Eye Archers  Half 1 334.000  1st
+   002 Eli Fong         of Longbow Society    Half 1 320.000  2nd
+   005 Ivan Whitlock    of Eagle Eye Archers  Half 1 314.000  3rd
+   004 Cole Wu          of Silver Arrow Club  Half 1 306.000  4th
+   008 Abel Bishop      of Red Feather Club   Half 1 305.000  5th
+   009 Flynn Nakamura   of Silver Arrow Club  Half 1 304.000  6th
+   003 Idris Ashby      of Red Feather Club   Half 1 298.000  7th
+   001 Ivan Everly      of Greenwood Bowmen   Half 1 277.000  8th
+   007 Emil Everly      of Longbow Society    Half 1 276.000  9th
+   006 Wade Fairchild   of Greenwood Bowmen   Half 1 239.000  10th
+Division [1.0] 'Recurve Men'  (count = 10)  [VISIBLE]  [numbers 001 - 100]
+   010 Alec Quintero    of Eagle Eye Archers  Half 2 332.000  1st
+   005 Ivan Whitlock    of Eagle Eye Archers  Half 2 314.000  2nd
+   004 Cole Wu          of Silver Arrow Club  Half 2 310.000  3rd
+   003 Idris Ashby      of Red Feather Club   Half 2 306.000  4th
+   009 Flynn Nakamura   of Silver Arrow Club  Half 2 304.000  5th
+   007 Emil Everly      of Longbow Society    Half 2 302.000  6th
+   008 Abel Bishop      of Red Feather Club   Half 2 301.000  7th
+   002 Eli Fong         of Longbow Society    Half 2 293.000  8th
+   001 Ivan Everly      of Greenwood Bowmen   Half 2 272.000  9th
+   006 Wade Fairchild   of Greenwood Bowmen   Half 2 254.000  10th
+Division [1.0] 'Recurve Men'  (count = 10)  [VISIBLE]  [numbers 001 - 100]
+   010 Alec Quintero    of Eagle Eye Archers  AA 666.000  1st
+   005 Ivan Whitlock    of Eagle Eye Archers  AA 628.000  2nd
+   004 Cole Wu          of Silver Arrow Club  AA 616.000  3rd
+   002 Eli Fong         of Longbow Society    AA 613.000  4th
+   009 Flynn Nakamura   of Silver Arrow Club  AA 608.000  5th
+   008 Abel Bishop      of Red Feather Club   AA 606.000  6th
+   003 Idris Ashby      of Red Feather Club   AA 604.000  7th
+   007 Emil Everly      of Longbow Society    AA 578.000  8th
+   001 Ivan Everly      of Greenwood Bowmen   AA 549.000  9th
+   006 Wade Fairchild   of Greenwood Bowmen   AA 493.000  10th
+
+Information: A total of 30 competitors per your request.
+EZScoring estimate: 15 competitors per event with 0 extras.
+Team :   1  2  3  4  5
+-----------------------+
+[1.0]:   2  2  2  2  2 | : 10
+[2.0]:   2  2  2  2  2 | : 10
+[3.0]:   2  2  2  2  2 | : 10
+-----------------------+
+Total:   6  6  6  6  6
+EZScoring done.

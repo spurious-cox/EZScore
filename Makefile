@@ -1,23 +1,30 @@
 # EZScoring 2.0 -- command line build for modern macOS
 CC     = clang
 ARCH   = -arch arm64 -arch x86_64 -mmacosx-version-min=11.0
-CFLAGS = $(ARCH) -O2 -Wno-comment -Wno-deprecated-non-prototype -Wno-format \
-         -Wno-incompatible-library-redeclaration -Wno-parentheses
+# -Wno-comment: the banner comments contain "/*" on purpose
+CFLAGS = $(ARCH) -O2 -Wall -Wno-comment
 LDLIBS = -ledit -lsqlite3
 
-SRCS = src/ezscoring.c src/editcmd.c src/keyword.c src/sendhelp.c \
-       src/ezstat.c src/srtprnt.c src/meetdb.c src/cformat.c src/countries.c src/avery.c
+# every .c file in src/ is part of the engine: a new file needs no list entry
+SRCS = $(wildcard src/*.c)
 
 ezscoring: $(SRCS) src/*.h src/ezscoring.ext
 	$(CC) $(CFLAGS) -o ezscoring $(SRCS) $(LDLIBS)
 
+# run the transcript tests in tests/ (tests/run.sh --update rewrites the expected output)
+test: ezscoring
+	tests/run.sh
+
 # assemble EZScoring.app locally, then 'make install' copies it to /Applications
 # .PHONY is required: the 'app' target name collides with the app/ directory
-.PHONY: app install icon clean sandbox appstore
+.PHONY: app install icon clean sandbox appstore test
 APP = EZScoring.app
 
-EZScoringGUI: app/EZScoringGUI.m
-	$(CC) $(ARCH) -O2 -fobjc-arc -framework Cocoa -o EZScoringGUI app/EZScoringGUI.m
+# every .m file in app/ except make_icon.m (a separate tool) is the window app
+GUI_SRCS = $(filter-out app/make_icon.m,$(wildcard app/*.m))
+
+EZScoringGUI: $(GUI_SRCS) app/*.h
+	$(CC) $(ARCH) -O2 -Wall -Wno-comment -fobjc-arc -framework Cocoa -o EZScoringGUI $(GUI_SRCS)
 
 app: ezscoring EZScoringGUI
 	rm -rf $(APP)

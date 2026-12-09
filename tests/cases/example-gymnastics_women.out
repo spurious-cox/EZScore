@@ -1,0 +1,152 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+Example: <TMP>/home/.EZScoring/examples/gymnastics_women.ez2
+  e 1 "Vault"
+  e 2 "Uneven Bars"
+  e 3 "Balance Beam"
+  e 4 "Floor"
+  d 1.0 "Level 4" 	100 0
+  d 2.0 "Level 5" 	100 100
+  d 3.0 "Level 6" 	100 200
+  t 1 "Skyline Gymnastics" "Dana Whitaker <dana.whitaker.ezs@gmail.com>"
+  t 2 "Golden State Flyers" "Rob Escobar <rob.escobar.ezs@gmail.com>"
+  t 3 "Pacific Tumblers" "Mia Lindqvist <mia.lindqvist.ezs@gmail.com>"
+  t 4 "Redwood Gymnastics" "Tom Okonkwo <tom.okonkwo.ezs@gmail.com>"
+  t 5 "Harbor City Gym" "Priya Nair <priya.nair.ezs@gmail.com>"
+  t 6 "Summit Athletics" "Carla Brandt <carla.brandt.ezs@gmail.com>"
+  meet "Spring Classic - Women's Artistic"
+  host "Riverside, CA"
+  method 0 3
+  seed 4
+  highscore 10
+  30 competitors, 30 with scores
+# To load it as a meet:  < <TMP>/home/.EZScoring/examples/gymnastics_women.ez2
+# Women's artistic gymnastics example: the gymnastics_women template with 30 sample competitors and their scores.
+# Load it with EXAmples gymnastics_women -install then type d 1 -all for the standings by event and all around.
+# The example file itself is not changed.
+All meet data purged.
+NOTE: defined event 1 to Vault
+NOTE: defined event 2 to Uneven Bars
+NOTE: defined event 3 to Balance Beam
+NOTE: defined event 4 to Floor
+NOTE: division [1.0] 'Level 4' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Level 5' added. [numbers 101 - 200]
+NOTE: division [3.0] 'Level 6' added. [numbers 201 - 300]
+NOTE: team [1] 'Skyline Gymnastics' coach 'Dana Whitaker <dana.whitaker.ezs@gmail.com>' added.
+NOTE: team [2] 'Golden State Flyers' coach 'Rob Escobar <rob.escobar.ezs@gmail.com>' added.
+NOTE: team [3] 'Pacific Tumblers' coach 'Mia Lindqvist <mia.lindqvist.ezs@gmail.com>' added.
+NOTE: team [4] 'Redwood Gymnastics' coach 'Tom Okonkwo <tom.okonkwo.ezs@gmail.com>' added.
+NOTE: team [5] 'Harbor City Gym' coach 'Priya Nair <priya.nair.ezs@gmail.com>' added.
+NOTE: team [6] 'Summit Athletics' coach 'Carla Brandt <carla.brandt.ezs@gmail.com>' added.
+NOTE: meet title = 'Spring Classic - Women's Artistic'
+NOTE: host / location = 'Riverside, CA'
+NOTE: seed == 4
+NOTE: Added  [c 001] [d 1.0] [t 6] 'Una Jarvis'  scores: 9.375 8.775 9.175 9.325
+NOTE: Added  [c 002] [d 1.0] [t 1] 'Zora Ramos'  scores: 8.825 8.875 9.100 8.775
+NOTE: Added  [c 003] [d 1.0] [t 2] 'Dara Everly'  scores: 8.450 8.825 8.525 8.850
+NOTE: Added  [c 004] [d 1.0] [t 3] 'Ivy Garrett'  scores: 9.700 9.650 9.000 9.500
+NOTE: Added  [c 005] [d 1.0] [t 4] 'Xia Nakamura'  scores: 8.375 8.725 8.850 9.200
+NOTE: Added  [c 006] [d 1.0] [t 5] 'Dara Ito'  scores: 9.100 7.975 8.700 8.800
+NOTE: Added  [c 007] [d 1.0] [t 6] 'Nell Calloway'  scores: 8.900 8.600 8.900 8.900
+NOTE: Added  [c 008] [d 1.0] [t 1] 'Faith Delgado'  scores: 8.475 8.500 8.475 8.325
+NOTE: Added  [c 009] [d 1.0] [t 2] 'Aria Everly'  scores: 8.700 8.375 8.450 8.775
+NOTE: Added  [c 010] [d 1.0] [t 3] 'Pria Fairchild'  scores: 9.175 8.875 8.700 9.200
+NOTE: Added  [c 101] [d 2.0] [t 4] 'June Delgado'  scores: 9.250 9.250 8.925 8.975
+NOTE: Added  [c 102] [d 2.0] [t 5] 'Dara Moreno'  scores: 9.050 9.150 9.375 9.150
+NOTE: Added  [c 103] [d 2.0] [t 6] 'Hollis Oakes'  scores: 9.100 9.000 9.000 9.025
+NOTE: Added  [c 104] [d 2.0] [t 1] 'Lena Dunmore'  scores: 9.300 8.875 8.850 9.150
+NOTE: Added  [c 105] [d 2.0] [t 2] 'Kyra Nakamura'  scores: 9.700 9.725 9.900 9.900
+NOTE: Added  [c 106] [d 2.0] [t 3] 'Zora Dunmore'  scores: 8.875 8.550 8.325 8.850
+NOTE: Added  [c 107] [d 2.0] [t 4] 'Orla Calloway'  scores: 8.850 8.775 8.850 8.625
+NOTE: Added  [c 108] [d 2.0] [t 5] 'June Ingram'  scores: 8.400 8.725 8.175 8.700
+NOTE: Added  [c 109] [d 2.0] [t 6] 'Sana Cortez'  scores: 9.275 8.625 9.000 9.125
+NOTE: Added  [c 110] [d 2.0] [t 1] 'Jolie Kovacs'  scores: 8.975 8.400 8.425 9.075
+NOTE: Added  [c 201] [d 3.0] [t 2] 'Hollis Moreno'  scores: 9.825 9.700 9.375 9.100
+NOTE: Added  [c 202] [d 3.0] [t 3] 'Tess Lindgren'  scores: 9.875 9.375 9.375 9.475
+NOTE: Added  [c 203] [d 3.0] [t 4] 'Lark Garrett'  scores: 9.425 9.450 9.375 8.950
+NOTE: Added  [c 204] [d 3.0] [t 5] 'Lena Moreno'  scores: 9.400 9.400 8.950 9.150
+NOTE: Added  [c 205] [d 3.0] [t 6] 'Mira Yardley'  scores: 9.925 9.750 9.975 9.750
+NOTE: Added  [c 206] [d 3.0] [t 1] 'Greta Lindgren'  scores: 8.175 8.050 8.425 8.475
+NOTE: Added  [c 207] [d 3.0] [t 2] 'Elsie Moreno'  scores: 8.500 8.925 8.600 8.650
+NOTE: Added  [c 208] [d 3.0] [t 3] 'Dara Petrov'  scores: 9.075 9.300 9.450 8.900
+NOTE: Added  [c 209] [d 3.0] [t 4] 'Nell Haddad'  scores: 9.050 8.800 8.600 9.150
+NOTE: Added  [c 210] [d 3.0] [t 5] 'Ivy Delgado'  scores: 8.350 8.650 8.525 8.200
+# Women's artistic gymnastics example: the gymnastics_women template with 30 sample competitors and their scores.
+# Load it with EXAmples gymnastics_women -install then type d 1 -all for the standings by event and all around.
+# The example file itself is not changed.
+New meet started from template 'gymnastics_women.ez2'.  SAVe <name> to keep it.
+Division [1.0] Level 4  	(count = 10)   [VISIBLE]
+Division [2.0] Level 5  	(count = 10)   [VISIBLE]
+Division [3.0] Level 6  	(count = 10)   [VISIBLE]
+Division [1.0] 'Level 4'  (count = 10)  [VISIBLE]  [numbers 001 - 100]
+   004 Ivy Garrett     of Pacific Tumblers     Vault   9.700  1st
+   001 Una Jarvis      of Summit Athletics     Vault   9.375  2nd
+   010 Pria Fairchild  of Pacific Tumblers     Vault   9.175  3rd
+   006 Dara Ito        of Harbor City Gym      Vault   9.100  4th
+   007 Nell Calloway   of Summit Athletics     Vault   8.900  5th
+   002 Zora Ramos      of Skyline Gymnastics   Vault   8.825  6th
+   009 Aria Everly     of Golden State Flyers  Vault   8.700  7th
+   008 Faith Delgado   of Skyline Gymnastics   Vault   8.475  8th
+   003 Dara Everly     of Golden State Flyers  Vault   8.450  9th
+   005 Xia Nakamura    of Redwood Gymnastics   Vault   8.375  10th
+Division [1.0] 'Level 4'  (count = 10)  [VISIBLE]  [numbers 001 - 100]
+   004 Ivy Garrett     of Pacific Tumblers     Uneven Bars   9.650  1st
+   002 Zora Ramos      of Skyline Gymnastics   Uneven Bars   8.875  2ndT
+   010 Pria Fairchild  of Pacific Tumblers     Uneven Bars   8.875  2ndT
+   003 Dara Everly     of Golden State Flyers  Uneven Bars   8.825  4th
+   001 Una Jarvis      of Summit Athletics     Uneven Bars   8.775  5th
+   005 Xia Nakamura    of Redwood Gymnastics   Uneven Bars   8.725  6th
+   007 Nell Calloway   of Summit Athletics     Uneven Bars   8.600  7th
+   008 Faith Delgado   of Skyline Gymnastics   Uneven Bars   8.500  8th
+   009 Aria Everly     of Golden State Flyers  Uneven Bars   8.375  9th
+   006 Dara Ito        of Harbor City Gym      Uneven Bars   7.975  10th
+Division [1.0] 'Level 4'  (count = 10)  [VISIBLE]  [numbers 001 - 100]
+   001 Una Jarvis      of Summit Athletics     Balance Beam   9.175  1st
+   002 Zora Ramos      of Skyline Gymnastics   Balance Beam   9.100  2nd
+   004 Ivy Garrett     of Pacific Tumblers     Balance Beam   9.000  3rd
+   007 Nell Calloway   of Summit Athletics     Balance Beam   8.900  4th
+   005 Xia Nakamura    of Redwood Gymnastics   Balance Beam   8.850  5th
+   006 Dara Ito        of Harbor City Gym      Balance Beam   8.700  6thT
+   010 Pria Fairchild  of Pacific Tumblers     Balance Beam   8.700  6thT
+   003 Dara Everly     of Golden State Flyers  Balance Beam   8.525  8th
+   008 Faith Delgado   of Skyline Gymnastics   Balance Beam   8.475  9th
+   009 Aria Everly     of Golden State Flyers  Balance Beam   8.450  10th
+Division [1.0] 'Level 4'  (count = 10)  [VISIBLE]  [numbers 001 - 100]
+   004 Ivy Garrett     of Pacific Tumblers     Floor   9.500  1st
+   001 Una Jarvis      of Summit Athletics     Floor   9.325  2nd
+   005 Xia Nakamura    of Redwood Gymnastics   Floor   9.200  3rdT
+   010 Pria Fairchild  of Pacific Tumblers     Floor   9.200  3rdT
+   007 Nell Calloway   of Summit Athletics     Floor   8.900  5th
+   003 Dara Everly     of Golden State Flyers  Floor   8.850  6th
+   006 Dara Ito        of Harbor City Gym      Floor   8.800  7th
+   002 Zora Ramos      of Skyline Gymnastics   Floor   8.775  8thT
+   009 Aria Everly     of Golden State Flyers  Floor   8.775  8thT
+   008 Faith Delgado   of Skyline Gymnastics   Floor   8.325  10th
+Division [1.0] 'Level 4'  (count = 10)  [VISIBLE]  [numbers 001 - 100]
+   004 Ivy Garrett     of Pacific Tumblers     AA  37.850  1st
+   001 Una Jarvis      of Summit Athletics     AA  36.650  2nd
+   010 Pria Fairchild  of Pacific Tumblers     AA  35.950  3rd
+   002 Zora Ramos      of Skyline Gymnastics   AA  35.575  4th
+   007 Nell Calloway   of Summit Athletics     AA  35.300  5th
+   005 Xia Nakamura    of Redwood Gymnastics   AA  35.150  6th
+   003 Dara Everly     of Golden State Flyers  AA  34.650  7th
+   006 Dara Ito        of Harbor City Gym      AA  34.575  8th
+   009 Aria Everly     of Golden State Flyers  AA  34.300  9th
+   008 Faith Delgado   of Skyline Gymnastics   AA  33.775  10th
+
+Information: A total of 30 competitors per your request.
+EZScoring estimate: 7 competitors per event with 2 extras
+  or 2 rotation(s) with 8 members and 2 with 7 members.
+Team :   1  2  3  4  5  6
+--------------------------+
+[1.0]:   2  2  2  1  1  2 | : 10
+[2.0]:   2  1  1  2  2  2 | : 10
+[3.0]:   1  2  2  2  2  1 | : 10
+--------------------------+
+Total:   5  5  5  5  5  5
+EZScoring done.

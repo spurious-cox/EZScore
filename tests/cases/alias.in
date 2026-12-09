@@ -1,0 +1,6 @@
+< meet.ez
+alias s division 1 -all
+s
+unalias s
+s
+quit

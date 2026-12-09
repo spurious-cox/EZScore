@@ -1,0 +1,10 @@
+< meet.ez
+c r1 1 1 "Over" 60 11.0
+c r2 1 1 "Negative" 61 -1.0
+c r3 1 1 "Partial" 62 9.5 11.0 8.0
+c r4 1 1 "Exact" 63 10.0 0.0 10.0 5.5
+d 1 -all
+highscore 12
+c r5 1 1 "Raised" 64 11.5
+d 1 1
+quit

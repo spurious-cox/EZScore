@@ -1,0 +1,57 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+Templates available (in <TMP>/home/.EZScoring/templates):
+  archery
+  cheer
+  diving
+  dressage
+  gymnastics
+  gymnastics_men
+  gymnastics_rhythmic
+  gymnastics_women
+  shooting
+  trampoline
+  tumbling
+TEMplate <name> starts a new meet from one; TEMplate -show prints the template in use.
+Examples available (in <TMP>/home/.EZScoring/examples):
+  archery
+  cheer
+  diving
+  dressage
+  gymnastics_men
+  gymnastics_rhythmic
+  gymnastics_women
+  trampoline
+  tumbling
+These are example templates with scores.  EXAmples <name> shows one.
+Example: <TMP>/home/.EZScoring/examples/dressage.ez2
+  e 1 "Judge C"
+  e 2 "Judge E"
+  e 3 "Judge B"
+  d 1.0 "Introductory Level" 	100 0
+  d 2.0 "Training Level" 	100 100
+  d 3.0 "First Level" 	100 200
+  d 4.0 "Second Level" 	100 300
+  d 5.0 "Third Level" 	100 400
+  d 6.0 "Fourth Level" 	100 500
+  t 1 "Oak Hollow Stables" "Karen Whitfield <karenw.ezs@gmail.com>"
+  t 2 "Windsong Farm" "Paul Tanaka <pault.ezs@gmail.com>"
+  t 3 "Silver Creek Equest." "Ana Duarte <anad.ezs@gmail.com>"
+  t 4 "Hidden Valley Dress." "Greg Olsen <grego.ezs@gmail.com>"
+  t 5 "Rancho Verde" "Lila Moreno <lilam.ezs@gmail.com>"
+  meet "Spring Dressage Show - USEF Tests"
+  host "Santa Barbara, CA"
+  method 0 3
+  seed 3
+  highscore 100
+  16 competitors, 16 with scores
+# To load it as a meet:  < <TMP>/home/.EZScoring/examples/dressage.ez2
+# This example has scores: each rider has Judge C, Judge E and Judge B percentages.
+# Load them with EXAmples dressage -install then use d 2 -all for the Training Level standings
+# by judge and all around, or d 1 -all to d 6 -all for the other levels.
+EZScoring done.

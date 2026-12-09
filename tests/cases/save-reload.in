@@ -1,0 +1,7 @@
+< meet.ez
+save rt
+< rt
+d 1
+> rt.ez
+matches
+quit

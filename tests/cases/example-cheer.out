@@ -1,0 +1,169 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+Example: <TMP>/home/.EZScoring/examples/cheer.ez2
+  e 1 "Stunts"
+  e 2 "Tumbling"
+  e 3 "Jumps"
+  e 4 "Pyramid"
+  e 5 "Dance"
+  e 6 "Overall"
+  d 1.0 "Youth Level 2" 	100 0
+  d 2.0 "Junior Level 3" 	100 100
+  d 3.0 "Senior Level 4" 	100 200
+  t 1 "Apex All Stars" "Jordan Pike <jordan.pike.ezs@gmail.com>"
+  t 2 "Crown Cheer Co." "Alexis Ward <alexis.ward.ezs@gmail.com>"
+  t 3 "Elite Spirit Gym" "Marcus Bell <marcus.bell.ezs@gmail.com>"
+  t 4 "Summit Cheer" "Tara Quinn <tara.quinn.ezs@gmail.com>"
+  t 5 "Northstar All Stars" "Dee Holloway <dee.holloway.ezs@gmail.com>"
+  t 6 "Rally Athletics" "Kim Navarro <kim.navarro.ezs@gmail.com>"
+  meet "Spirit Showdown"
+  host "Anaheim, CA"
+  method 0 3
+  seed 6
+  highscore 10
+  28 competitors, 28 with scores
+# To load it as a meet:  < <TMP>/home/.EZScoring/examples/cheer.ez2
+# Competitive cheer example: the cheer template with 28 sample competitors and their scores.
+# Load it with EXAmples cheer -install then type d 1 -all for the standings by event and all around.
+# The example file itself is not changed.
+All meet data purged.
+NOTE: defined event 1 to Stunts
+NOTE: defined event 2 to Tumbling
+NOTE: defined event 3 to Jumps
+NOTE: defined event 4 to Pyramid
+NOTE: defined event 5 to Dance
+NOTE: defined event 6 to Overall
+NOTE: division [1.0] 'Youth Level 2' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Junior Level 3' added. [numbers 101 - 200]
+NOTE: division [3.0] 'Senior Level 4' added. [numbers 201 - 300]
+NOTE: team [1] 'Apex All Stars' coach 'Jordan Pike <jordan.pike.ezs@gmail.com>' added.
+NOTE: team [2] 'Crown Cheer Co.' coach 'Alexis Ward <alexis.ward.ezs@gmail.com>' added.
+NOTE: team [3] 'Elite Spirit Gym' coach 'Marcus Bell <marcus.bell.ezs@gmail.com>' added.
+NOTE: team [4] 'Summit Cheer' coach 'Tara Quinn <tara.quinn.ezs@gmail.com>' added.
+NOTE: team [5] 'Northstar All Stars' coach 'Dee Holloway <dee.holloway.ezs@gmail.com>' added.
+NOTE: team [6] 'Rally Athletics' coach 'Kim Navarro <kim.navarro.ezs@gmail.com>' added.
+NOTE: meet title = 'Spirit Showdown'
+NOTE: host / location = 'Anaheim, CA'
+NOTE: seed == 6
+NOTE: Added  [c 001] [d 1.0] [t 6] 'Shadow Bears'  scores: 8.000 7.950 8.300 7.850 8.500 8.050
+NOTE: Added  [c 002] [d 1.0] [t 1] 'Shadow Dragons'  scores: 8.150 8.600 8.550 8.050 8.150 8.200
+NOTE: Added  [c 003] [d 1.0] [t 2] 'Rapid Eagles'  scores: 8.250 8.850 8.800 8.600 8.300 8.350
+NOTE: Added  [c 004] [d 1.0] [t 3] 'Royal Falcons'  scores: 8.300 8.200 8.500 7.950 8.000 7.950
+NOTE: Added  [c 005] [d 1.0] [t 4] 'Golden Sparks'  scores: 8.300 7.950 8.300 8.400 8.400 8.800
+NOTE: Added  [c 006] [d 1.0] [t 5] 'Ice Dragons'  scores: 8.550 9.100 8.000 8.500 7.800 7.900
+NOTE: Added  [c 007] [d 1.0] [t 6] 'Cosmic Wolves'  scores: 7.950 8.000 8.650 7.700 8.550 8.250
+NOTE: Added  [c 008] [d 1.0] [t 1] 'Fire Bears'  scores: 8.950 8.850 9.450 8.950 9.150 9.050
+NOTE: Added  [c 009] [d 1.0] [t 2] 'Thunder Jaguars'  scores: 7.050 7.100 6.900 7.100 6.900 6.500
+NOTE: Added  [c 101] [d 2.0] [t 3] 'Shadow Sparks'  scores: 6.950 7.400 7.900 7.850 7.750 7.200
+NOTE: Added  [c 102] [d 2.0] [t 4] 'Electric Cubs'  scores: 7.800 8.200 8.350 8.850 8.050 7.750
+NOTE: Added  [c 103] [d 2.0] [t 5] 'Rapid Hawks'  scores: 8.750 8.200 7.600 7.800 8.050 7.750
+NOTE: Added  [c 104] [d 2.0] [t 6] 'Thunder Cats'  scores: 7.450 7.750 7.250 7.650 7.050 7.650
+NOTE: Added  [c 105] [d 2.0] [t 1] 'Neon Panthers'  scores: 8.500 7.350 7.850 8.000 7.550 8.150
+NOTE: Added  [c 106] [d 2.0] [t 2] 'Shadow Knights'  scores: 7.650 7.700 8.250 8.350 8.550 7.900
+NOTE: Added  [c 107] [d 2.0] [t 3] 'Shadow Eagles'  scores: 9.350 8.800 8.750 8.850 8.800 9.100
+NOTE: Added  [c 108] [d 2.0] [t 4] 'Rapid Panthers'  scores: 6.500 6.650 6.050 6.300 6.150 6.450
+NOTE: Added  [c 109] [d 2.0] [t 5] 'Cosmic Vipers'  scores: 8.500 8.700 8.850 8.000 8.450 8.650
+NOTE: Added  [c 201] [d 3.0] [t 6] 'Lightning Hawks'  scores: 8.200 8.800 7.900 8.600 8.650 8.750
+NOTE: Added  [c 202] [d 3.0] [t 1] 'Shadow Comets'  scores: 8.250 8.500 8.350 7.900 8.050 8.450
+NOTE: Added  [c 203] [d 3.0] [t 2] 'Crystal Bears'  scores: 7.900 7.700 8.150 8.500 7.550 8.100
+NOTE: Added  [c 204] [d 3.0] [t 3] 'Fire Comets'  scores: 8.450 8.750 9.500 8.650 8.800 9.000
+NOTE: Added  [c 205] [d 3.0] [t 4] 'Velvet Panthers'  scores: 7.750 8.700 8.100 7.500 8.100 8.100
+NOTE: Added  [c 206] [d 3.0] [t 5] 'Rapid Tigers'  scores: 9.150 9.900 9.700 9.300 9.150 9.800
+NOTE: Added  [c 207] [d 3.0] [t 6] 'Wild Stars'  scores: 8.800 8.800 9.150 9.350 9.250 9.700
+NOTE: Added  [c 208] [d 3.0] [t 1] 'Blaze Stars'  scores: 8.550 9.050 8.500 9.100 8.250 8.500
+NOTE: Added  [c 209] [d 3.0] [t 2] 'Cosmic Jaguars'  scores: 9.450 9.050 9.550 8.600 8.850 9.050
+NOTE: Added  [c 210] [d 3.0] [t 3] 'Fire Cubs'  scores: 8.200 9.000 8.550 8.300 8.350 9.100
+# Competitive cheer example: the cheer template with 28 sample competitors and their scores.
+# Load it with EXAmples cheer -install then type d 1 -all for the standings by event and all around.
+# The example file itself is not changed.
+New meet started from template 'cheer.ez2'.  SAVe <name> to keep it.
+Division [1.0] Youth Level 2   	(count =  9)   [VISIBLE]
+Division [2.0] Junior Level 3  	(count =  9)   [VISIBLE]
+Division [3.0] Senior Level 4  	(count = 10)   [VISIBLE]
+Division [1.0] 'Youth Level 2'  (count =  9)  [VISIBLE]  [numbers 001 - 100]
+   008 Fire Bears       of Apex All Stars       Stunts   8.950  1st
+   006 Ice Dragons      of Northstar All Stars  Stunts   8.550  2nd
+   004 Royal Falcons    of Elite Spirit Gym     Stunts   8.300  3rdT
+   005 Golden Sparks    of Summit Cheer         Stunts   8.300  3rdT
+   003 Rapid Eagles     of Crown Cheer Co.      Stunts   8.250  5th
+   002 Shadow Dragons   of Apex All Stars       Stunts   8.150  6th
+   001 Shadow Bears     of Rally Athletics      Stunts   8.000  7th
+   007 Cosmic Wolves    of Rally Athletics      Stunts   7.950  8th
+   009 Thunder Jaguars  of Crown Cheer Co.      Stunts   7.050  9th
+Division [1.0] 'Youth Level 2'  (count =  9)  [VISIBLE]  [numbers 001 - 100]
+   006 Ice Dragons      of Northstar All Stars  Tumbling   9.100  1st
+   003 Rapid Eagles     of Crown Cheer Co.      Tumbling   8.850  2ndT
+   008 Fire Bears       of Apex All Stars       Tumbling   8.850  2ndT
+   002 Shadow Dragons   of Apex All Stars       Tumbling   8.600  4th
+   004 Royal Falcons    of Elite Spirit Gym     Tumbling   8.200  5th
+   007 Cosmic Wolves    of Rally Athletics      Tumbling   8.000  6th
+   001 Shadow Bears     of Rally Athletics      Tumbling   7.950  7thT
+   005 Golden Sparks    of Summit Cheer         Tumbling   7.950  7thT
+   009 Thunder Jaguars  of Crown Cheer Co.      Tumbling   7.100  9th
+Division [1.0] 'Youth Level 2'  (count =  9)  [VISIBLE]  [numbers 001 - 100]
+   008 Fire Bears       of Apex All Stars       Jumps   9.450  1st
+   003 Rapid Eagles     of Crown Cheer Co.      Jumps   8.800  2nd
+   007 Cosmic Wolves    of Rally Athletics      Jumps   8.650  3rd
+   002 Shadow Dragons   of Apex All Stars       Jumps   8.550  4th
+   004 Royal Falcons    of Elite Spirit Gym     Jumps   8.500  5th
+   001 Shadow Bears     of Rally Athletics      Jumps   8.300  6thT
+   005 Golden Sparks    of Summit Cheer         Jumps   8.300  6thT
+   006 Ice Dragons      of Northstar All Stars  Jumps   8.000  8th
+   009 Thunder Jaguars  of Crown Cheer Co.      Jumps   6.900  9th
+Division [1.0] 'Youth Level 2'  (count =  9)  [VISIBLE]  [numbers 001 - 100]
+   008 Fire Bears       of Apex All Stars       Pyramid   8.950  1st
+   003 Rapid Eagles     of Crown Cheer Co.      Pyramid   8.600  2nd
+   006 Ice Dragons      of Northstar All Stars  Pyramid   8.500  3rd
+   005 Golden Sparks    of Summit Cheer         Pyramid   8.400  4th
+   002 Shadow Dragons   of Apex All Stars       Pyramid   8.050  5th
+   004 Royal Falcons    of Elite Spirit Gym     Pyramid   7.950  6th
+   001 Shadow Bears     of Rally Athletics      Pyramid   7.850  7th
+   007 Cosmic Wolves    of Rally Athletics      Pyramid   7.700  8th
+   009 Thunder Jaguars  of Crown Cheer Co.      Pyramid   7.100  9th
+Division [1.0] 'Youth Level 2'  (count =  9)  [VISIBLE]  [numbers 001 - 100]
+   008 Fire Bears       of Apex All Stars       Dance   9.150  1st
+   007 Cosmic Wolves    of Rally Athletics      Dance   8.550  2nd
+   001 Shadow Bears     of Rally Athletics      Dance   8.500  3rd
+   005 Golden Sparks    of Summit Cheer         Dance   8.400  4th
+   003 Rapid Eagles     of Crown Cheer Co.      Dance   8.300  5th
+   002 Shadow Dragons   of Apex All Stars       Dance   8.150  6th
+   004 Royal Falcons    of Elite Spirit Gym     Dance   8.000  7th
+   006 Ice Dragons      of Northstar All Stars  Dance   7.800  8th
+   009 Thunder Jaguars  of Crown Cheer Co.      Dance   6.900  9th
+Division [1.0] 'Youth Level 2'  (count =  9)  [VISIBLE]  [numbers 001 - 100]
+   008 Fire Bears       of Apex All Stars       Overall   9.050  1st
+   005 Golden Sparks    of Summit Cheer         Overall   8.800  2nd
+   003 Rapid Eagles     of Crown Cheer Co.      Overall   8.350  3rd
+   007 Cosmic Wolves    of Rally Athletics      Overall   8.250  4th
+   002 Shadow Dragons   of Apex All Stars       Overall   8.200  5th
+   001 Shadow Bears     of Rally Athletics      Overall   8.050  6th
+   004 Royal Falcons    of Elite Spirit Gym     Overall   7.950  7th
+   006 Ice Dragons      of Northstar All Stars  Overall   7.900  8th
+   009 Thunder Jaguars  of Crown Cheer Co.      Overall   6.500  9th
+Division [1.0] 'Youth Level 2'  (count =  9)  [VISIBLE]  [numbers 001 - 100]
+   008 Fire Bears       of Apex All Stars       AA  54.400  1st
+   003 Rapid Eagles     of Crown Cheer Co.      AA  51.150  2nd
+   005 Golden Sparks    of Summit Cheer         AA  50.150  3rd
+   006 Ice Dragons      of Northstar All Stars  AA  49.850  4th
+   002 Shadow Dragons   of Apex All Stars       AA  49.700  5th
+   007 Cosmic Wolves    of Rally Athletics      AA  49.100  6th
+   004 Royal Falcons    of Elite Spirit Gym     AA  48.900  7th
+   001 Shadow Bears     of Rally Athletics      AA  48.650  8th
+   009 Thunder Jaguars  of Crown Cheer Co.      AA  41.550  9th
+
+Information: A total of 28 competitors per your request.
+EZScoring estimate: 4 competitors per event with 4 extras
+  or 4 rotation(s) with 5 members and 2 with 4 members.
+Team :   1  2  3  4  5  6
+--------------------------+
+[1.0]:   2  2  1  1  1  2 | :  9
+[2.0]:   1  1  2  2  2  1 | :  9
+[3.0]:   2  2  2  1  1  2 | : 10
+--------------------------+
+Total:   5  5  5  4  4  5
+EZScoring done.

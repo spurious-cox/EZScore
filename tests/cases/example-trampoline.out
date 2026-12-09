@@ -1,0 +1,117 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+Example: <TMP>/home/.EZScoring/examples/trampoline.ez2
+  e 1 "Compulsory"
+  e 2 "Optional"
+  d 1.0 "Level 5" 	100 0
+  d 2.0 "Level 6" 	100 100
+  d 3.0 "Level 7" 	100 200
+  t 1 "AirTime Trampoline" "Cory Banks <cory.banks.ezs@gmail.com>"
+  t 2 "High Flyers TnT" "Lucia Ferrer <lucia.ferrer.ezs@gmail.com>"
+  t 3 "Bounce Athletics" "Pete Okoye <pete.okoye.ezs@gmail.com>"
+  t 4 "Skyward Gymnastics" "Dana Roth <dana.roth.ezs@gmail.com>"
+  t 5 "Spring Valley TnT" "Ana Kowalski <ana.kowalski.ezs@gmail.com>"
+  meet "Trampoline Open"
+  host "Irvine, CA"
+  method 0 3
+  seed 2
+  highscore 50
+  26 competitors, 26 with scores
+# To load it as a meet:  < <TMP>/home/.EZScoring/examples/trampoline.ez2
+# Trampoline example: the trampoline template with 26 sample competitors and their scores.
+# Load it with EXAmples trampoline -install then type d 1 -all for the standings by event and all around.
+# The example file itself is not changed.
+All meet data purged.
+NOTE: defined event 1 to Compulsory
+NOTE: defined event 2 to Optional
+NOTE: division [1.0] 'Level 5' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Level 6' added. [numbers 101 - 200]
+NOTE: division [3.0] 'Level 7' added. [numbers 201 - 300]
+NOTE: team [1] 'AirTime Trampoline' coach 'Cory Banks <cory.banks.ezs@gmail.com>' added.
+NOTE: team [2] 'High Flyers TnT' coach 'Lucia Ferrer <lucia.ferrer.ezs@gmail.com>' added.
+NOTE: team [3] 'Bounce Athletics' coach 'Pete Okoye <pete.okoye.ezs@gmail.com>' added.
+NOTE: team [4] 'Skyward Gymnastics' coach 'Dana Roth <dana.roth.ezs@gmail.com>' added.
+NOTE: team [5] 'Spring Valley TnT' coach 'Ana Kowalski <ana.kowalski.ezs@gmail.com>' added.
+NOTE: meet title = 'Trampoline Open'
+NOTE: host / location = 'Irvine, CA'
+NOTE: seed == 2
+NOTE: highscore = '50.000000'
+NOTE: Added  [c 001] [d 1.0] [t 2] 'Blair Fong'  scores: 29.000 29.000
+NOTE: Added  [c 002] [d 1.0] [t 3] 'Hope Alder'  scores: 29.500 29.300
+NOTE: Added  [c 003] [d 1.0] [t 4] 'Moss Whitlock'  scores: 25.000 25.900
+NOTE: Added  [c 004] [d 1.0] [t 5] 'Lena Bellamy'  scores: 26.200 27.600
+NOTE: Added  [c 005] [d 1.0] [t 1] 'Jolie Everly'  scores: 28.400 29.400
+NOTE: Added  [c 006] [d 1.0] [t 2] 'Lark Norwood'  scores: 29.200 28.600
+NOTE: Added  [c 007] [d 1.0] [t 3] 'Idris Ramos'  scores: 29.300 29.000
+NOTE: Added  [c 008] [d 1.0] [t 4] 'Fern Alder'  scores: 30.800 28.100
+NOTE: Added  [c 009] [d 1.0] [t 5] 'Kane Ashby'  scores: 28.600 30.600
+NOTE: Added  [c 101] [d 2.0] [t 1] 'Hugo Quintero'  scores: 33.100 31.600
+NOTE: Added  [c 102] [d 2.0] [t 2] 'Seth Ingram'  scores: 37.200 37.300
+NOTE: Added  [c 103] [d 2.0] [t 3] 'Jonah Haddad'  scores: 33.100 35.300
+NOTE: Added  [c 104] [d 2.0] [t 4] 'Hank Ingram'  scores: 29.300 28.200
+NOTE: Added  [c 105] [d 2.0] [t 5] 'Jace Lockhart'  scores: 32.300 31.100
+NOTE: Added  [c 106] [d 2.0] [t 1] 'Tess Thorne'  scores: 30.000 34.400
+NOTE: Added  [c 107] [d 2.0] [t 2] 'Dove Quintero'  scores: 29.900 28.600
+NOTE: Added  [c 108] [d 2.0] [t 3] 'Fern Zhang'  scores: 29.900 32.700
+NOTE: Added  [c 109] [d 2.0] [t 4] 'Yvette Kessler'  scores: 28.600 29.600
+NOTE: Added  [c 201] [d 3.0] [t 5] 'Emil Marlowe'  scores: 37.600 38.600
+NOTE: Added  [c 202] [d 3.0] [t 1] 'Jace Haddad'  scores: 32.300 33.000
+NOTE: Added  [c 203] [d 3.0] [t 2] 'Liam Fairchild'  scores: 31.500 34.000
+NOTE: Added  [c 204] [d 3.0] [t 3] 'Nico Dunmore'  scores: 35.100 33.100
+NOTE: Added  [c 205] [d 3.0] [t 4] 'Nell Garrett'  scores: 32.600 33.900
+NOTE: Added  [c 206] [d 3.0] [t 5] 'Elsie Jansen'  scores: 37.600 36.400
+NOTE: Added  [c 207] [d 3.0] [t 1] 'Gia Prescott'  scores: 35.800 35.800
+NOTE: Added  [c 208] [d 3.0] [t 2] 'Knox Quimby'  scores: 33.300 33.200
+# Trampoline example: the trampoline template with 26 sample competitors and their scores.
+# Load it with EXAmples trampoline -install then type d 1 -all for the standings by event and all around.
+# The example file itself is not changed.
+New meet started from template 'trampoline.ez2'.  SAVe <name> to keep it.
+Division [1.0] Level 5  	(count =  9)   [VISIBLE]
+Division [2.0] Level 6  	(count =  9)   [VISIBLE]
+Division [3.0] Level 7  	(count =  8)   [VISIBLE]
+Division [1.0] 'Level 5'  (count =  9)  [VISIBLE]  [numbers 001 - 100]
+   008 Fern Alder      of Skyward Gymnastics  Compulsory  30.800  1st
+   002 Hope Alder      of Bounce Athletics    Compulsory  29.500  2nd
+   007 Idris Ramos     of Bounce Athletics    Compulsory  29.300  3rd
+   006 Lark Norwood    of High Flyers TnT     Compulsory  29.200  4th
+   001 Blair Fong      of High Flyers TnT     Compulsory  29.000  5th
+   009 Kane Ashby      of Spring Valley TnT   Compulsory  28.600  6th
+   005 Jolie Everly    of AirTime Trampoline  Compulsory  28.400  7th
+   004 Lena Bellamy    of Spring Valley TnT   Compulsory  26.200  8th
+   003 Moss Whitlock   of Skyward Gymnastics  Compulsory  25.000  9th
+Division [1.0] 'Level 5'  (count =  9)  [VISIBLE]  [numbers 001 - 100]
+   009 Kane Ashby      of Spring Valley TnT   Optional  30.600  1st
+   005 Jolie Everly    of AirTime Trampoline  Optional  29.400  2nd
+   002 Hope Alder      of Bounce Athletics    Optional  29.300  3rd
+   001 Blair Fong      of High Flyers TnT     Optional  29.000  4thT
+   007 Idris Ramos     of Bounce Athletics    Optional  29.000  4thT
+   006 Lark Norwood    of High Flyers TnT     Optional  28.600  6th
+   008 Fern Alder      of Skyward Gymnastics  Optional  28.100  7th
+   004 Lena Bellamy    of Spring Valley TnT   Optional  27.600  8th
+   003 Moss Whitlock   of Skyward Gymnastics  Optional  25.900  9th
+Division [1.0] 'Level 5'  (count =  9)  [VISIBLE]  [numbers 001 - 100]
+   009 Kane Ashby      of Spring Valley TnT   AA  59.200  1st
+   008 Fern Alder      of Skyward Gymnastics  AA  58.900  2nd
+   002 Hope Alder      of Bounce Athletics    AA  58.800  3rd
+   007 Idris Ramos     of Bounce Athletics    AA  58.300  4th
+   001 Blair Fong      of High Flyers TnT     AA  58.000  5th
+   005 Jolie Everly    of AirTime Trampoline  AA  57.800  6thT
+   006 Lark Norwood    of High Flyers TnT     AA  57.800  6thT
+   004 Lena Bellamy    of Spring Valley TnT   AA  53.800  8th
+   003 Moss Whitlock   of Skyward Gymnastics  AA  50.900  9th
+
+Information: A total of 26 competitors per your request.
+EZScoring estimate: 13 competitors per event with 0 extras.
+Team :   1  2  3  4  5
+-----------------------+
+[1.0]:   1  2  2  2  2 | :  9
+[2.0]:   2  2  2  2  1 | :  9
+[3.0]:   2  2  1  1  2 | :  8
+-----------------------+
+Total:   5  6  5  5  5
+EZScoring done.

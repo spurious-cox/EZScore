@@ -1,0 +1,67 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+NOTE: defined event 1 to Vault
+NOTE: defined event 2 to Bars
+NOTE: defined event 3 to Beam
+NOTE: defined event 4 to Floor
+NOTE: division [1.0] 'Level 5 Child' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Level 5 Junior' added. [numbers 101 - 200]
+NOTE: team [1] 'Sunrise Gymnastics' coach 'Coach Pat' added.
+NOTE: team [2] 'Valley Twisters' added.
+NOTE: meet title = 'Reconstruction Invitational'
+NOTE: host / location = 'Santa Barbara, CA'
+NOTE: seed == 4
+NOTE: Added  [c 001] [d 1.0] [t 1] 'Amy Adams'  scores: 9.500 9.100 9.250 9.400
+NOTE: Added  [c 002] [d 1.0] [t 1] 'Beth Brown'  scores: 9.200 9.300 8.900 9.150
+NOTE: Added  [c 003] [d 1.0] [t 2] 'Cara Chavez'  scores: 9.500 9.000 9.300 9.000
+NOTE: Added  [c 004] [d 1.0] [t 2] 'Dana Davis'  scores: 8.800 9.450 9.250 9.300
+NOTE: Added  [c 101] [d 2.0] [t 1] 'Erin Evans'  scores: 9.600 9.350 9.500 9.450
+NOTE: Added  [c 102] [d 2.0] [t 2] 'Faye Foster'  scores: 9.300 9.600 9.200 9.350
+meet saved to database 'meet.ez2'.
+file 'rt.ez2' update successful.
+Competitor format: custom div team name [comp] [scores]  (classic)
+Division [1.0] 'Level 5 Child'  (count =  4)  [VISIBLE]  [numbers 001 - 100]
+   001 Amy Adams    of Sunrise Gymnastics  AA  37.250  1st
+   003 Cara Chavez  of Valley Twisters     AA  36.800  2ndT
+   004 Dana Davis   of Valley Twisters     AA  36.800  2ndT
+   002 Beth Brown   of Sunrise Gymnastics  AA  36.550  4th
+data saved to file <TMP>/home/.EZScoring/rt.ez (output format == original)
+file 'rt.ez' update successful.
+Matches (in <TMP>/home/.EZScoring):
+  meet             <DATE> (text file)
+  meet             <DATE>   6 competitors  Reconstruction Invitational
+  rt               <DATE> (text file)
+  rt               <DATE>   6 competitors  Reconstruction Invitational  <- current
+REAd <name> opens one.
+EZScoring done.
+=== file: rt.ez
+# event information
+e 1 "Vault"
+e 2 "Bars"
+e 3 "Beam"
+e 4 "Floor"
+# division information
+d 1.0 "Level 5 Child" 	100 0
+d 2.0 "Level 5 Junior" 	100 100
+# team information
+t 1 "Sunrise Gymnastics" "Coach Pat"
+t 2 "Valley Twisters" ""
+meet "Reconstruction Invitational"
+host "Santa Barbara, CA"
+method 0 3
+seed 4
+break on
+lowscore off
+# competitor information
+# custom#      div team competitor          Number {scores}   
+c 100001   1.0   1  "Amy Adams"      001   9.500  9.100  9.250  9.400 37.250 
+c 100002   1.0   1  "Beth Brown"     002   9.200  9.300  8.900  9.150 36.550 
+c 100003   1.0   2  "Cara Chavez"    003   9.500  9.000  9.300  9.000 36.800 
+c 100004   1.0   2  "Dana Davis"     004   8.800  9.450  9.250  9.300 36.800 
+c 100005   2.0   1  "Erin Evans"     101   9.600  9.350  9.500  9.450 37.900 
+c 100006   2.0   2  "Faye Foster"    102   9.300  9.600  9.200  9.350 37.450 

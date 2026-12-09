@@ -42,6 +42,15 @@ EZScoring (Gymnastics scoring for Personal Computers) Version 2.4
 #define AMETHOD          0
 #define EMETHOD          1
 #define MMETHOD          2
+/* the data folder: ~/.EZScoring on the Mac, ~/Meets on the iPad (Files shows it) */
+#ifdef EZ_IOS
+#define EZ_DATA_DIR  "Meets"
+#else
+#define EZ_DATA_DIR  ".EZScoring"
+#endif
+
+#include "ezstr.h"
+
 #define MAX(a,b)         ((a > b) ? a : b)     
 #define MAXEVENTS       10
 #define MAX_TEAM_LEN    20
@@ -290,5 +299,5 @@ typedef struct aliasinfo
   int   toggle_team_visibility (team_ptr team);
   int   tprintf              (char *fmt, ...);
   int   update_output        (char *filename);
-  int   wprintf              (char *fmt, ...);
+  int   ez_wprintf              (char *fmt, ...);
 #endif         
