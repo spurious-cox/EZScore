@@ -1,0 +1,18 @@
+e 1 "Event 1"
+e 2 "Event 2"
+e 3 "Event 3"
+e 4 "Event 4"
+e 5 "Event 5"
+e 6 "Event 6"
+e 7 "Event 7"
+e 8 "Event 8"
+e 9 "Event 9"
+e 10 "Event 10"
+d 1.0 "Ten" 100 0
+t 1 "Team" ""
+c ten1 1 1 "Ten Event" 1 1.0 2.0 3.0 4.0 5.0 6.0 7.0 8.0 9.0 10.0
+c ten2 1 1 "Nine Two" 2 9.0 9.0 9.0 9.0 9.0 9.0 9.0 9.0 9.0 9.0
+d 1 -all
+e
+quit
+n

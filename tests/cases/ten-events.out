@@ -1,0 +1,66 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+NOTE: defined event 1 to Event 1
+NOTE: defined event 2 to Event 2
+NOTE: defined event 3 to Event 3
+NOTE: defined event 4 to Event 4
+NOTE: defined event 5 to Event 5
+NOTE: defined event 6 to Event 6
+NOTE: defined event 7 to Event 7
+NOTE: defined event 8 to Event 8
+NOTE: defined event 9 to Event 9
+NOTE: defined event 10 to Event 10
+NOTE: division [1.0] 'Ten' added. [numbers 001 - 100]
+NOTE: team [1] 'Team' added.
+NOTE: Added  [c 001] [d 1.0] [t 1] 'Ten Event'  scores: 1.000 2.000 3.000 4.000 5.000 6.000 7.000 8.000 9.000 10.000
+NOTE: Added  [c 002] [d 1.0] [t 1] 'Nine Two'  scores: 9.000 9.000 9.000 9.000 9.000 9.000 9.000 9.000 9.000 9.000
+Division [1.0] 'Ten'  (count =  2)  [VISIBLE]  [numbers 001 - 100]
+   002 Nine Two   of Team  Event 1   9.000  1st
+   001 Ten Event  of Team  Event 1   1.000  2nd
+Division [1.0] 'Ten'  (count =  2)  [VISIBLE]  [numbers 001 - 100]
+   002 Nine Two   of Team  Event 2   9.000  1st
+   001 Ten Event  of Team  Event 2   2.000  2nd
+Division [1.0] 'Ten'  (count =  2)  [VISIBLE]  [numbers 001 - 100]
+   002 Nine Two   of Team  Event 3   9.000  1st
+   001 Ten Event  of Team  Event 3   3.000  2nd
+Division [1.0] 'Ten'  (count =  2)  [VISIBLE]  [numbers 001 - 100]
+   002 Nine Two   of Team  Event 4   9.000  1st
+   001 Ten Event  of Team  Event 4   4.000  2nd
+Division [1.0] 'Ten'  (count =  2)  [VISIBLE]  [numbers 001 - 100]
+   002 Nine Two   of Team  Event 5   9.000  1st
+   001 Ten Event  of Team  Event 5   5.000  2nd
+Division [1.0] 'Ten'  (count =  2)  [VISIBLE]  [numbers 001 - 100]
+   002 Nine Two   of Team  Event 6   9.000  1st
+   001 Ten Event  of Team  Event 6   6.000  2nd
+Division [1.0] 'Ten'  (count =  2)  [VISIBLE]  [numbers 001 - 100]
+   002 Nine Two   of Team  Event 7   9.000  1st
+   001 Ten Event  of Team  Event 7   7.000  2nd
+Division [1.0] 'Ten'  (count =  2)  [VISIBLE]  [numbers 001 - 100]
+   002 Nine Two   of Team  Event 8   9.000  1st
+   001 Ten Event  of Team  Event 8   8.000  2nd
+Division [1.0] 'Ten'  (count =  2)  [VISIBLE]  [numbers 001 - 100]
+   001 Ten Event  of Team  Event 9   9.000  1stT
+   002 Nine Two   of Team  Event 9   9.000  1stT
+Division [1.0] 'Ten'  (count =  2)  [VISIBLE]  [numbers 001 - 100]
+   001 Ten Event  of Team  Event 10  10.000  1st
+   002 Nine Two   of Team  Event 10   9.000  2nd
+Division [1.0] 'Ten'  (count =  2)  [VISIBLE]  [numbers 001 - 100]
+   002 Nine Two   of Team  AA  90.000  1st
+   001 Ten Event  of Team  AA  55.000  2nd
+Event [#1] = 'Event 1'
+Event [#2] = 'Event 2'
+Event [#3] = 'Event 3'
+Event [#4] = 'Event 4'
+Event [#5] = 'Event 5'
+Event [#6] = 'Event 6'
+Event [#7] = 'Event 7'
+Event [#8] = 'Event 8'
+Event [#9] = 'Event 9'
+Event [#10] = 'Event 10'
+Warning: Scores have been altered do you want to update first?
+Continue? (y/n) : EZScoring done.
