@@ -109,7 +109,7 @@ is a division that holds 100 competitor numbers (Level 4 is 1 to 100, Level 5 is
 
 To reuse a setup, `TEMplate -save gymnastics` keeps the events, divisions, teams
 and settings (no competitors or scores) as a template, and `TEMplate gymnastics`
-starts the next meet from it. Gymnastics, cheer, diving, archery, shooting and
+starts the next meet from it. Gymnastics, cheer, diving, archery, shooting, decathlon and
 other ready-made templates are included; `TEMplate -list` shows them.
 A line starting `#!` in a template is a note shown after it loads; a plain `#` line is skipped.
 

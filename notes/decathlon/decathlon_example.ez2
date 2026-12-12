@@ -1,6 +1,7 @@
 # EZScoring template: plain text, edit freely.  Read it with TEMplate <name>.  EXAMPLE: the same setup and competitors with scores added.
 # decathlon: enter each event's POINTS (not the raw mark); points = INT(A*(B-T)^C) for times in seconds, INT(A*(D-B)^C) for jumps in cm and throws in m
 #! Decathlon example: 10 events (Day 1: 100m, Long Jump, Shot Put, High Jump, 400m; Day 2: 110m Hurdles, Discus, Pole Vault, Javelin, 1500m) and 2 divisions.
+#! Load it with EXAmples decathlon -install then type d 1 -all for the standings by event and all around.
 #! Six fictional athletes. Scores are points; the raw marks are in the comment above each athlete.
 #! Scores are World Athletics points per event, computed before entry; highest total wins.
 #! World Athletics decathlon constants.  Track: points = INT(A*(B-T)^C), T in seconds.  Field: points = INT(A*(D-B)^C), D in cm (jumps) or m (throws).

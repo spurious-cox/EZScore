@@ -31,7 +31,7 @@ t=hdr%("","template","#! Start a new meet from it with TEMplate decathlon.\n#! I
 open('decathlon_template.ez2','w').write(t)
 teams=["","Hale AC","Volkov TC","Aoki Club","Ferreira TC","Novak SC"]
 st=''.join('t %d "%s" ""\n'%(i,teams[i]) for i in range(1,6))
-x=hdr%("  EXAMPLE: the same setup and competitors with scores added.","example","#! Six fictional athletes. Scores are points; the raw marks are in the comment above each athlete.\n")+block+setup%(st,"Regional Decathlon","Mission Viejo, CA")
+x=hdr%("  EXAMPLE: the same setup and competitors with scores added.","example","#! Load it with EXAmples decathlon -install then type d 1 -all for the standings by event and all around.\n#! Six fictional athletes. Scores are points; the raw marks are in the comment above each athlete.\n")+block+setup%(st,"Regional Decathlon","Mission Viejo, CA")
 x+="# custom#   div team \"competitor\"  number  scores\n"
 for k,(n,tm,m) in enumerate(ATH):
     p=[pts(i,v) for i,v in enumerate(m)]

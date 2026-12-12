@@ -1,0 +1,183 @@
+
+EZScoring (Competition event scoring on macOS, iOS) Version 2.0
+   Tim McCoy, Mission Viejo, CA
+   Copyright (c) 1993, 2026 Tim McCoy.  All rights reserved.
+
+Enter '?' for the single character commands, 'help' for all topics.
+
+Example: <TMP>/home/.EZScoring/examples/decathlon.ez2
+  e 1 "100m"
+  e 2 "Long Jump"
+  e 3 "Shot Put"
+  e 4 "High Jump"
+  e 5 "400m"
+  e 6 "110m Hurdles"
+  e 7 "Discus"
+  e 8 "Pole Vault"
+  e 9 "Javelin"
+  e 10 "1500m"
+  d 1.0 "Decathlon Men" 	100 0
+  d 2.0 "Decathlon Under 20" 	100 100
+  t 1 "Hale AC" ""
+  t 2 "Volkov TC" ""
+  t 3 "Aoki Club" ""
+  t 4 "Ferreira TC" ""
+  t 5 "Novak SC" ""
+  meet "Regional Decathlon"
+  host "Mission Viejo, CA"
+  method 0 3
+  seed 10
+  highscore 1300
+  6 competitors, 6 with scores
+# To load it as a meet:  < <TMP>/home/.EZScoring/examples/decathlon.ez2
+# Decathlon example: 10 events (Day 1: 100m, Long Jump, Shot Put, High Jump, 400m; Day 2: 110m Hurdles, Discus, Pole Vault, Javelin, 1500m) and 2 divisions.
+# Load it with EXAmples decathlon -install then type d 1 -all for the standings by event and all around.
+# Six fictional athletes. Scores are points; the raw marks are in the comment above each athlete.
+# Scores are World Athletics points per event, computed before entry; highest total wins.
+# World Athletics decathlon constants.  Track: points = INT(A*(B-T)^C), T in seconds.  Field: points = INT(A*(D-B)^C), D in cm (jumps) or m (throws).
+# Event          A          B       C     unit
+# 100m          25.4347    18      1.81  T s
+# Long Jump     0.14354    220     1.4   D cm
+# Shot Put      51.39      1.5     1.05  D m
+# High Jump     0.8465     75      1.42  D cm
+# 400m          1.53775    82      1.81  T s
+# 110m Hurdles  5.74352    28.5    1.92  T s
+# Discus        12.91      4       1.1   D m
+# Pole Vault    0.2797     100     1.35  D cm
+# Javelin       10.14      7       1.08  D m
+# 1500m         0.03768    480     1.85  T s
+All meet data purged.
+NOTE: defined event 1 to 100m
+NOTE: defined event 2 to Long Jump
+NOTE: defined event 3 to Shot Put
+NOTE: defined event 4 to High Jump
+NOTE: defined event 5 to 400m
+NOTE: defined event 6 to 110m Hurdles
+NOTE: defined event 7 to Discus
+NOTE: defined event 8 to Pole Vault
+NOTE: defined event 9 to Javelin
+NOTE: defined event 10 to 1500m
+NOTE: division [1.0] 'Decathlon Men' added. [numbers 001 - 100]
+NOTE: division [2.0] 'Decathlon Under 20' added. [numbers 101 - 200]
+NOTE: team [1] 'Hale AC' added.
+NOTE: team [2] 'Volkov TC' added.
+NOTE: team [3] 'Aoki Club' added.
+NOTE: team [4] 'Ferreira TC' added.
+NOTE: team [5] 'Novak SC' added.
+NOTE: meet title = 'Regional Decathlon'
+NOTE: host / location = 'Mission Viejo, CA'
+NOTE: seed == 10
+NOTE: highscore = '1300.000000'
+NOTE: Added  [c 001] [d 1.0] [t 1] 'Marcus Hale'  scores: 947.000 930.000 802.000 850.000 914.000 962.000 804.000 910.000 832.000 732.000
+NOTE: Added  [c 002] [d 1.0] [t 2] 'Dmitri Volkov'  scores: 888.000 864.000 857.000 794.000 871.000 899.000 868.000 849.000 776.000 671.000
+NOTE: Added  [c 003] [d 1.0] [t 3] 'Kenji Aoki'  scores: 926.000 898.000 753.000 822.000 899.000 924.000 728.000 880.000 708.000 692.000
+NOTE: Added  [c 004] [d 1.0] [t 4] 'Luis Ferreira'  scores: 856.000 818.000 777.000 767.000 810.000 837.000 759.000 790.000 744.000 619.000
+NOTE: Added  [c 005] [d 1.0] [t 1] 'Owen Barrett'  scores: 872.000 838.000 722.000 740.000 833.000 850.000 689.000 760.000 675.000 649.000
+NOTE: Added  [c 006] [d 1.0] [t 5] 'Tomas Novak'  scores: 838.000 802.000 790.000 794.000 778.000 802.000 785.000 731.000 697.000 605.000
+# Decathlon example: 10 events (Day 1: 100m, Long Jump, Shot Put, High Jump, 400m; Day 2: 110m Hurdles, Discus, Pole Vault, Javelin, 1500m) and 2 divisions.
+# Load it with EXAmples decathlon -install then type d 1 -all for the standings by event and all around.
+# Six fictional athletes. Scores are points; the raw marks are in the comment above each athlete.
+# Scores are World Athletics points per event, computed before entry; highest total wins.
+# World Athletics decathlon constants.  Track: points = INT(A*(B-T)^C), T in seconds.  Field: points = INT(A*(D-B)^C), D in cm (jumps) or m (throws).
+# Event          A          B       C     unit
+# 100m          25.4347    18      1.81  T s
+# Long Jump     0.14354    220     1.4   D cm
+# Shot Put      51.39      1.5     1.05  D m
+# High Jump     0.8465     75      1.42  D cm
+# 400m          1.53775    82      1.81  T s
+# 110m Hurdles  5.74352    28.5    1.92  T s
+# Discus        12.91      4       1.1   D m
+# Pole Vault    0.2797     100     1.35  D cm
+# Javelin       10.14      7       1.08  D m
+# 1500m         0.03768    480     1.85  T s
+New meet started from template 'decathlon.ez2'.  SAVe <name> to keep it.
+Division [1.0] Decathlon Men       	(count =  6)   [VISIBLE]
+Division [2.0] Decathlon Under 20  	(count =  0)   [VISIBLE]
+Division [1.0] 'Decathlon Men'  (count =  6)  [VISIBLE]  [numbers 001 - 100]
+   001 Marcus Hale    of Hale AC      100m 947.000  1st
+   003 Kenji Aoki     of Aoki Club    100m 926.000  2nd
+   002 Dmitri Volkov  of Volkov TC    100m 888.000  3rd
+   005 Owen Barrett   of Hale AC      100m 872.000  4th
+   004 Luis Ferreira  of Ferreira TC  100m 856.000  5th
+   006 Tomas Novak    of Novak SC     100m 838.000  6th
+Division [1.0] 'Decathlon Men'  (count =  6)  [VISIBLE]  [numbers 001 - 100]
+   001 Marcus Hale    of Hale AC      Long Jump 930.000  1st
+   003 Kenji Aoki     of Aoki Club    Long Jump 898.000  2nd
+   002 Dmitri Volkov  of Volkov TC    Long Jump 864.000  3rd
+   005 Owen Barrett   of Hale AC      Long Jump 838.000  4th
+   004 Luis Ferreira  of Ferreira TC  Long Jump 818.000  5th
+   006 Tomas Novak    of Novak SC     Long Jump 802.000  6th
+Division [1.0] 'Decathlon Men'  (count =  6)  [VISIBLE]  [numbers 001 - 100]
+   002 Dmitri Volkov  of Volkov TC    Shot Put 857.000  1st
+   001 Marcus Hale    of Hale AC      Shot Put 802.000  2nd
+   006 Tomas Novak    of Novak SC     Shot Put 790.000  3rd
+   004 Luis Ferreira  of Ferreira TC  Shot Put 777.000  4th
+   003 Kenji Aoki     of Aoki Club    Shot Put 753.000  5th
+   005 Owen Barrett   of Hale AC      Shot Put 722.000  6th
+Division [1.0] 'Decathlon Men'  (count =  6)  [VISIBLE]  [numbers 001 - 100]
+   001 Marcus Hale    of Hale AC      High Jump 850.000  1st
+   003 Kenji Aoki     of Aoki Club    High Jump 822.000  2nd
+   002 Dmitri Volkov  of Volkov TC    High Jump 794.000  3rdT
+   006 Tomas Novak    of Novak SC     High Jump 794.000  3rdT
+   004 Luis Ferreira  of Ferreira TC  High Jump 767.000  5th
+   005 Owen Barrett   of Hale AC      High Jump 740.000  6th
+Division [1.0] 'Decathlon Men'  (count =  6)  [VISIBLE]  [numbers 001 - 100]
+   001 Marcus Hale    of Hale AC      400m 914.000  1st
+   003 Kenji Aoki     of Aoki Club    400m 899.000  2nd
+   002 Dmitri Volkov  of Volkov TC    400m 871.000  3rd
+   005 Owen Barrett   of Hale AC      400m 833.000  4th
+   004 Luis Ferreira  of Ferreira TC  400m 810.000  5th
+   006 Tomas Novak    of Novak SC     400m 778.000  6th
+Division [1.0] 'Decathlon Men'  (count =  6)  [VISIBLE]  [numbers 001 - 100]
+   001 Marcus Hale    of Hale AC      110m Hurdles 962.000  1st
+   003 Kenji Aoki     of Aoki Club    110m Hurdles 924.000  2nd
+   002 Dmitri Volkov  of Volkov TC    110m Hurdles 899.000  3rd
+   005 Owen Barrett   of Hale AC      110m Hurdles 850.000  4th
+   004 Luis Ferreira  of Ferreira TC  110m Hurdles 837.000  5th
+   006 Tomas Novak    of Novak SC     110m Hurdles 802.000  6th
+Division [1.0] 'Decathlon Men'  (count =  6)  [VISIBLE]  [numbers 001 - 100]
+   002 Dmitri Volkov  of Volkov TC    Discus 868.000  1st
+   001 Marcus Hale    of Hale AC      Discus 804.000  2nd
+   006 Tomas Novak    of Novak SC     Discus 785.000  3rd
+   004 Luis Ferreira  of Ferreira TC  Discus 759.000  4th
+   003 Kenji Aoki     of Aoki Club    Discus 728.000  5th
+   005 Owen Barrett   of Hale AC      Discus 689.000  6th
+Division [1.0] 'Decathlon Men'  (count =  6)  [VISIBLE]  [numbers 001 - 100]
+   001 Marcus Hale    of Hale AC      Pole Vault 910.000  1st
+   003 Kenji Aoki     of Aoki Club    Pole Vault 880.000  2nd
+   002 Dmitri Volkov  of Volkov TC    Pole Vault 849.000  3rd
+   004 Luis Ferreira  of Ferreira TC  Pole Vault 790.000  4th
+   005 Owen Barrett   of Hale AC      Pole Vault 760.000  5th
+   006 Tomas Novak    of Novak SC     Pole Vault 731.000  6th
+Division [1.0] 'Decathlon Men'  (count =  6)  [VISIBLE]  [numbers 001 - 100]
+   001 Marcus Hale    of Hale AC      Javelin 832.000  1st
+   002 Dmitri Volkov  of Volkov TC    Javelin 776.000  2nd
+   004 Luis Ferreira  of Ferreira TC  Javelin 744.000  3rd
+   003 Kenji Aoki     of Aoki Club    Javelin 708.000  4th
+   006 Tomas Novak    of Novak SC     Javelin 697.000  5th
+   005 Owen Barrett   of Hale AC      Javelin 675.000  6th
+Division [1.0] 'Decathlon Men'  (count =  6)  [VISIBLE]  [numbers 001 - 100]
+   001 Marcus Hale    of Hale AC      1500m 732.000  1st
+   003 Kenji Aoki     of Aoki Club    1500m 692.000  2nd
+   002 Dmitri Volkov  of Volkov TC    1500m 671.000  3rd
+   005 Owen Barrett   of Hale AC      1500m 649.000  4th
+   004 Luis Ferreira  of Ferreira TC  1500m 619.000  5th
+   006 Tomas Novak    of Novak SC     1500m 605.000  6th
+Division [1.0] 'Decathlon Men'  (count =  6)  [VISIBLE]  [numbers 001 - 100]
+   001 Marcus Hale    of Hale AC      AA 8683.000  1st
+   002 Dmitri Volkov  of Volkov TC    AA 8337.000  2nd
+   003 Kenji Aoki     of Aoki Club    AA 8230.000  3rd
+   004 Luis Ferreira  of Ferreira TC  AA 7777.000  4th
+   005 Owen Barrett   of Hale AC      AA 7628.000  5th
+   006 Tomas Novak    of Novak SC     AA 7622.000  6th
+
+Information: A total of 6 competitors per your request.
+EZScoring estimate: 0 competitors per event with 6 extras
+  or 6 rotation(s) with 1 members and 4 with 0 members.
+Team :   1  2  3  4  5
+-----------------------+
+[1.0]:   2  1  1  1  1 | :  6
+[2.0]:   0  0  0  0  0 | :  0
+-----------------------+
+Total:   2  1  1  1  1
+EZScoring done.

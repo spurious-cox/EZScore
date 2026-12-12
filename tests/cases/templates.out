@@ -8,6 +8,7 @@ Enter '?' for the single character commands, 'help' for all topics.
 Templates available (in <TMP>/home/.EZScoring/templates):
   archery
   cheer
+  decathlon
   diving
   dressage
   gymnastics
@@ -21,6 +22,7 @@ TEMplate <name> starts a new meet from one; TEMplate -show prints the template i
 Examples available (in <TMP>/home/.EZScoring/examples):
   archery
   cheer
+  decathlon
   diving
   dressage
   gymnastics_men
